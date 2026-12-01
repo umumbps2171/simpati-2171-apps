@@ -844,6 +844,97 @@ body.mxlock{overflow:hidden}
 .mxbox.full .mc{line-height:40px;font-size:13px}
 .mxbox.full .mx th.c2,.mxbox.full .mx td.c2{min-width:240px;max-width:240px;width:240px}
 @media(max-width:800px){.mxbox.full{padding:10px}.mxbox.full .mx th.c2,.mxbox.full .mx td.c2{min-width:130px;max-width:130px;width:130px}}
+
+/* ===== PERBAIKAN UI v2 ===== */
+/* 1. Zoom tulisan + tema jadi satu pill (gaya kotak pencarian/tombol menu) */
+#fsz{margin-left:auto;display:flex;align-items:center;gap:2px;height:42px;padding:0 5px;border-radius:99px;background:var(--card);border:1px solid var(--bd);box-shadow:var(--sh)}
+#fsz button,#fsz #th,#fsz+#th{width:36px;height:34px;padding:0;margin:0;border:0;border-radius:99px;background:transparent;box-shadow:none;display:grid;place-items:center;font-weight:700;line-height:1;color:var(--tx);transition:background .15s,transform .1s}
+#fsz button:hover:not(:disabled){background:var(--sky2);box-shadow:none}
+#fsz button:disabled{opacity:.35}
+#fsz .fsd{width:1px;height:20px;background:var(--bd);margin:0 3px;flex:none}
+#fsz #th{color:var(--sky)}
+#fsz #th svg{width:19px;height:19px}
+@media(max-width:800px){#fsz{height:38px}#fsz button,#fsz #th{width:32px;height:30px}}
+/* 3. Logo tetap tampil saat menu diminimalkan */
+#tbl{display:none;flex:none;width:36px;height:36px;margin-left:12px;align-items:center;justify-content:center}
+#tbl img{width:100%;height:100%;object-fit:contain}
+#app.nav-off #tbl{display:flex}
+#app:not(.nav-off) #tbl{display:none}
+#tbn{margin-left:10px}
+@media(max-width:800px){#tbl{display:flex!important;width:30px;height:30px;margin-left:8px}}
+/* 4. Ukuran sidebar menyesuaikan lebar layar / zoom laptop */
+@media(min-width:801px){
+ :root{--nw:clamp(212px,16.5vw,256px)}
+ #app:not(.nav-off){grid-template-columns:var(--nw) 1fr}
+ nav{padding:16px 12px 12px;gap:2px}
+ nav b{padding:2px 6px 12px;gap:9px}
+ nav b i{width:32px;height:32px}
+ .bn{font-size:14px}.bn em{font-size:9px}
+ .nl{padding:12px 12px 4px;font-size:10.5px}
+ nav a{font-size:13.5px;padding:9px 12px;border-radius:12px;gap:10px}
+ nav a svg{width:18px;height:18px}
+ .sub{padding:2px 0 3px 10px}.sub a{font-size:13px;padding:8px 12px}
+ .grp.open .sub{width:224px;padding:8px}
+ #nc{width:26px;height:26px;font-size:16px}
+ #clk{padding:8px 11px 9px}.ct{font-size:17px}.cd{font-size:10.5px}
+}
+@media(min-width:801px) and (max-width:1280px){
+ :root{--nw:clamp(196px,18vw,224px)}
+ nav a{font-size:13px;padding:8px 10px}.sub a{font-size:12.5px}.bn{font-size:13.5px}
+}
+@media(min-width:801px) and (max-height:760px){
+ nav{padding-top:12px}nav b{padding-bottom:8px}.nl{padding-top:8px}
+ nav a{padding:7px 12px}.sub a{padding:7px 12px}
+}
+
+/* ===== PERBAIKAN UI v3 ===== */
+/* 3. Latar belakang putih bersih (tema terang) */
+html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
+:root:not([data-theme=dark]){--bg:#fff}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0b1017}}
+nav{border-color:var(--bd)}
+@media(min-width:801px){nav::before{background:#fff!important}:root[data-theme=dark] nav::before{background:linear-gradient(165deg,rgba(52,70,100,.5),rgba(13,20,31,.38))!important}}
+@media(min-width:801px) and (prefers-color-scheme:dark){:root:not([data-theme=light]) nav::before{background:linear-gradient(165deg,rgba(52,70,100,.5),rgba(13,20,31,.38))!important}}
+.card,.set,.pn,.tw{border:1px solid var(--bd)}
+/* 1. Mobile ala aplikasi Android: app bar atas + navigasi bawah + bottom sheet */
+#bn,#bs,#bsv{display:none}
+@media(max-width:800px){
+ html,body{overflow-x:hidden}
+ #app{display:block;padding-bottom:calc(72px + env(safe-area-inset-bottom,0px))}
+ #top{position:sticky;top:0;z-index:30;display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:8px;padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:var(--bg);backdrop-filter:none;-webkit-backdrop-filter:none;border-bottom:1px solid var(--bd);pointer-events:auto}
+ #mb{order:1;width:40px;height:40px;padding:0;border-radius:50%;display:grid;place-items:center;flex:none;box-shadow:none}
+ #mb b,#mb .icd{display:none}#mb .ic3{display:inline-flex}
+ #tbl{order:2;display:flex!important;width:30px;height:30px;margin:0 0 0 2px}
+ #tbn{order:3;flex:1;min-width:0;max-width:none;margin:0;overflow:hidden;text-overflow:ellipsis}#tbn b{font-size:15px}#tbn em{display:block;font-size:9px;letter-spacing:.08em}
+ #uc{order:4;margin:0;padding:3px;flex:none;box-shadow:none;transform:none}#uc .un,#uc em{display:none}
+ #top .ns{order:5;flex:1 1 0;min-width:0;margin:0}
+ #top #nsq{height:38px;font-size:14px}#top .ns>svg{top:10px}
+ #fsz{order:6;margin:0;flex:none;height:38px}
+ #um{left:12px;right:12px;width:auto}
+ #app main,#app:not(.nav-off) main,#app.nav-off main{padding:14px 16px 20px!important}
+ .hero,#app .hero,#app.nav-off .hero{margin-top:0!important;padding:22px 20px}
+ #app .pwb,#app:not(.nav-off) .pwb{margin-top:0!important}
+ .pwp{top:auto!important;bottom:calc(78px + env(safe-area-inset-bottom,0px));left:12px;right:12px;width:auto;z-index:19}
+ #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))}
+ .chips{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:-16px;margin-right:-16px;padding:2px 16px}.chips::-webkit-scrollbar{display:none}.chips button{flex:none}
+ #app>footer{display:none}
+ #modal{align-items:flex-end;padding:0}
+ #modal .box{max-width:none!important;width:100%;border-radius:24px 24px 0 0;max-height:92vh;padding:20px 18px calc(20px + env(safe-area-inset-bottom,0px));animation:bsup .25s ease-out}
+ @keyframes bsup{from{transform:translateY(40px);opacity:0}}
+ #bn{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:18;padding:8px 6px calc(8px + env(safe-area-inset-bottom,0px));background:var(--card);border-top:1px solid var(--bd);box-shadow:0 -6px 20px rgba(17,34,53,.07)}
+ #bn button{flex:1;min-width:0;display:flex;flex-direction:column;align-items:center;gap:3px;padding:0;border:0;background:none;border-radius:16px;font-size:11px;font-weight:600;color:var(--mut)}
+ #bn .pl{width:58px;height:30px;border-radius:99px;display:grid;place-items:center;transition:background .2s}
+ #bn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ #bn button.on{color:var(--sky);font-weight:700}#bn button.on .pl,#bn button:active .pl{background:var(--sky2)}
+ #bsv{display:block;position:fixed;inset:0;z-index:36;background:rgba(8,20,40,.45);opacity:0;pointer-events:none;transition:opacity .2s}#bsv.show{opacity:1;pointer-events:auto}
+ #bs{display:block;position:fixed;left:0;right:0;bottom:0;z-index:37;max-height:72vh;overflow:auto;padding:8px 12px calc(16px + env(safe-area-inset-bottom,0px));background:var(--card);border-radius:24px 24px 0 0;box-shadow:0 -12px 40px rgba(0,0,0,.22);transform:translateY(105%);transition:transform .28s cubic-bezier(.3,.8,.3,1)}#bs.show{transform:none}
+ #bs .hn{width:36px;height:4px;border-radius:4px;background:var(--bd);margin:4px auto 10px}
+ #bs h3{margin:0 10px 6px;font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--mut)}
+ #bs a{display:flex;align-items:center;gap:14px;padding:13px 12px;border-radius:14px;font-size:15px;font-weight:600;color:var(--tx);text-decoration:none;cursor:pointer}
+ #bs a:active{background:var(--sky2)}#bs a.on{background:var(--sky2);color:var(--sky)}
+ #bs a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+ nav{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:40}
+}
 </style></head><body>
 
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
@@ -875,7 +966,7 @@ body.mxlock{overflow:hidden}
 
 <div id="app" hidden>
  <nav id="nav"></nav><div id="ov"></div>
- <header id="top"><button id="mb" aria-label="Menu"><span class="icd">⋮</span><span class="ic3"><i></i><i></i><i></i></span><b>Menu</b></button><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><div id="nsr" hidden></div></div><div id="fsz"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button></div><button id="th" type="button"></button><button id="uc" aria-expanded="false" aria-haspopup="true"></button><div id="um" hidden></div></header>
+ <header id="top"><button id="mb" aria-label="Menu"><span class="icd">⋮</span><span class="ic3"><i></i><i></i><i></i></span><b>Menu</b></button><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><div id="nsr" hidden></div></div><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><div id="um" hidden></div></header>
  <main id="main"></main>
  <footer>© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</footer>
 </div>
@@ -976,13 +1067,26 @@ function tickClk(){const n=new Date(),z=ZN[zi][1],p=Object.fromEntries(new Intl.
 function userPanel(){const pgd=pg.find(p=>p.nama==me.nama)||{};
  $('#um').innerHTML=`<div style="display:flex;gap:12px;align-items:center"><span class="av2" style="width:48px;height:48px;font-size:17px">${ini(me.nama)}</span><div style="min-width:0"><b style="display:block">${esc(me.nama)}</b><span class="rl">${RLN[me.role]||esc(me.role)}</span></div></div>
  <div style="margin:12px 0 0">${[['Username',me.username||'-'],['Email',me.email||'-'],['NIP',pgd.nip||'-'],['Jabatan',pgd.jabatan||'-']].map(x=>`<div class="ur" data-c="${esc(x[1])}" title="Klik untuk menyalin"><span class="muted">${x[0]}</span><b>${esc(x[1])}</b></div>`).join('')}</div>
- <div class="col"><button id="pnd">Panduan Aplikasi</button><button id="ubs">Ubah Kata Sandi</button><button class="d" id="klr">Keluar</button></div>`;
+ <div class="col"><button id="pnd">Panduan Aplikasi</button><button id="ube">Ubah Email</button><button id="ubs">Ubah Kata Sandi</button><button class="d" id="klr">Keluar</button></div>`;
  $('#um').querySelectorAll('[data-c]').forEach(d=>d.onclick=async()=>{try{await navigator.clipboard.writeText(d.dataset.c);toast('Disalin: '+d.dataset.c)}catch(_){}});
  $('#pnd').onclick=()=>{$('#um').hidden=true;window.open(PANDUAN_URL,'_blank','noopener')};
- $('#ubs').onclick=()=>{$('#um').hidden=true;ubahSandi()};$('#klr').onclick=async()=>{const k=$('#klr');k.disabled=true;k.textContent='Keluar…';
+ $('#ubs').onclick=()=>{$('#um').hidden=true;ubahSandi()};$('#ube').onclick=()=>{$('#um').hidden=true;ubahEmail()};$('#klr').onclick=async()=>{const k=$('#klr');k.disabled=true;k.textContent='Keluar…';
   try{await Promise.race([db.auth.signOut({scope:'local'}),new Promise(r=>setTimeout(r,1500))])}catch(_){}
   try{Object.keys(localStorage).filter(x=>/^sb-.*-auth-token/.test(x)).forEach(x=>localStorage.removeItem(x))}catch(_){}
   location.reload()}}
+function ubahEmail(){
+ modal(`<h2>Ubah Email</h2><form id="ef"><label>Email Saat Ini</label><input type="text" value="${esc(me.email||'')}" disabled><label>Email Baru</label><input id="e1" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@gmail.com" required>
+ <p class="muted" style="font-size:13px;margin:10px 0 0">Tautan konfirmasi akan dikirim ke email baru. Setelah dikonfirmasi, login memakai email yang baru.</p>
+ <div class="row"><button type="button" id="bt">Batal</button><button class="p" id="ek" type="submit">Simpan Email</button></div></form>`);
+ $('#bt').onclick=closeM;
+ $('#ef').onsubmit=async e=>{e.preventDefault();const v=$('#e1').value.trim().toLowerCase();
+  if(!/^\S+@\S+\.\S+$/.test(v))return toast('Email tidak valid',1);
+  if(v===(me.email||'').toLowerCase())return toast('Email baru sama dengan email saat ini',1);
+  const b=$('#ek');b.disabled=true;b.textContent='Menyimpan…';
+  const {error}=await db.auth.updateUser({email:v});
+  if(error){b.disabled=false;b.textContent='Simpan Email';return toast('Gagal: '+error.message,1)}
+  closeM();toast('Tautan konfirmasi dikirim ke '+v+'. Buka email tersebut untuk menyelesaikan.')}
+}
 function ubahSandi(){
  modal(`<h2>Ubah Kata Sandi</h2><form id="pf"><label>Kata Sandi Baru</label><div class="pw"><input id="p1" type="password" autocomplete="new-password" required><button type="button" class="eye" data-t="p1">👁</button></div><div class="sm"><i id="sb"></i></div><small id="st" class="muted">Minimal 6 karakter</small>
  <label>Ulangi Kata Sandi Baru</label><div class="pw"><input id="p2" type="password" autocomplete="new-password" required><button type="button" class="eye" data-t="p2">👁</button></div><small id="sc" class="muted"></small>
@@ -1080,6 +1184,7 @@ async function boot(){
  $('#nav').innerHTML='<b><i><img src="logo-bps.png" alt="Logo BPS" onerror="noLogo(this)"></i><span class="bn">SIMPATI - 2171<em>BPS Kota Batam</em></span><button id="nc" type="button" title="Tutup menu" aria-label="Tutup menu">‹</button><div id="nbar"></div></b>'+'<div class="nl">Menu</div>'+ni('dashboard','Beranda')+(gh=>'<div class="nl">Layanan</div>'+GR.filter(g=>g[0]!='pengaturan').map(gh).join('')+'<div class="nl">Lainnya</div>'+ni('link_app','Link Aplikasi BPS')+GR.filter(g=>g[0]=='pengaturan').map(gh).join(''))(g=>`<div class="grp" data-k="${g[0]}"><a data-g="1">${IC[g[0]]}<span>${g[1]}</span><em>▾</em></a><div class="sub">${g[2].map(v=>ni(v,nm(v))).join('')}</div></div>`)
   +(ad?'':`<a href="${DRIVE}" target="_blank" rel="noopener" data-x="1">${IC.format}<span>Format Dokumen</span></a>`)
   +`<span class="sp"></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div><div class="cp">© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</div>`;
+ buildBn();
  const closeNav=()=>{$('#nav').classList.remove('show');$('#ov').classList.remove('show');document.body.classList.remove('lock')};
  $('#nav').onclick=e=>{if(e.target.closest('#nc'))return;if(innerWidth>800)setNav(true);const a=e.target.closest('a');if(!a)return;if(a.dataset.x)return closeNav();if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));g.classList.toggle('open',!o);if(innerWidth>800&&!o){const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect(),s=g.querySelector('.sub');s.style.left=(n.right+8)+'px';s.style.top=Math.max(12,Math.min(r.top,innerHeight-s.offsetHeight-12))+'px'}return}go(a.dataset.v);closeNav()};
  const _cg=()=>{if(innerWidth>800)document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'))};$('#nav').addEventListener('scroll',_cg);addEventListener('resize',_cg);
@@ -1566,6 +1671,7 @@ function sla(r){const s=r.status;
 function slaHTML(r){const x=sla(r);if(!x)return '<span class="muted">Selesai</span>';const n=selH(hari(),x.d),c=n<0?'#d92d20':n<=1?'#f5a524':'#0f9d58';
  return `<span class="sla" style="--c:${c}">${x.l}: ${tgl(x.d)}<small>${n<0?'Lewat '+(-n)+' hari':n==0?'Batas hari ini':'Sisa '+n+' hari'}</small></span>`}
 const AKHIR=['Sudah SP2D','Sudah Ditransfer Bendahara'];
+const byEntri=(a,b)=>String(b.dibuat_pada||'').localeCompare(String(a.dibuat_pada||''))||((+b.no_urut||0)-(+a.no_urut||0));
 const tSt=r=>{const x=[...(r.riwayat||[])].reverse().find(h=>h.status==r.status);return x&&x.tgl?new Date(x.tgl+'T'+(x.jam||'00:00')+':00+07:00'):(r.dibuat_pada?new Date(r.dibuat_pada):null)};
 const arsip=r=>{if(!AKHIR.includes(r.status))return false;const t=tSt(r);return !!t&&Date.now()-t>=3*36e5};
 const stafSaya=()=>isKeu()?(STAF.find(s=>[me.nama,me.username].join(' ').toLowerCase().includes(s.toLowerCase()))||''):'';
@@ -1573,7 +1679,7 @@ async function pengajuanPage(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';const pre=pjPre;pjPre='';pjf=AKHIR.includes(pre)?'':pre;
  const {data,error}=await db.from('pengajuan_keuangan').select('*').order('tgl_serah',{ascending:false}).order('no_urut',{ascending:false}).limit(5000);
  if(error)return toast('Gagal memuat data: '+error.message+' (pastikan SQL terbaru sudah dijalankan)',1);
- pj=data;pjDraw();if(AKHIR.includes(pre))pjArsip()}
+ pj=(data||[]).sort(byEntri);pjDraw();if(AKHIR.includes(pre))pjArsip()}
 function pjDraw(){
  const s=q.toLowerCase(),keu=isKeu(),cnt={},act=pj.filter(r=>!arsip(r)),arc=pj.length-act.length;STATUS.forEach(x=>cnt[x]=act.filter(r=>r.status==x).length);
  const f=act.filter(r=>(!pjf||r.status==pjf)&&(!s||[r.no_urut,r.pegawai,r.tim,r.nama_spj,r.staf,r.metode,r.status,r.catatan].join(' ').toLowerCase().includes(s))),tp=Math.max(1,Math.ceil(f.length/10));page=Math.min(page,tp);
@@ -1582,10 +1688,10 @@ function pjDraw(){
  ${deskBox('pengajuan',{ppk:esc(PPK_NAMA)})}
  <div class="chips"><button class="${!pjf?'on':''}" data-f="">Semua <b>${act.length}</b></button>${STATUS.map(x=>`<button class="${pjf==x?'on':''}" data-f="${x}" style="--c:${SC[x]}"><i></i>${x} <b>${cnt[x]}</b></button>`).join('')}</div>
  <div class="bar"><input id="cari" type="search" placeholder="Cari nama SPJ, pegawai, tim, staf…" value="${esc(q)}"><span class="sp"></span><button id="arsip">Riwayat Pengajuan${arc?` (${arc})`:''}</button><button class="p" id="tambah">Ajukan Pengajuan</button></div>
- <div class="tw"><table><tr><th>No Urut</th><th>Nama Pegawai</th><th>Nama SPJ</th><th>Staf Pengelola Keuangan</th><th>Tgl Penyerahan ke SPK</th><th>Metode</th><th>Status Pengajuan</th><th>Batas Layanan</th><th>Aksi</th></tr>
- ${part.map(r=>`<tr><td data-l="No Urut"><b>${r.no_urut}</b></td><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Nama SPJ"><b>${esc(r.nama_spj)}</b>${r.catatan?`<small style="display:block;color:#b54708;margin-top:2px">Catatan: ${esc(r.catatan)}</small>`:''}</td><td data-l="Staf">${esc(r.staf)}</td><td data-l="Tgl Penyerahan" class="tg">${tgl(r.tgl_serah)}</td><td data-l="Metode">${r.metode?`<span class="chip">${esc(r.metode)}</span>`:'<span class="muted">-</span>'}</td>
+ <div class="tw"><table><tr><th>Nama Pegawai</th><th>Nama SPJ</th><th>Staf Pengelola Keuangan</th><th>Tgl Penyerahan ke SPK</th><th>Metode</th><th>Status Pengajuan</th><th>Batas Layanan</th><th>Aksi</th></tr>
+ ${part.map(r=>`<tr><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Nama SPJ"><b>${esc(r.nama_spj)}</b>${r.catatan?`<small style="display:block;color:#b54708;margin-top:2px">Catatan: ${esc(r.catatan)}</small>`:''}</td><td data-l="Staf">${esc(r.staf)}</td><td data-l="Tgl Penyerahan" class="tg">${tgl(r.tgl_serah)}</td><td data-l="Metode">${r.metode?`<span class="chip">${esc(r.metode)}</span>`:'<span class="muted">-</span>'}</td>
   <td data-l="Status">${keu?`<select class="st" data-s="${r.id}" style="--c:${SC[r.status]}">${STATUS.map(x=>`<option ${x==r.status?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="st" style="--c:${SC[r.status]}">${esc(r.status)}</span>`}</td><td data-l="Batas Layanan">${slaHTML(r)}</td>
-  <td class="ac"><button data-h="${r.id}">Riwayat</button>${keu?` <button data-c="${r.id}">Catatan</button> <button data-e="${r.id}">Ubah</button>`:''}${(keu||me.role=='admin')?` <button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`).join('')||`<tr><td colspan="9" class="empty">${s||pjf?'Tidak ada data yang cocok.':'Belum ada pengajuan. Klik “Ajukan Pengajuan” untuk memulai.'}</td></tr>`}</table></div>
+  <td class="ac"><button data-h="${r.id}">Riwayat</button>${keu?` <button data-c="${r.id}">Catatan</button> <button data-e="${r.id}">Ubah</button>`:''}${(keu||me.role=='admin')?` <button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`).join('')||`<tr><td colspan="8" class="empty">${s||pjf?'Tidak ada data yang cocok.':'Belum ada pengajuan. Klik “Ajukan Pengajuan” untuk memulai.'}</td></tr>`}</table></div>
  <div class="pgn"><span class="muted">${f.length} data</span><button id="pv" ${page<2?'disabled':''}>Sebelumnya</button><span>${page} / ${tp}</span><button id="nx" ${page>=tp?'disabled':''}>Berikutnya</button></div>`;
  $('#cari').oninput=e=>{q=e.target.value;page=1;pjDraw();const i=$('#cari');i.focus();i.setSelectionRange(q.length,q.length)};
  $('#tambah').onclick=()=>pjForm();$('#arsip').onclick=pjArsip;$('#pv').onclick=()=>{page--;pjDraw()};$('#nx').onclick=()=>{page++;pjDraw()};
@@ -1603,7 +1709,7 @@ function pjForm(id,pre){
  const o=id?pj.find(x=>x.id==id):null,r=pre||o||{pegawai:KHUSUS.has(String(me.nama).toLowerCase().trim())?'':me.nama,tgl_serah:hari(),staf:stafSaya()};
  const sel=(n,a,v,ph)=>`<select name="${n}" required><option value="">- ${ph} -</option>${a.map(x=>`<option ${x==v?'selected':''}>${esc(x)}</option>`).join('')}</select>`;
  const nama=[...new Set([r.pegawai,...pgx().map(p=>p.nama)])].filter(Boolean);
- modal(`<h2>${id?'Ubah':'Ajukan'} Pengajuan Keuangan</h2><form id="fm">${id?`<label>No Urut</label><input value="${o.no_urut}" disabled>`:''}
+ modal(`<h2>${id?'Ubah':'Ajukan'} Pengajuan Keuangan</h2><form id="fm">
  <label>Nama Pegawai yang Mengajukan</label><input name="pegawai" value="${esc(id?o.pegawai:me.nama)}" readonly required><small class="muted">Terisi otomatis sesuai akun yang login.</small>
  <label>Nama SPJ</label><input name="nama_spj" value="${esc(r.nama_spj)}" placeholder="Contoh: Honor Pengelola Keuangan Januari 2027" required autocomplete="off">
  <label>Staf Pengelola Keuangan</label>${sel('staf',STAF,r.staf,'Pilih Staf')}
@@ -1624,10 +1730,10 @@ async function pjSimpan(d,id){
  if(error){if(b)b.disabled=false;return toast('Gagal menyimpan: '+error.message,1)}
  closeM();toast(id?'Perubahan disimpan':'Pengajuan tersimpan');pengajuanPage()}
 function pjArsip(){
- const a=pj.filter(arsip).sort((x,y)=>tSt(y)-tSt(x));
+ const a=pj.filter(arsip).sort(byEntri);
  modal(`<h2>Riwayat Pengajuan</h2><p class="muted" style="margin:2px 0 12px;font-size:13px">Pengajuan berstatus Sudah SP2D atau Sudah Ditransfer Bendahara dipindahkan ke sini setelah 3 jam.</p>
- <div class="tw" style="max-height:60vh;overflow:auto"><table><tr><th>No Urut</th><th>Nama Pegawai</th><th>Nama SPJ</th><th>Staf</th><th>Metode</th><th>Status</th><th>Selesai Pada</th><th>Aksi</th></tr>
- ${a.map(r=>{const t=tSt(r);return `<tr><td data-l="No Urut"><b>${r.no_urut}</b></td><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Nama SPJ"><b>${esc(r.nama_spj)}</b></td><td data-l="Staf">${esc(r.staf)}</td><td data-l="Metode">${r.metode?`<span class="chip">${esc(r.metode)}</span>`:'-'}</td><td data-l="Status"><span class="st" style="--c:${SC[r.status]}">${esc(r.status)}</span></td><td data-l="Selesai Pada">${t?t.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB':'-'}</td><td class="ac"><button data-ah="${r.id}">Riwayat</button>${(isKeu()||me.role=='admin')?` <button class="d" data-ax="${r.id}">Hapus</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="8" class="empty">Belum ada pengajuan di riwayat.</td></tr>'}</table></div>
+ <div class="tw" style="max-height:60vh;overflow:auto"><table><tr><th>Nama Pegawai</th><th>Nama SPJ</th><th>Staf</th><th>Metode</th><th>Status</th><th>Selesai Pada</th><th>Aksi</th></tr>
+ ${a.map(r=>{const t=tSt(r);return `<tr><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Nama SPJ"><b>${esc(r.nama_spj)}</b></td><td data-l="Staf">${esc(r.staf)}</td><td data-l="Metode">${r.metode?`<span class="chip">${esc(r.metode)}</span>`:'-'}</td><td data-l="Status"><span class="st" style="--c:${SC[r.status]}">${esc(r.status)}</span></td><td data-l="Selesai Pada">${t?t.toLocaleString('id-ID',{timeZone:'Asia/Jakarta',day:'2-digit',month:'short',year:'numeric',hour:'2-digit',minute:'2-digit'})+' WIB':'-'}</td><td class="ac"><button data-ah="${r.id}">Riwayat</button>${(isKeu()||me.role=='admin')?` <button class="d" data-ax="${r.id}">Hapus</button>`:''}</td></tr>`}).join('')||'<tr><td colspan="7" class="empty">Belum ada pengajuan di riwayat.</td></tr>'}</table></div>
  <div class="row"><button id="bt">Tutup</button></div>`,980);
  $('#bt').onclick=closeM;$('#modal').querySelectorAll('[data-ah]').forEach(b=>b.onclick=()=>pjRiwayat(b.dataset.ah,true));
  $('#modal').querySelectorAll('[data-ax]').forEach(b=>b.onclick=()=>pjHapus(b.dataset.ax,true))}
@@ -1642,7 +1748,7 @@ function pjCatatan(id){
   r.catatan=v;closeM();toast('Catatan disimpan');pjDraw()}}
 function pjHapus(id,arc){
  if(!(isKeu()||me.role=='admin'))return;const r=pj.find(x=>x.id==id);if(!r)return;
- konfirmasi('Hapus Pengajuan Keuangan?',`Pengajuan <b>${esc(r.nama_spj)}</b> (No ${r.no_urut}, ${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
+ konfirmasi('Hapus Pengajuan Keuangan?',`Pengajuan <b>${esc(r.nama_spj)}</b> (${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
   const {error,count}=await db.from('pengajuan_keuangan').delete({count:'exact'}).eq('id',id);
   if(error)return toast('Gagal menghapus: '+error.message,1);
   if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di Supabase.',1);
@@ -1650,7 +1756,7 @@ function pjHapus(id,arc){
 function pjRiwayat(id,back){
  const r=pj.find(x=>x.id==id),rw=r.riwayat||[];
  const st=[['Pengecekan SPK sampai OTP PPK',r.tgl_serah,tglS(r,'Sudah OTP PPK'),5,1],['OTP PPK sampai OTP PPSPM',tglS(r,'Sudah OTP PPK'),tglS(r,'Sudah OTP PPSPM'),3],['OTP PPSPM sampai SP2D',tglS(r,'Sudah OTP PPSPM'),tglS(r,'Sudah SP2D'),3]];
- modal(`<h2>${esc(r.nama_spj)}</h2><p class="muted" style="margin:2px 0 12px">No ${r.no_urut} · ${esc(r.pegawai)} · ${esc(r.metode||'Metode belum diisi')} · Staf: ${esc(r.staf)}</p>${r.catatan?`<p style="margin:0 0 10px;color:#b54708"><b>Catatan:</b> ${esc(r.catatan)}</p>`:''}
+ modal(`<h2>${esc(r.nama_spj)}</h2><p class="muted" style="margin:2px 0 12px">${esc(r.pegawai)} · ${esc(r.metode||'Metode belum diisi')} · Staf: ${esc(r.staf)}</p>${r.catatan?`<p style="margin:0 0 10px;color:#b54708"><b>Catatan:</b> ${esc(r.catatan)}</p>`:''}
  <div class="tl">${rw.map(x=>`<div class="ti" style="--c:${SC[x.status]||'#888'}"><i></i><div><b>${esc(x.status)}</b><small>${tgl(x.tgl)} ${esc(x.jam||'')} · ${esc(x.oleh||'')}</small></div></div>`).join('')}</div>
  <h2 style="font-size:15px;margin:16px 0 4px">Ketepatan Standar Pelayanan</h2>
  ${st.map(([l,a,b,n,inc])=>{if(!a||!b)return `<div class="kv"><span>${l}</span><b class="muted">Belum selesai</b></div>`;const w=selHK(a,b)+(inc&&hk(a)?1:0),ok=w<=n;return `<div class="kv"><span>${l} (maks ${n} hari kerja)</span><b style="color:${ok?'#0f9d58':'#d92d20'}">${w} hari kerja ${ok?'✓':'✗'}</b></div>`}).join('')}
@@ -1737,7 +1843,7 @@ async function persPage(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';psf='';
  const {data,error}=await db.from('persediaan_permintaan').select('*').order('tgl_ambil',{ascending:false}).order('dibuat_pada',{ascending:false}).limit(3000);
  if(error)return toast('Gagal memuat data: '+error.message+' (pastikan SQL terbaru sudah dijalankan)',1);
- ps=data;const [ap,lb]=await Promise.all([db.from('anggaran_persediaan').select('*').order('tahun',{ascending:false}).order('urut'),db.from('hari_libur').select('tanggal')]);APR=ap.data||[];LIB=(lb.data||[]).map(x=>x.tanggal);psDraw()}
+ ps=(data||[]).sort(byEntri);const [ap,lb]=await Promise.all([db.from('anggaran_persediaan').select('*').order('tahun',{ascending:false}).order('urut'),db.from('hari_libur').select('tanggal')]);APR=ap.data||[];LIB=(lb.data||[]).map(x=>x.tanggal);psDraw()}
 const psTot=r=>(r.items||[]).reduce((a,x)=>a+(+x.qty||0),0);
 function psDraw(){
  const s=q.toLowerCase(),bmn=isBmn(),act=ps.filter(r=>!arsipP(r)),cnt={};PS_ST.forEach(x=>cnt[x]=act.filter(r=>r.status==x).length);
@@ -1747,7 +1853,7 @@ function psDraw(){
  ${psBanner()}
  <div class="chips"><button class="${!psf?'on':''}" data-f="">Semua <b>${act.length}</b></button>${PS_ST.map(x=>`<button class="${psf==x?'on':''}" data-f="${x}" style="--c:${PS_C[x]}"><i></i>${x} <b>${cnt[x]}</b></button>`).join('')}</div>
  <div class="bar"><input id="cari" type="search" placeholder="Cari nama pegawai atau nama barang…" value="${esc(q)}"><span class="sp"></span>${me.role=='admin'?'<button id="exp">Ekspor Excel</button>':''}<button id="rp">Riwayat Pengajuan</button><button class="p" id="tambah" ${bukaPs()?'':'disabled title="Pengajuan hanya dibuka hari Senin"'}>Ajukan Barang</button></div>
- <div class="tw"><table class="pst"><tr><th>No</th><th>Pegawai</th><th>Diambil</th><th>Output</th><th>Barang</th><th>Status</th><th>Aksi</th></tr>${part.map((r,i)=>{const it=r.items||[];return `<tr><td data-l="No">${(page-1)*6+i+1}</td><td data-l="Pegawai"><b>${esc(r.pegawai)}</b><small class="muted" style="display:block">Diajukan ${tglK(r.dibuat_pada)}</small></td><td data-l="Diambil">${tgl(r.tgl_ambil)}</td><td data-l="Output">${esc(r.output||'-')}</td><td data-l="Barang">${esc((it[0]||{}).nama||'-')}${it.length>1?' <span class="muted">(dst.)</span>':''}<small class="muted" style="display:block">${it.length} jenis</small></td><td data-l="Status">${bmn?`<select class="st" data-s="${r.id}" style="--c:${PS_C[r.status]}">${PS_ST.map(x=>`<option ${x==r.status?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="st" style="--c:${PS_C[r.status]}">${esc(r.status)}</span>`}</td><td class="ac pbt"><button data-dp="${r.id}">Detail Pengajuan</button><button data-db="${r.id}">Detail Barang</button>${bmn?`<button data-e="${r.id}">Ubah</button><button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="7" class="empty">${s||psf?'Tidak ada permintaan yang cocok.':'Belum ada permintaan barang. Klik “Ajukan Barang” untuk memulai.'}</td></tr>`}</table></div>
+ <div class="tw"><table class="pst"><tr><th>Pegawai</th><th>Diambil</th><th>Output</th><th>Barang</th><th>Status</th><th>Aksi</th></tr>${part.map((r,i)=>{const it=r.items||[];return `<tr><td data-l="Pegawai"><b>${esc(r.pegawai)}</b><small class="muted" style="display:block">Diajukan ${tglK(r.dibuat_pada)}</small></td><td data-l="Diambil">${tgl(r.tgl_ambil)}</td><td data-l="Output">${esc(r.output||'-')}</td><td data-l="Barang">${esc((it[0]||{}).nama||'-')}${it.length>1?' <span class="muted">(dst.)</span>':''}<small class="muted" style="display:block">${it.length} jenis</small></td><td data-l="Status">${bmn?`<select class="st" data-s="${r.id}" style="--c:${PS_C[r.status]}">${PS_ST.map(x=>`<option ${x==r.status?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="st" style="--c:${PS_C[r.status]}">${esc(r.status)}</span>`}</td><td class="ac pbt"><button data-dp="${r.id}">Detail Pengajuan</button><button data-db="${r.id}">Detail Barang</button>${bmn?`<button data-e="${r.id}">Ubah</button><button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`}).join('')||`<tr><td colspan="6" class="empty">${s||psf?'Tidak ada permintaan yang cocok.':'Belum ada permintaan barang. Klik “Ajukan Barang” untuk memulai.'}</td></tr>`}</table></div>
  <div class="pgn"><span class="muted">${f.length} permintaan</span><button id="pv" ${page<2?'disabled':''}>Sebelumnya</button><span>${page} / ${tp}</span><button id="nx" ${page>=tp?'disabled':''}>Berikutnya</button></div>
   ${psAngPanel()}`;
  $('#cari').oninput=e=>{q=e.target.value;page=1;psDraw();const i=$('#cari');i.focus();i.setSelectionRange(q.length,q.length)};
@@ -1826,7 +1932,7 @@ function psRiwayat(id,back){
  <div class="row"><button id="bt">${back?'Kembali':'Tutup'}</button></div>`,560);
  $('#bt').onclick=back?psArsip:closeM}
 function psArsip(){
- const a=ps.filter(arsipP).sort((x,y)=>tSt(y)-tSt(x));
+ const a=ps.filter(arsipP).sort(byEntri);
  modal(`<h2>Riwayat Pengajuan</h2><p class="muted" style="margin:2px 0 12px;font-size:13px">Permintaan berstatus Selesai dipindahkan ke sini setelah 3 jam.</p>
  <div class="tw" style="max-height:60vh;overflow:auto"><table><tr><th>Nama Pegawai</th><th>Barang</th><th>Tanggal Pengambilan</th><th>Selesai Pada</th><th>Aksi</th></tr>
  ${a.map(r=>`<tr><td data-l="Nama Pegawai"><b>${esc(r.pegawai)}</b></td><td data-l="Barang">${esc((r.items||[]).map(x=>x.nama+' ('+x.qty+' '+(x.satuan||'')+')').join(', '))}</td><td data-l="Tanggal Pengambilan" class="tg">${tgl(r.tgl_ambil)}</td><td data-l="Selesai Pada">${wkt(tSt(r))}</td><td class="ac"><button data-ah="${r.id}">Riwayat</button></td></tr>`).join('')||'<tr><td colspan="5" class="empty">Belum ada permintaan di riwayat.</td></tr>'}</table></div>
@@ -1850,7 +1956,7 @@ async function perjadinPage(keep){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
  const {data,error}=await db.from('perjadin').select('*').order('dibuat_pada',{ascending:false}).limit(5000);
  if(error)return toast('Gagal memuat data: '+error.message+' (pastikan SQL terbaru bagian I sudah dijalankan)',1);
- pd=data;pdDraw()}
+ pd=(data||[]).sort(byEntri);pdDraw()}
 function pdDraw(){
  const s=q.toLowerCase(),kel=pdKelola(),cnt={};PD_STATUS.forEach(x=>cnt[x]=pd.filter(r=>r.status==x).length);
  const f=pd.filter(r=>(!pdf||r.status==pdf)&&(!s||[r.no_urut,r.pegawai,r.mata_anggaran,r.nama_kegiatan,r.tujuan,r.status,r.catatan].join(' ').toLowerCase().includes(s))),tp=Math.max(1,Math.ceil(f.length/10));page=Math.min(page,tp);
@@ -1859,11 +1965,11 @@ function pdDraw(){
  ${deskBox('perjadin',{tarif:rp(TARIF_HARIAN)})}
  <div class="chips"><button class="${!pdf?'on':''}" data-f="">Semua <b>${pd.length}</b></button>${PD_STATUS.map(x=>`<button class="${pdf==x?'on':''}" data-f="${x}" style="--c:${PD_SC[x]}"><i></i>${x} <b>${cnt[x]}</b></button>`).join('')}</div>
  <div class="bar"><input id="cari" type="search" placeholder="Cari pegawai, kegiatan, tujuan, mata anggaran…" value="${esc(q)}"><span class="sp"></span><button class="p" id="tambah">Ajukan Pencairan Perjadin</button></div>
- <div class="tw"><table><tr><th>No</th><th>Nama Pegawai</th><th>Kegiatan</th><th>Tujuan</th><th>Tanggal</th><th>Lama</th><th>Total Biaya</th><th>Status</th><th>Catatan</th><th>Aksi</th></tr>
- ${part.map(r=>`<tr><td data-l="No"><b>${r.no_urut}</b></td><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Kegiatan"><b>${esc(r.nama_kegiatan)}</b><br><small class="muted">${esc(r.mata_anggaran)}</small></td><td data-l="Tujuan">${esc(r.tujuan)}</td><td data-l="Tanggal">${r.tgl_mulai?tgl(r.tgl_mulai)+(r.lama_hari>1?' s.d. '+tgl(r.tgl_selesai):''):'<span class="muted">-</span>'}</td><td data-l="Lama">${r.lama_hari} hari</td><td data-l="Total Biaya"><b>${rp(r.total)}</b></td>
+ <div class="tw"><table><tr><th>Nama Pegawai</th><th>Kegiatan</th><th>Tujuan</th><th>Tanggal</th><th>Lama</th><th>Total Biaya</th><th>Status</th><th>Catatan</th><th>Aksi</th></tr>
+ ${part.map(r=>`<tr><td data-l="Nama Pegawai">${esc(r.pegawai)}</td><td data-l="Kegiatan"><b>${esc(r.nama_kegiatan)}</b><br><small class="muted">${esc(r.mata_anggaran)}</small></td><td data-l="Tujuan">${esc(r.tujuan)}</td><td data-l="Tanggal">${r.tgl_mulai?tgl(r.tgl_mulai)+(r.lama_hari>1?' s.d. '+tgl(r.tgl_selesai):''):'<span class="muted">-</span>'}</td><td data-l="Lama">${r.lama_hari} hari</td><td data-l="Total Biaya"><b>${rp(r.total)}</b></td>
   <td data-l="Status">${kel?`<select class="st" data-s="${r.id}" style="--c:${PD_SC[r.status]}">${PD_STATUS.map(x=>`<option ${x==r.status?'selected':''}>${x}</option>`).join('')}</select>`:`<span class="st" style="--c:${PD_SC[r.status]}">${esc(r.status)}</span>`}</td>
   <td data-l="Catatan">${r.catatan?esc(r.catatan):'<span class="muted">-</span>'}</td>
-  <td class="ac"><button data-h="${r.id}">Rincian</button>${kel?` <button data-c="${r.id}">Catatan</button> <button data-e="${r.id}">Ubah</button> <button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`).join('')||`<tr><td colspan="10" class="empty">${s||pdf?'Tidak ada data yang cocok.':'Belum ada pengajuan. Klik “Ajukan Pencairan Perjadin” untuk memulai.'}</td></tr>`}</table></div>
+  <td class="ac"><button data-h="${r.id}">Rincian</button>${kel?` <button data-c="${r.id}">Catatan</button> <button data-e="${r.id}">Ubah</button> <button class="d" data-x="${r.id}">Hapus</button>`:''}</td></tr>`).join('')||`<tr><td colspan="9" class="empty">${s||pdf?'Tidak ada data yang cocok.':'Belum ada pengajuan. Klik “Ajukan Pencairan Perjadin” untuk memulai.'}</td></tr>`}</table></div>
  <div class="pgn"><span class="muted">${f.length} data</span><button id="pv" ${page<2?'disabled':''}>Sebelumnya</button><span>${page} / ${tp}</span><button id="nx" ${page>=tp?'disabled':''}>Berikutnya</button></div>`;
  $('#cari').oninput=e=>{q=e.target.value;page=1;pdDraw();const i=$('#cari');i.focus();i.setSelectionRange(q.length,q.length)};
  $('#tambah').onclick=()=>pdForm();$('#pv').onclick=()=>{page--;pdDraw()};$('#nx').onclick=()=>{page++;pdDraw()};
@@ -1947,7 +2053,7 @@ function pdCatatan(id){
   r.catatan=v;closeM();toast('Catatan disimpan');pdDraw()}}
 function pdRincian(id){
  const r=pd.find(x=>x.id==id);if(!r)return;
- modal(`<h2>${esc(r.nama_kegiatan)}</h2><p class="muted" style="margin:2px 0 12px">No ${r.no_urut} · ${esc(r.pegawai)}</p>
+ modal(`<h2>${esc(r.nama_kegiatan)}</h2><p class="muted" style="margin:2px 0 12px">${esc(r.pegawai)}</p>
  ${rinci([['Mata Anggaran',r.mata_anggaran],['Kabupaten/Kota Tujuan',r.tujuan],['Tanggal Perjalanan',r.tgl_mulai?tgl(r.tgl_mulai)+(r.lama_hari>1?' s.d. '+tgl(r.tgl_selesai):''):'-'],['Lama Perjalanan',r.lama_hari+' hari'],['Biaya Angkutan Pergi',rp(r.biaya_pergi)],['Biaya Angkutan Pulang',rp(r.biaya_pulang)],['Biaya Taksi Asal (Batam)',rp(r.taksi_asal)],['Biaya Taksi Tujuan',rp(r.taksi_tujuan)],
   ['Uang Harian',r.hari_uang_harian+' hari x '+rp(r.tarif_harian)+' = '+rp(r.uang_harian)],['Menginap di Hotel',r.menginap?'Iya':'Tidak'],
   ...(r.menginap?[['Nama Hotel',r.nama_hotel],['Lama Menginap',r.lama_menginap+' malam'],['Biaya Hotel',rp(r.biaya_hotel)]]:[]),['Total Biaya Perjalanan Dinas',rp(r.total)],['Status',r.status],['Catatan',r.catatan]])}
@@ -1957,7 +2063,7 @@ function pdRincian(id){
  $('#bt').onclick=closeM}
 function pdHapus(id){
  if(!pdKelola())return;const r=pd.find(x=>x.id==id);if(!r)return;
- konfirmasi('Hapus Perjadin?',`Perjadin <b>${esc(r.nama_kegiatan)}</b> (No ${r.no_urut}, ${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
+ konfirmasi('Hapus Perjadin?',`Perjadin <b>${esc(r.nama_kegiatan)}</b> (${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
   const {error,count}=await db.from('perjadin').delete({count:'exact'}).eq('id',id);
   if(error)return toast('Gagal menghapus: '+error.message,1);
   if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di Supabase.',1);
@@ -2138,6 +2244,25 @@ let fzI=1;try{const v=localStorage.getItem('fz');if(v!==null&&!isNaN(+v))fzI=+v}
 fzI=terapFz(fzI);$('#fzm').onclick=()=>{fzI=terapFz(fzI-1)};$('#fzp').onclick=()=>{fzI=terapFz(fzI+1)};
 $('#th').onclick=()=>{const t=temaAktif()=='dark'?'light':'dark';document.documentElement.dataset.theme=t;try{localStorage.setItem('tema',t)}catch(_){}ikonTema()};
 ikonTema();
+// ===== Navigasi bawah gaya aplikasi Android (sinkron dengan drawer menu) =====
+function buildBn(){
+ if(!$('#bn'))document.body.insertAdjacentHTML('beforeend','<div id="bn" role="navigation" aria-label="Menu utama"></div><div id="bsv"></div><div id="bs" role="dialog" aria-modal="true"></div>');
+ const SH={surat:'Surat',keuangan:'Keuangan',bmn:'BMN'},G=GR.filter(g=>g[0]!='pengaturan');
+ const it=(k,ic,t)=>`<button type="button" data-b="${k}" aria-label="${t}"><span class="pl">${ic}</span><span>${t}</span></button>`;
+ $('#bn').innerHTML=it('dashboard',IC.dashboard,'Beranda')+G.map(g=>it(g[0],IC[g[0]],SH[g[0]]||g[1])).join('')+it('menu','<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>','Menu');
+ const tutup=()=>{$('#bs').classList.remove('show');$('#bsv').classList.remove('show')};
+ $('#bsv').onclick=tutup;
+ $('#bn').onclick=e=>{const b=e.target.closest('button');if(!b)return;const k=b.dataset.b;tutup();
+  if(k=='dashboard')return go('dashboard');
+  if(k=='menu')return $('#mb').click();
+  const g=GR.find(x=>x[0]==k);if(!g)return;
+  $('#bs').innerHTML='<div class="hn"></div><h3>'+g[1]+'</h3>'+g[2].map(v=>v=='monumen'?`<a href="${MONUMEN}" target="_blank" rel="noopener" data-x="1">${IC[v]}<span>${nm(v)}</span></a>`:`<a data-v="${v}" class="${v==view?'on':''}">${IC[v]}<span>${nm(v)}</span></a>`).join('');
+  $('#bs').classList.add('show');$('#bsv').classList.add('show')};
+ $('#bs').onclick=e=>{const a=e.target.closest('a');if(!a)return;tutup();if(a.dataset.v)go(a.dataset.v)};
+ syncBn(view)}
+function syncBn(v){const bn=$('#bn');if(!bn)return;const g=GR.find(x=>x[2].includes(v)),k=v=='dashboard'?'dashboard':(g&&g[0]!='pengaturan')?g[0]:'menu';
+ bn.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.b==k))}
+(function(){const g0=go;go=function(v){g0(v);syncBn(v);if(innerWidth<=800)scrollTo(0,0)}})();
 (function(){var b=document.querySelector('#lbg .lbars'),p=document.querySelector('#lbg .lpts');if(!b||!p)return;
 for(var i=0;i<22;i++){var e=document.createElement('i');e.style.cssText='--h:'+(30+Math.random()*70)+'%;--d:'+(5+Math.random()*6).toFixed(1)+'s;--dl:-'+(Math.random()*8).toFixed(1)+'s';b.appendChild(e)}
 for(var j=0;j<26;j++){var q=document.createElement('i');q.style.cssText='--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(3+Math.random()*6).toFixed(1)+'px;--d:'+(12+Math.random()*16).toFixed(1)+'s;--dl:-'+(Math.random()*20).toFixed(1)+'s;--dx:'+((Math.random()*80-40)|0)+'px';p.appendChild(q)}})();
