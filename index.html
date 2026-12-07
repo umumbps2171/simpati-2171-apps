@@ -1320,8 +1320,27 @@ html body #app main{padding-left:clamp(0px,2.4vw,46px);padding-right:clamp(0px,2
  .tr1{transition:padding .45s}
 }
 @media(prefers-reduced-motion:reduce){#top,#top *{transition:none!important}}
+.wl-rot{flex-wrap:wrap;border-radius:30px;padding:8px 8px 8px 20px;gap:6px 12px}.wl-rot em{font-weight:600}.rw{flex:1 1 250px;width:auto;max-width:340px}
+@media(max-width:420px){.wl-rot em{display:inline;padding:0 8px}.wl-rot{padding:8px}}
+@media(max-width:600px){.sl2 h2{text-align:left}.sl2 p{hyphens:auto;-webkit-hyphens:auto}}
+
+/* ===== Revisi 6: latar putih berpola + matriks pegawai di samping status ruangan ===== */
+html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
+#bgfx .bgd2{position:absolute;inset:-72px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72'%3E%3Cg fill='none' stroke='%23284d84' stroke-width='1.6' stroke-linecap='round' opacity='.34'%3E%3Cpath d='M36 30v12M30 36h12'/%3E%3C/g%3E%3Ccircle cx='0' cy='0' r='1.6' fill='%23284d84' opacity='.3'/%3E%3Ccircle cx='72' cy='0' r='1.6' fill='%23284d84' opacity='.3'/%3E%3Ccircle cx='0' cy='72' r='1.6' fill='%23284d84' opacity='.3'/%3E%3Ccircle cx='72' cy='72' r='1.6' fill='%23284d84' opacity='.3'/%3E%3C/svg%3E");background-size:72px 72px;-webkit-mask-image:radial-gradient(ellipse 95% 85% at 50% 40%,#000 30%,transparent 100%);mask-image:radial-gradient(ellipse 95% 85% at 50% 40%,#000 30%,transparent 100%);animation:bgP 60s linear infinite}
+@keyframes bgP{to{transform:translate(72px,72px)}}
+#bgfx::before,#bgfx::after{content:"";position:absolute;border-radius:50%;pointer-events:none}
+#bgfx::before{width:min(52vw,640px);aspect-ratio:1;right:-9%;top:-14%;border:2px dashed color-mix(in srgb,var(--sky) 24%,transparent);animation:bgS 90s linear infinite}
+#bgfx::after{width:min(40vw,480px);aspect-ratio:1;left:-8%;bottom:-16%;border:30px solid color-mix(in srgb,#12b5a6 9%,transparent);animation:bgS 120s linear infinite reverse}
+@keyframes bgS{to{transform:rotate(360deg)}}
+:root:not([data-theme=dark]) #bgfx .b1{background:radial-gradient(circle,color-mix(in srgb,var(--sky) 11%,transparent),transparent 68%)}
+:root:not([data-theme=dark]) #bgfx .b2{background:radial-gradient(circle,rgba(18,181,166,.10),transparent 68%)}
+:root:not([data-theme=dark]) #bgfx .b3{background:radial-gradient(circle,rgba(245,165,36,.10),transparent 68%)}
+:root:not([data-theme=dark]) #bgfx .bgd{opacity:.35}
+:root[data-theme=dark] #bgfx .bgd2{filter:invert(.8) hue-rotate(180deg);opacity:.45}
+@media(min-width:901px){.g2>.dmx{max-height:520px;overflow:auto;border-top:4px solid #f97316}.g2>.dmx .dmx-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
+@media(prefers-reduced-motion:reduce){#bgfx::before,#bgfx::after,#bgfx .bgd2{animation:none!important}}
 </style></head><body>
-<div id="bgfx" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><div class="bgd"></div><div class="bgp"><i style="--x:6%;--s:10px;--d:19s;--t:-3s"></i><i style="--x:14%;--s:16px;--d:26s;--t:-11s"></i><i style="--x:23%;--s:8px;--d:17s;--t:-6s"></i><i style="--x:31%;--s:20px;--d:30s;--t:-19s"></i><i style="--x:40%;--s:12px;--d:22s;--t:-9s"></i><i style="--x:49%;--s:9px;--d:18s;--t:-14s"></i><i style="--x:57%;--s:18px;--d:28s;--t:-4s"></i><i style="--x:66%;--s:11px;--d:21s;--t:-16s"></i><i style="--x:74%;--s:15px;--d:25s;--t:-8s"></i><i style="--x:82%;--s:8px;--d:16s;--t:-12s"></i><i style="--x:89%;--s:19px;--d:29s;--t:-1s"></i><i style="--x:95%;--s:12px;--d:23s;--t:-17s"></i></div></div>
+<div id="bgfx" aria-hidden="true"><div class="bgd2"></div><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><div class="bgd"></div><div class="bgp"><i style="--x:6%;--s:10px;--d:19s;--t:-3s"></i><i style="--x:14%;--s:16px;--d:26s;--t:-11s"></i><i style="--x:23%;--s:8px;--d:17s;--t:-6s"></i><i style="--x:31%;--s:20px;--d:30s;--t:-19s"></i><i style="--x:40%;--s:12px;--d:22s;--t:-9s"></i><i style="--x:49%;--s:9px;--d:18s;--t:-14s"></i><i style="--x:57%;--s:18px;--d:28s;--t:-4s"></i><i style="--x:66%;--s:11px;--d:21s;--t:-16s"></i><i style="--x:74%;--s:15px;--d:25s;--t:-8s"></i><i style="--x:82%;--s:8px;--d:16s;--t:-12s"></i><i style="--x:89%;--s:19px;--d:29s;--t:-1s"></i><i style="--x:95%;--s:12px;--d:23s;--t:-17s"></i></div></div>
 
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
 <form id="login" hidden>
@@ -1706,7 +1725,7 @@ function heroHTML(pm,hr){
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-wave" aria-hidden="true">👋</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
  <div class="wl-date">${new Date().toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
  <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
- <div class="wl-rot"><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
+ <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
  <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
 function quickHTML(){const q=[['surat_keluar','Ambil nomor surat keluar'],['surat_tugas','Ambil nomor surat tugas'],['pengajuan','Ajukan dan pantau SPJ'],['ruangan','Pinjam Ruang Rapat atau PST']];
  return `<div class="qk">${q.map(x=>`<button type="button" class="qi" data-go="${x[0]}"><span class="qic">${IC[x[0]]}</span><span><b>${esc(nm(x[0]))}</b><small>${x[1]}</small></span></button>`).join('')}</div>`}
@@ -1729,10 +1748,9 @@ async function dash(){
  const bi=new Date().getMonth(),agA=agq.data||[],ty=agA.some(x=>x.tahun==cy)?cy:(agA[0]?agA[0].tahun:cy),agr=agA.filter(x=>x.tahun==ty),
   ag={tahun:ty,rincian:agr,pembaruan:agr.reduce((a,x)=>x.diperbarui&&x.diperbarui>a?x.diperbarui:a,'').slice(0,10)};
  $('#main').innerHTML=`${heroHTML(pmq.data||[],hr)}${quickHTML()}
- <div class="g2">${pgmHTML(pmq.data||[],hr)}
+ <div class="g2"><div class="pn dmx" id="dmx"><p class="empty">Memuat matriks pegawai…</p></div>
  <div class="pn"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="ph"><span class="pi" style="--c:#12b5a6">${IC.ruangan}</span>Status Pemakaian Ruangan</h2><button id="lr">Lihat semua</button></div>
  ${rm.error?'<p class="empty">Data status pemakaian ruangan belum bisa dimuat.</p>':(rm.data||[]).map(r=>`<div class="li"><div class="av" style="background:${r.ruangan=='Ruang PST'?'#12b5a6':'#2a62c9'}">${r.ruangan=='Ruang PST'?'PST':'RR'}</div><div class="lt"><b>${esc(r.kegiatan)}</b><span>${esc(r.ruangan)} · ${esc(r.pegawai)}</span></div>${r.tanggal==hr?'<span class="chip">Hari ini</span>':`<small class="muted">${tgl(r.tanggal)}</small>`}</div>`).join('')||'<p class="empty"><b>Ruangan Rapat dan PST tidak dipakai</b></p>'}</div></div>
- <div class="pn dmx" id="dmx"><p class="empty">Memuat matriks pegawai…</p></div>
  <div class="dg">${pkListHTML(pk)}
  ${anggaranHTML(ag)}</div>`;
  $('#lr').onclick=()=>go('ruangan');
