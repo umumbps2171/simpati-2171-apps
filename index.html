@@ -1562,6 +1562,28 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes hbob{50%{transform:translateY(-4px)}}
 .wl-live i{animation:wlp 1.6s ease-in-out infinite!important}
 
+/* jarak sapaan-nama, nama lebih besar, animasi masuk saat halaman dimuat / di-reload */
+.cxs .sp{margin-bottom:.32em}
+.cxs .nm{font-size:1.42em;line-height:1.1}
+@media(max-width:800px){.cxs .sp{margin-bottom:.28em}.cxs .nm{font-size:clamp(29px,7.4vw + 5px,42px)}}
+.cx{animation:hcx .8s cubic-bezier(.2,.8,.2,1) both!important}
+.cx::before{animation:hbat 48s linear infinite,hbf 1.8s ease-out both!important}
+.cxr{animation:hrt 1s .35s cubic-bezier(.2,.8,.2,1) both}
+.wl-ic{animation:hpop .9s .15s cubic-bezier(.2,.9,.3,1.3) both,hbob 4.5s 1.2s ease-in-out infinite!important}
+.wl-live{animation:hsl .7s .35s cubic-bezier(.2,.8,.2,1) both}
+.cxs .sp{animation:hsl .8s .5s cubic-bezier(.2,.8,.2,1) both!important}
+.cxs .nm{animation:hnm 1.1s .75s cubic-bezier(.2,.8,.2,1) both!important,wlsh 7s 1.9s linear infinite!important}
+.cxs .nm::after{animation:hbar 1s 1.7s cubic-bezier(.2,.8,.2,1) forwards,hbs 3.4s 2.8s ease-in-out infinite alternate!important}
+.wl-rot{animation:hup .9s 1.2s cubic-bezier(.2,.8,.2,1) both!important}
+@keyframes hcx{from{opacity:0;transform:translateY(20px) scale(.985)}}
+@keyframes hbf{from{opacity:0}}
+@keyframes hrt{from{opacity:0;transform:translateX(44px)}}
+@keyframes hpop{0%{opacity:0;transform:scale(.3) rotate(-60deg)}100%{opacity:1;transform:none}}
+@keyframes hsl{from{opacity:0;transform:translateX(-28px);filter:blur(6px)}to{filter:blur(0)}}
+@keyframes hnm{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(16px);filter:blur(8px)}60%{opacity:1}100%{clip-path:inset(0 0 0 0);transform:none;filter:blur(0)}}
+@keyframes hup{from{opacity:0;transform:translateY(22px) scale(.96)}}
+@media(prefers-reduced-motion:reduce){.cx,.cxr,.wl-live,.wl-rot,.cxs .sp,.cxs .nm,.wl-ic{animation:none!important}.cxs .nm{clip-path:none}}
+
 @media(prefers-reduced-motion:reduce){.cx::before,.cx::after,.cxs .sp,.cxs .sp::after,.cxs .nm,.cxs .nm::after,.wl-ic,.wl-ic .rays,.wl-ic::before,.wl-live i{animation:none!important}.cxs .nm::after{width:72px}}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
