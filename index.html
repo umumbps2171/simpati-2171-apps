@@ -1339,6 +1339,26 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 :root[data-theme=dark] #bgfx .bgd2{filter:invert(.8) hue-rotate(180deg);opacity:.45}
 @media(min-width:901px){.g2>.dmx{max-height:520px;overflow:auto;border-top:4px solid #f97316}.g2>.dmx .dmx-g{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
 @media(prefers-reduced-motion:reduce){#bgfx::before,#bgfx::after,#bgfx .bgd2{animation:none!important}}
+
+/* ===== Revisi 7: cari menu di tengah, jam di samping SIMPATI, sambutan fokus ke nama ===== */
+@media(min-width:801px){
+ #top .tr1{display:grid;grid-template-columns:1fr minmax(240px,520px) 1fr;gap:16px}
+ #top .brand{justify-self:start;min-width:0}
+ #top .ns{max-width:none;width:100%;margin:0;flex:none}
+ #top .tact{justify-self:end}
+ #top #clk{align-items:flex-start;padding:2px 4px 2px 14px;margin-left:2px;border-radius:0;border-left:1px solid var(--bd);background:none}
+ #top #clk:hover{background:none}
+ #top #clk .ct{font-size:15px}
+ #top.mini #clk{border-left-color:transparent}
+}
+@media(max-width:1180px){#top #clk{display:none}}
+.wl-ic{width:46px;height:46px;box-shadow:none}.wl-ic svg{width:26px;height:26px}
+.wl-live{font-size:11.5px;padding:5px 11px;font-weight:600}.wl-live i{width:7px;height:7px}
+.wl-top{gap:10px;margin-bottom:16px}
+.cxs{display:flex;flex-direction:column;gap:2px;margin:0 0 20px;line-height:1.08}
+.cxs .sp{font-size:clamp(18px,.7vw + 13px,26px);font-weight:600;color:var(--mut);letter-spacing:-.01em}
+.cxs .nm{font-size:clamp(34px,2.6vw + 14px,66px);font-weight:800;letter-spacing:-.03em;line-height:1.08}
+@media(max-width:800px){.cxs .nm{font-size:clamp(32px,8vw + 6px,44px)}.wl-ic{width:42px;height:42px}}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><div class="bgd2"></div><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><div class="bgd"></div><div class="bgp"><i style="--x:6%;--s:10px;--d:19s;--t:-3s"></i><i style="--x:14%;--s:16px;--d:26s;--t:-11s"></i><i style="--x:23%;--s:8px;--d:17s;--t:-6s"></i><i style="--x:31%;--s:20px;--d:30s;--t:-19s"></i><i style="--x:40%;--s:12px;--d:22s;--t:-9s"></i><i style="--x:49%;--s:9px;--d:18s;--t:-14s"></i><i style="--x:57%;--s:18px;--d:28s;--t:-4s"></i><i style="--x:66%;--s:11px;--d:21s;--t:-16s"></i><i style="--x:74%;--s:15px;--d:25s;--t:-8s"></i><i style="--x:82%;--s:8px;--d:16s;--t:-12s"></i><i style="--x:89%;--s:19px;--d:29s;--t:-1s"></i><i style="--x:95%;--s:12px;--d:23s;--t:-17s"></i></div></div>
 
@@ -1371,7 +1391,7 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 
 <div id="app" hidden>
  <div id="ov"></div>
- <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
+ <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div></div><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
  <main id="main"></main>
  <footer>© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</footer>
 </div>
@@ -1722,9 +1742,8 @@ function heroHTML(pm,hr){
  const a=pm.filter(p=>p&&p.judul&&p.aktif!==false&&(!p.sampai||p.sampai>=hr)).slice(0,6),
   sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'}" style="background:${HB[i%HB.length]}">${p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi).slice(0,160))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
- return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-wave" aria-hidden="true">👋</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
- <div class="wl-date">${new Date().toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
- <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
+ return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
+  <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
  <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
  <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
 function quickHTML(){const q=[['surat_keluar','Ambil nomor surat keluar'],['surat_tugas','Ambil nomor surat tugas'],['pengajuan','Ajukan dan pantau SPJ'],['ruangan','Pinjam Ruang Rapat atau PST']];
