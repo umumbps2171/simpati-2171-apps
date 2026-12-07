@@ -1218,6 +1218,59 @@ html body #app main{padding-left:clamp(0px,2.4vw,46px);padding-right:clamp(0px,2
 .sl2 small{font-size:clamp(13px,.2vw + 12px,15px)}
 .bcta{padding:11px 26px;font-size:clamp(14px,.2vw + 13px,16px)}
 @media(max-width:800px){html body #app{padding-left:0;padding-right:0}}
+
+/* ===== Revisi 3: animasi dropdown menu & kotak sambutan lebih menarik ===== */
+@media(min-width:801px){
+ .grp.open .sub{transform-origin:top center;animation:subin2 .42s cubic-bezier(.2,.9,.25,1) both!important}
+ @keyframes subin2{0%{opacity:0;transform:translateY(-16px) scale(.96)}60%{opacity:1}100%{opacity:1;transform:none}}
+ .grp.open .sub .sml{animation:subl .5s .05s cubic-bezier(.2,.9,.25,1) both}
+ .grp.open .sub .sdc{animation:subr .55s .12s cubic-bezier(.2,.9,.25,1) both}
+ @keyframes subl{from{opacity:0;transform:translateX(-18px)}to{opacity:1;transform:none}}
+ @keyframes subr{from{opacity:0;transform:translateX(22px)}to{opacity:1;transform:none}}
+ .grp.open .sub a{animation:subit .45s cubic-bezier(.2,.9,.25,1) both;transition:transform .2s,background .15s}
+ .grp.open .sub a:nth-child(2){animation-delay:.10s}.grp.open .sub a:nth-child(3){animation-delay:.15s}.grp.open .sub a:nth-child(4){animation-delay:.20s}.grp.open .sub a:nth-child(5){animation-delay:.25s}.grp.open .sub a:nth-child(6){animation-delay:.30s}.grp.open .sub a:nth-child(7){animation-delay:.35s}.grp.open .sub a:nth-child(n+8){animation-delay:.4s}
+ @keyframes subit{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+ .grp.open .sub a:hover{transform:translateX(5px)}
+ .grp.open .sub a svg{transition:transform .25s}.grp.open .sub a:hover svg{transform:scale(1.2) rotate(-6deg)}
+ .grp>a em{transition:transform .35s cubic-bezier(.3,1.4,.5,1)}
+}
+
+.cx{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(125deg,color-mix(in srgb,var(--sky) 9%,var(--card)) 0%,var(--card) 48%,color-mix(in srgb,#12b5a6 8%,var(--card)) 100%)}
+.cx::before,.cx::after{content:"";position:absolute;border-radius:50%;z-index:-1;pointer-events:none}
+.cx::before{width:340px;height:340px;left:-110px;bottom:-170px;border:34px solid color-mix(in srgb,var(--sky) 9%,transparent);animation:cxo 14s ease-in-out infinite alternate}
+.cx::after{width:200px;height:200px;left:34%;top:-100px;background:radial-gradient(circle,rgba(245,165,36,.20),transparent 70%);animation:cxo 11s ease-in-out infinite alternate-reverse}
+@keyframes cxo{to{transform:translate(26px,-18px) scale(1.12)}}
+.cxl{position:relative;padding-left:6px}
+.wl-date{display:inline-flex;align-self:flex-start;align-items:center;gap:8px;margin:2px 0 0;font-size:clamp(12.5px,.2vw + 11.5px,14.5px);font-weight:600;color:var(--mut);animation:wlin .8s .1s cubic-bezier(.2,.8,.2,1) both}
+.wl-date::before{content:"";width:26px;height:3px;border-radius:3px;background:linear-gradient(90deg,#f5a524,#12b5a6)}
+.wl-ic{width:70px;height:70px;box-shadow:0 10px 26px color-mix(in srgb,currentColor 25%,transparent)}.wl-ic svg{width:40px;height:40px}
+.wl-rot{margin-top:2px;padding:10px 12px;border-radius:99px;background:color-mix(in srgb,var(--card) 70%,transparent);border:1px solid var(--bd);align-self:flex-start;box-shadow:0 6px 18px rgba(24,40,90,.06)}
+.rw{background:linear-gradient(100deg,#ffe9a8,#fff3c9);color:#4a3600}
+:root[data-theme=dark] .rw{background:#4a4120;color:#ffe9a8}
+/* banner */
+.cpa{box-shadow:0 18px 40px rgba(18,40,90,.22)}
+.cpa .bd{position:absolute;border-radius:50%;pointer-events:none;z-index:0}
+.cpa .bd1{width:300px;height:300px;right:-80px;top:-120px;background:radial-gradient(circle at 35% 35%,rgba(255,255,255,.26),rgba(255,255,255,.04) 70%);animation:bdf 12s ease-in-out infinite alternate}
+.cpa .bd2{width:180px;height:180px;right:16%;bottom:-90px;border:22px solid rgba(255,255,255,.09);animation:bdf 9s ease-in-out infinite alternate-reverse}
+.cpa .bd3{width:90px;height:90px;left:44%;top:14%;background:rgba(255,255,255,.07);animation:bdf 7s ease-in-out infinite alternate}
+@keyframes bdf{to{transform:translate(-26px,20px) scale(1.12)}}
+.sl2{z-index:1;opacity:0;visibility:hidden}.sl2.on{z-index:2}
+.sl2.on>*{animation:slin .7s cubic-bezier(.2,.8,.2,1) both}
+.sl2.on>*:nth-child(2){animation-delay:.08s}.sl2.on>*:nth-child(3){animation-delay:.16s}.sl2.on>*:nth-child(4){animation-delay:.24s}
+@keyframes slin{from{opacity:0;transform:translateX(34px)}to{opacity:1;transform:none}}
+.sl2 small{align-self:flex-start;padding:5px 14px;border-radius:99px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);opacity:1;font-weight:600;letter-spacing:.03em}
+.bcta{box-shadow:0 8px 20px rgba(0,0,0,.25);transition:transform .2s,box-shadow .2s}.bcta:hover{transform:translateY(-2px) scale(1.04)}
+.bdots{position:absolute;left:0;right:0;bottom:18px;display:flex;justify-content:center;gap:8px;z-index:3}
+.bdt{width:9px;height:9px;padding:0;border-radius:99px;border:0;background:rgba(255,255,255,.45);transition:width .35s,background .3s}
+.bdt.on{width:30px;background:#fff}
+.bpr{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.14);z-index:3}
+.bpr i{display:block;height:100%;width:100%;transform-origin:left;background:#ffc61a;animation:bpr 5s linear both}
+@keyframes bpr{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+@media(max-width:800px){.cx::before{width:220px;height:220px;border-width:24px}.wl-ic{width:58px;height:58px}.wl-ic svg{width:33px;height:33px}.bdots{bottom:12px}}
+@media(prefers-reduced-motion:reduce){.cx::before,.cx::after,.cpa .bd,.sl2.on>*,.bpr i,.wl-date,.grp.open .sub,.grp.open .sub *{animation:none!important}}
+.wl-rot{flex-wrap:nowrap;gap:8px;padding:7px 8px 7px 16px;max-width:100%}.wl-rot em{white-space:nowrap}.rw{min-width:0;flex:1 1 auto;width:230px;max-width:100%;overflow:hidden}.rw i{overflow:hidden;text-overflow:ellipsis}
+@media(max-width:420px){.wl-rot em{display:none}.wl-rot{padding-left:8px}}
+@media(min-width:1001px){.cx{grid-template-columns:minmax(380px,1fr) 1.5fr}}.rw{width:275px}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><div class="bgd"></div><div class="bgp"><i style="--x:6%;--s:10px;--d:19s;--t:-3s"></i><i style="--x:14%;--s:16px;--d:26s;--t:-11s"></i><i style="--x:23%;--s:8px;--d:17s;--t:-6s"></i><i style="--x:31%;--s:20px;--d:30s;--t:-19s"></i><i style="--x:40%;--s:12px;--d:22s;--t:-9s"></i><i style="--x:49%;--s:9px;--d:18s;--t:-14s"></i><i style="--x:57%;--s:18px;--d:28s;--t:-4s"></i><i style="--x:66%;--s:11px;--d:21s;--t:-16s"></i><i style="--x:74%;--s:15px;--d:25s;--t:-8s"></i><i style="--x:82%;--s:8px;--d:16s;--t:-12s"></i><i style="--x:89%;--s:19px;--d:29s;--t:-1s"></i><i style="--x:95%;--s:12px;--d:23s;--t:-17s"></i></div></div>
 
@@ -1602,15 +1655,18 @@ function heroHTML(pm,hr){
   sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'}" style="background:${HB[i%HB.length]}">${p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi).slice(0,160))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-wave" aria-hidden="true">👋</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
+ <div class="wl-date">${new Date().toLocaleDateString('id-ID',{timeZone:'Asia/Jakarta',weekday:'long',day:'numeric',month:'long',year:'numeric'})}</div>
  <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
  <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ajukan dan pantau SPJ</i><i>Pinjam Ruang Rapat atau PST</i><i>Ambil nomor surat keluar</i></span></div></div>
- <div class="cxr"><div class="cpa" id="hbn">${sl}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
+ <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
 function quickHTML(){const q=[['surat_keluar','Ambil nomor surat keluar'],['surat_tugas','Ambil nomor surat tugas'],['pengajuan','Ajukan dan pantau SPJ'],['ruangan','Pinjam Ruang Rapat atau PST']];
  return `<div class="qk">${q.map(x=>`<button type="button" class="qi" data-go="${x[0]}"><span class="qic">${IC[x[0]]}</span><span><b>${esc(nm(x[0]))}</b><small>${x[1]}</small></span></button>`).join('')}</div>`}
 function heroBind(){
  const m=document.getElementById('hbn');if(!m)return;clearInterval(hbT);
  const s=[...m.querySelectorAll('.sl2')];let i=0;
- const show=n=>{i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k==i))};
+ const dt=[...m.querySelectorAll('.bdt')],pb=m.querySelector('.bpr i');
+ const show=n=>{i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k==i));dt.forEach((x,k)=>x.classList.toggle('on',k==i));if(pb){pb.style.animation='none';void pb.offsetWidth;pb.style.animation=''}};
+ dt.forEach((x,k)=>x.onclick=()=>{show(k);run()});
  const run=()=>{clearInterval(hbT);if(s.length>1)hbT=setInterval(()=>{if(!document.body.contains(m))return clearInterval(hbT);show(i+1)},5000)};
  const pv=m.querySelector('.pv'),nx=m.querySelector('.nx');if(pv)pv.onclick=()=>{show(i-1);run()};if(nx)nx.onclick=()=>{show(i+1);run()};
  run()}
