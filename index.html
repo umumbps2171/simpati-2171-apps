@@ -1203,6 +1203,21 @@ html body #app{max-width:1760px;padding-left:clamp(20px,5.5vw,112px);padding-rig
 }
 @media(max-width:380px){.wl-live{display:none}}
 @media(prefers-reduced-motion:reduce){#bgfx *,.wl-ic,.wl-ic::before,.wl-ic::after,.wl-ic *,.wl-wave,.wl-live i,.cxs span,.cxs b,.cxl h1,.wl-rot,.rw i,.cx,.qk .qi{animation:none!important}.rw i:not(:first-child){display:none}}
+
+/* ===== Revisi 2: margin menu lebih lebar dari isi, sapaan lebih kecil, nama tanpa animasi, tombol banner transparan ===== */
+html body #app{max-width:2400px;padding-left:clamp(14px,1.7vw,34px);padding-right:clamp(14px,1.7vw,34px)}
+html body #app main{padding-left:clamp(0px,2.4vw,46px);padding-right:clamp(0px,2.4vw,46px)}
+.cxs{font-size:clamp(22px,1.2vw + 12px,36px);margin:10px 0 14px}
+.cxs .nm{background:none!important;-webkit-text-fill-color:currentColor;color:var(--sky);animation:wlin .8s .18s cubic-bezier(.2,.8,.2,1) both}
+:root[data-theme=dark] .cxs .nm{color:#8fb8f5}
+.wl-rot{font-size:clamp(14px,.3vw + 13px,16.5px)}
+.bnv{background:rgba(255,255,255,.16)!important;color:#fff!important;border:1.5px solid rgba(255,255,255,.7)!important;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);transition:background .2s,transform .2s}
+.bnv:hover{background:rgba(255,255,255,.32)!important}
+.sl2 h2{font-size:clamp(24px,1.5vw + 14px,42px)}
+.sl2 p{font-size:clamp(14px,.3vw + 13px,17.5px);max-width:620px}
+.sl2 small{font-size:clamp(13px,.2vw + 12px,15px)}
+.bcta{padding:11px 26px;font-size:clamp(14px,.2vw + 13px,16px)}
+@media(max-width:800px){html body #app{padding-left:0;padding-right:0}}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bl b1"></i><i class="bl b2"></i><i class="bl b3"></i><div class="bgd"></div><div class="bgp"><i style="--x:6%;--s:10px;--d:19s;--t:-3s"></i><i style="--x:14%;--s:16px;--d:26s;--t:-11s"></i><i style="--x:23%;--s:8px;--d:17s;--t:-6s"></i><i style="--x:31%;--s:20px;--d:30s;--t:-19s"></i><i style="--x:40%;--s:12px;--d:22s;--t:-9s"></i><i style="--x:49%;--s:9px;--d:18s;--t:-14s"></i><i style="--x:57%;--s:18px;--d:28s;--t:-4s"></i><i style="--x:66%;--s:11px;--d:21s;--t:-16s"></i><i style="--x:74%;--s:15px;--d:25s;--t:-8s"></i><i style="--x:82%;--s:8px;--d:16s;--t:-12s"></i><i style="--x:89%;--s:19px;--d:29s;--t:-1s"></i><i style="--x:95%;--s:12px;--d:23s;--t:-17s"></i></div></div>
 
@@ -1588,7 +1603,6 @@ function heroHTML(pm,hr){
  const w=sapaTipe();
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-wave" aria-hidden="true">👋</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
  <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
- <h1><span>SIMPATI - 2171</span> siap melayani kebutuhan administrasi Anda.</h1>
  <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ajukan dan pantau SPJ</i><i>Pinjam Ruang Rapat atau PST</i><i>Ambil nomor surat keluar</i></span></div></div>
  <div class="cxr"><div class="cpa" id="hbn">${sl}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
 function quickHTML(){const q=[['surat_keluar','Ambil nomor surat keluar'],['surat_tugas','Ambil nomor surat tugas'],['pengajuan','Ajukan dan pantau SPJ'],['ruangan','Pinjam Ruang Rapat atau PST']];
