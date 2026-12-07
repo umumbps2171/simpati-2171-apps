@@ -935,6 +935,129 @@ nav{border-color:var(--bd)}
  #bs a svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
  nav{background:var(--card)!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;z-index:40}
 }
+
+/* ===== v4: sidebar biru kaca ala iPhone, rail ikon saat diminimalkan, dashboard baru ===== */
+/* latar warna di belakang sidebar supaya efek kaca terlihat */
+#app::before{content:"";position:fixed;left:0;top:0;bottom:0;width:330px;z-index:-1;pointer-events:none;transition:width .4s cubic-bezier(.3,.8,.3,1);
+ background:radial-gradient(210px 250px at 90px 110px,rgba(48,128,255,.50),transparent 70%),radial-gradient(230px 270px at 190px 52%,rgba(18,181,166,.34),transparent 70%),radial-gradient(250px 290px at 100px 94%,rgba(122,140,255,.46),transparent 70%)}
+#app.nav-off::before{width:190px}
+#app::before{-webkit-mask-image:linear-gradient(90deg,#000 45%,transparent);mask-image:linear-gradient(90deg,#000 45%,transparent)}
+@media(max-width:800px){#app::before{display:none}}
+
+/* warna teks & elemen di dalam sidebar */
+:root:root:root nav,:root:root:root nav b,:root:root:root nav a{color:#fff}
+:root:root:root nav a svg{opacity:.96}
+:root:root:root nav a:hover{background:rgba(255,255,255,.18)}
+:root:root:root nav a.on{background:linear-gradient(180deg,rgba(255,255,255,.97),rgba(255,255,255,.84));color:#0a3a9c;box-shadow:0 8px 20px rgba(6,30,100,.30),inset 0 1px 0 #fff}
+:root:root:root .grp.act>a{background:rgba(255,255,255,.22);color:#fff}
+:root:root:root .nl{color:rgba(255,255,255,.68);opacity:1}
+:root:root:root .bn{color:#fff;text-shadow:0 1px 6px rgba(6,30,100,.35)}
+:root:root:root .bn em{color:rgba(255,255,255,.74)}
+:root:root:root nav b i{background:rgba(255,255,255,.94);border-radius:12px;padding:4px;box-shadow:0 4px 12px rgba(6,30,100,.25),inset 0 1px 0 #fff}
+:root:root:root #nc{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.34)}
+:root:root:root #nc:hover{background:rgba(255,255,255,.34)}
+:root:root:root #clk{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.36);color:#fff;box-shadow:inset 0 1px 0 rgba(255,255,255,.4)}
+:root:root:root #clk:hover{background:rgba(255,255,255,.26)}
+:root:root:root .ct b{background:rgba(255,255,255,.26);color:#fff}
+:root:root:root .cd{color:rgba(255,255,255,.82)}
+:root:root:root #cbar{background:#cfe6ff}
+:root:root:root .cp{color:rgba(255,255,255,.72)}
+:root:root:root nav .bd{background:rgba(255,255,255,.26);color:#fff}
+:root:root:root nav::-webkit-scrollbar{width:0}
+
+@media(min-width:801px){
+ /* kaca biru: sheen putih di atas, gradasi biru, blur + saturasi */
+ :root:root:root nav::before{background:radial-gradient(130% 52% at 22% -6%,rgba(255,255,255,.44),transparent 62%),linear-gradient(165deg,rgba(70,144,255,.74),rgba(20,76,200,.68) 55%,rgba(10,52,165,.76))!important;
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%)}
+ :root:root:root nav{border:1px solid rgba(255,255,255,.46);box-shadow:0 18px 48px rgba(16,64,170,.40),inset 0 1px 0 rgba(255,255,255,.6),inset 0 -1px 0 rgba(255,255,255,.14)}
+ /* submenu melayang: kaca biru juga */
+ :root:root:root .grp.open .sub{background:linear-gradient(165deg,rgba(54,128,252,.86),rgba(14,64,180,.84));border:1px solid rgba(255,255,255,.42);
+  -webkit-backdrop-filter:blur(26px) saturate(190%);backdrop-filter:blur(26px) saturate(190%);box-shadow:0 18px 48px rgba(10,44,130,.45),inset 0 1px 0 rgba(255,255,255,.5)}
+ :root:root:root .sub a:hover{background:rgba(255,255,255,.2)}
+ :root:root:root .sub a.on{background:rgba(255,255,255,.95);color:#0a3a9c}
+
+ /* ---- diminimalkan: tinggal rail ikon, logo & ikon menu tetap terlihat ---- */
+ #app.nav-off{grid-template-columns:84px 1fr}
+ #app.nav-off nav{opacity:1;pointer-events:auto;padding:14px 10px 12px;margin:12px 8px 12px 12px}
+ #app.nav-off nav b{flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:2px 0 10px}
+ #app.nav-off nav b i{width:44px;height:44px}
+ #app.nav-off #nc{position:static;margin:0;transform:rotate(180deg)}
+ #app.nav-off .bn,#app.nav-off #nbar,#app.nav-off nav a span,#app.nav-off nav a em,#app.nav-off .cp,#app.nav-off #clk{display:none}
+ #app.nav-off .nl{font-size:0;line-height:0;height:1px;padding:0;margin:8px 16px;background:rgba(255,255,255,.3);border-radius:1px}
+ #app.nav-off nav a{justify-content:center;padding:12px 0;gap:0}
+ #app.nav-off nav a svg{width:22px;height:22px}
+ #app.nav-off #mb,#app.nav-off #tbn,#app.nav-off #tbl{display:none}
+}
+
+/* laci menu di HP juga biru kaca */
+@media(max-width:800px){
+ :root:root:root nav{background:linear-gradient(165deg,rgba(44,116,245,.93),rgba(12,58,172,.95))!important;-webkit-backdrop-filter:blur(24px) saturate(180%)!important;backdrop-filter:blur(24px) saturate(180%)!important;border-right:1px solid rgba(255,255,255,.35)}
+ :root:root:root .sub a.on{background:rgba(255,255,255,.95);color:#0a3a9c}
+}
+
+/* ---- statistik persuratan: lebih kecil ---- */
+.cards{grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:4px 0 14px}
+.cards .card{padding:10px 12px 10px 16px;border-radius:14px}
+.cards .card::before{width:4px}
+.cards .ch{font-size:12px;gap:6px;line-height:1.3}
+.cards .ch i{width:8px;height:8px}
+.cards .cn{font-size:24px;margin:2px 0 4px}
+.cards .cf{gap:6px;flex-wrap:nowrap}
+.cards .chip{font-size:10.5px;padding:1px 7px;white-space:nowrap}.cards .chip small{display:none}
+.cards .card svg{width:52px;height:20px;flex:none}
+.yr{margin:8px 0}.yr button{padding:3px 12px;font-size:12px}
+
+/* ---- Daftar Pengajuan Keuangan ---- */
+.pkl{padding:0!important;overflow:hidden;position:relative;border-top:4px solid #2a62c9}
+.pkl-h{display:flex;align-items:center;gap:12px;padding:16px 20px 10px}
+.pkl-h h2{font-size:17px;line-height:1.2}
+.pkl-h small{display:block;color:var(--mut);font-size:12.5px;font-weight:500;margin-top:2px}
+.pkl-h button{margin-left:auto;padding:6px 14px;border-radius:99px;font-size:13px;flex:none}
+.pkl-s{display:flex;gap:6px;overflow-x:auto;padding:0 20px 12px;scrollbar-width:none}.pkl-s::-webkit-scrollbar{display:none}
+.pkl-s button{flex:none;display:inline-flex;align-items:center;gap:6px;padding:4px 11px;border-radius:99px;font-size:11.5px;font-weight:700;color:var(--tx);
+ background:color-mix(in srgb,var(--c) 11%,transparent);border:1px solid color-mix(in srgb,var(--c) 30%,transparent);transition:transform .15s,background .15s}
+.pkl-s button:hover{transform:translateY(-1px);background:color-mix(in srgb,var(--c) 20%,transparent)}
+.pkl-s button i{width:7px;height:7px;border-radius:50%;background:var(--c)}
+.pkl-s button b{font-size:11px;padding:0 6px;border-radius:99px;background:var(--c);color:#fff}
+.pkl-th,.pkr{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1.6fr) 190px;gap:14px;align-items:center;padding:0 20px}
+.pkl-th{padding-top:8px;padding-bottom:8px;font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);background:var(--sky2)}
+.pkl-l{max-height:410px;overflow:auto}
+.pkr{padding-top:11px;padding-bottom:11px;border-bottom:1px solid var(--bd);cursor:pointer;transition:background .15s,transform .15s;position:relative}
+.pkr:last-child{border-bottom:0}
+.pkr:hover{background:var(--sky2);transform:translateX(3px)}
+.pkr::before{content:"";position:absolute;left:0;top:10px;bottom:10px;width:3px;border-radius:0 3px 3px 0;background:var(--c);opacity:0;transition:opacity .15s}
+.pkr:hover::before{opacity:1}
+.pkr .who{display:flex;align-items:center;gap:10px;min-width:0}
+.pkr .who .av{width:34px;height:34px;border-radius:50%;font-size:11px}
+.pkr .who>span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;font-size:13.5px}
+.pkr .nmp{min-width:0}.pkr .nmp b{display:block;font-size:14px;line-height:1.3;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pkr .nmp small{display:block;color:var(--mut);font-size:12px}
+.pkl-th span:last-child{text-align:right}.pkr .st{justify-self:end;white-space:nowrap;font-size:11.5px;padding:4px 11px;max-width:190px;overflow:hidden;text-overflow:ellipsis;box-shadow:0 3px 10px color-mix(in srgb,var(--c) 35%,transparent)}
+@media(max-width:700px){.pkl-th{display:none}.pkr{grid-template-columns:minmax(0,1fr) auto;row-gap:6px}.pkr .who{grid-column:1/-1}.pkr .nmp{grid-column:1}.pkr .st{grid-column:2}}
+
+/* ---- Matriks Pegawai harian di beranda ---- */
+.dmx{padding:0!important;overflow:hidden;border-top:4px solid #f97316;margin:14px 0}
+.dmx-h{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:16px 20px 10px}
+.dmx-h h2{font-size:17px;line-height:1.2;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.dmx-h small{display:block;color:var(--mut);font-size:12.5px;font-weight:500;margin-top:2px}
+.dmx-nav{margin-left:auto;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.dmx-nav button{height:32px;min-width:32px;padding:0 12px;border-radius:99px;font-size:13px}
+.dmx-sum{display:flex;gap:8px;flex-wrap:wrap;padding:0 20px 14px}
+.dmx-sum span{display:inline-flex;align-items:center;gap:7px;padding:5px 12px;border-radius:99px;font-size:12.5px;font-weight:700;background:color-mix(in srgb,var(--c) 14%,transparent)}
+.dmx-sum i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.dmx-g{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;padding:0 20px 20px}
+.dmx-c{display:flex;gap:12px;align-items:flex-start;padding:12px 14px 12px 18px;border-radius:16px;border:1px solid var(--bd);background:var(--card);position:relative;overflow:hidden;transition:transform .18s,box-shadow .18s}
+.dmx-c:hover{transform:translateY(-2px);box-shadow:var(--sh)}
+.dmx-c::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--c)}
+.dmx-av{width:38px;height:38px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-weight:800;font-size:12px;flex:none}
+.dmx-b{min-width:0;flex:1}
+.dmx-b b{display:block;font-size:14px;line-height:1.3}
+.dmx-b small{display:block;color:var(--mut);font-size:12.5px;line-height:1.4;overflow-wrap:anywhere;margin-top:2px}
+.dmx-b small.tm{font-size:11.5px;opacity:.85}
+.dmx-k{font-size:10.5px;font-weight:800;padding:2px 8px;border-radius:99px;background:var(--c);color:#fff;flex:none;letter-spacing:.03em}
+.dmx-k.c{color:#3a2a00}
+.dmx .empty{padding:26px 20px 30px}
+@media(max-width:700px){.dmx-nav{margin-left:0;width:100%}.dmx-g{padding:0 14px 16px}.dmx-h,.dmx-sum{padding-left:14px;padding-right:14px}}
 </style></head><body>
 
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
@@ -1058,7 +1181,7 @@ const ini=n=>String(n||'?').replace(/[^A-Za-z ]/g,'').split(/\s+/).filter(Boolea
 const ZN=[['WIB','Asia/Jakarta'],['WITA','Asia/Makassar'],['WIT','Asia/Jayapura']];let zi=0,ckt;
 const sapa=()=>{const j=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Jakarta',hour:'2-digit',hourCycle:'h23'});return j<11?'Selamat Pagi':j<15?'Selamat Siang':j<18?'Selamat Sore':'Selamat Malam'};
 const NAV_MS=5*60*1000;let navT;
-function setNav(open){const a=$('#app');a.classList.toggle('nav-off',!open);clearTimeout(navT);
+function setNav(open){const a=$('#app');a.classList.toggle('nav-off',!open);clearTimeout(navT);document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'));const nc=$('#nc');if(nc){nc.title=open?'Ciutkan menu':'Perluas menu';nc.setAttribute('aria-label',nc.title)}
  if(open){const b=$('#nbar');if(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''}}}
 function tickClk(){const n=new Date(),z=ZN[zi][1],p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(n).map(x=>[x.type,x.value]));
  const set=(id,v)=>{const e=$(id);if(e&&e.textContent!=v){e.textContent=v;e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}};
@@ -1184,9 +1307,9 @@ async function boot(){
  $('#nav').innerHTML='<b><i><img src="logo-bps.png" alt="Logo BPS" onerror="noLogo(this)"></i><span class="bn">SIMPATI - 2171<em>BPS Kota Batam</em></span><button id="nc" type="button" title="Tutup menu" aria-label="Tutup menu">‹</button><div id="nbar"></div></b>'+'<div class="nl">Menu</div>'+ni('dashboard','Beranda')+(gh=>'<div class="nl">Layanan</div>'+GR.filter(g=>g[0]!='pengaturan').map(gh).join('')+'<div class="nl">Lainnya</div>'+ni('link_app','Link Aplikasi BPS')+GR.filter(g=>g[0]=='pengaturan').map(gh).join(''))(g=>`<div class="grp" data-k="${g[0]}"><a data-g="1">${IC[g[0]]}<span>${g[1]}</span><em>▾</em></a><div class="sub">${g[2].map(v=>ni(v,nm(v))).join('')}</div></div>`)
   +(ad?'':`<a href="${DRIVE}" target="_blank" rel="noopener" data-x="1">${IC.format}<span>Format Dokumen</span></a>`)
   +`<span class="sp"></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div><div class="cp">© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</div>`;
- buildBn();
+ buildBn();document.querySelectorAll('#nav a').forEach(a=>{const s=a.querySelector('span');if(s)a.title=s.textContent.trim()});
  const closeNav=()=>{$('#nav').classList.remove('show');$('#ov').classList.remove('show');document.body.classList.remove('lock')};
- $('#nav').onclick=e=>{if(e.target.closest('#nc'))return;if(innerWidth>800)setNav(true);const a=e.target.closest('a');if(!a)return;if(a.dataset.x)return closeNav();if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));g.classList.toggle('open',!o);if(innerWidth>800&&!o){const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect(),s=g.querySelector('.sub');s.style.left=(n.right+8)+'px';s.style.top=Math.max(12,Math.min(r.top,innerHeight-s.offsetHeight-12))+'px'}return}go(a.dataset.v);closeNav()};
+ $('#nav').onclick=e=>{if(e.target.closest('#nc'))return;const a=e.target.closest('a');if(!a)return;if(a.dataset.x)return closeNav();if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));g.classList.toggle('open',!o);if(innerWidth>800&&!o){const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect(),s=g.querySelector('.sub');s.style.left=(n.right+8)+'px';s.style.top=Math.max(12,Math.min(r.top,innerHeight-s.offsetHeight-12))+'px'}return}go(a.dataset.v);closeNav()};
  const _cg=()=>{if(innerWidth>800)document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'))};$('#nav').addEventListener('scroll',_cg);addEventListener('resize',_cg);
  document.addEventListener('click',e=>{if(innerWidth>800&&!e.target.closest('.grp'))document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'))});
  $('#mb').onclick=()=>{if(innerWidth>800)return setNav(true);const o=$('#nav').classList.toggle('show');$('#ov').classList.toggle('show',o);document.body.classList.toggle('lock',o)};$('#ov').onclick=closeNav;
@@ -1209,7 +1332,7 @@ async function boot(){
  document.addEventListener('click',e=>{if(!e.target.closest('#um,#uc'))tutupUm()});document.addEventListener('keydown',e=>{if(e.key=='Escape'){tutupUm();closeNav()}});
  const zc=()=>{zi=(zi+1)%3;tickClk()};$('#clk').onclick=zc;$('#clk').onkeydown=e=>{if(e.key=='Enter'||e.key==' ')zc()};
  clearInterval(ckt);ckt=setInterval(tickClk,1000);tickClk();
- $('#nc').onclick=()=>setNav(false);setNav(true);
+ $('#nc').onclick=()=>setNav($('#app').classList.contains('nav-off'));setNav(true);
  go('dashboard');
  pwBanner()
 }
@@ -1252,9 +1375,50 @@ function pkStatHTML(pk,y){
  const a=(pk.data||[]).filter(r=>String(r.tgl_serah).slice(0,4)==String(y)),c={};STATUS.forEach(s=>c[s]=a.filter(r=>r.status==s).length);
  const mx=Math.max(1,...Object.values(c));
  return `<div class="pn"><h2>Statistik Pengajuan Keuangan, ${y}</h2><p class="muted" style="margin:2px 0 8px;font-size:13px">Berdasarkan status pengajuan · Total ${a.length} pengajuan</p>`+STATUS.map(s=>`<div class="stt" data-pj="${s}" role="button" tabindex="0" title="Buka Pengajuan Keuangan"><span><i style="background:${SC[s]}"></i>${s}</span><div class="stb"><u style="width:${c[s]/mx*100}%;background:${SC[s]}"></u></div><b>${c[s]}</b></div>`).join('')+'</div>'}
+
+// ===== Daftar Pengajuan Keuangan (beranda) =====
+function pkListHTML(pk){
+ if(pk.error)return '<div class="pn pkl"><div class="pkl-h"><h2>Daftar Pengajuan Keuangan</h2></div><p class="empty">Data pengajuan keuangan belum bisa dimuat.</p></div>';
+ const act=(pk.data||[]).filter(r=>!arsip(r)),cnt={};STATUS.forEach(s=>cnt[s]=act.filter(r=>r.status==s).length);
+ const top=act.slice(0,8);
+ return `<div class="pn pkl"><div class="pkl-h"><span class="pi" style="--c:#2a62c9">${IC.pengajuan||IC.keuangan}</span><div><h2>Daftar Pengajuan Keuangan</h2><small>${act.length} pengajuan berjalan${act.length>top.length?' · '+top.length+' terbaru ditampilkan':''}</small></div><button id="lpk">Lihat semua</button></div>
+ <div class="pkl-s">${STATUS.filter(s=>cnt[s]).map(s=>`<button data-pj="${s}" style="--c:${SC[s]}" title="Buka Pengajuan Keuangan: ${s}"><i></i>${s}<b>${cnt[s]}</b></button>`).join('')}</div>
+ <div class="pkl-th"><span>Pengaju</span><span>Nama Pengajuan</span><span>Status</span></div>
+ <div class="pkl-l">${top.map(r=>`<div class="pkr" data-pg="1" role="button" tabindex="0" style="--c:${SC[r.status]||'#2a62c9'}" title="Buka Pengajuan Keuangan"><div class="who"><span class="av" style="background:${SC[r.status]||'#2a62c9'}">${esc(ini(r.pegawai))}</span><span>${esc(r.pegawai||'-')}</span></div><div class="nmp"><b>${esc(r.nama_spj||'-')}</b><small>${r.tgl_serah?'Diserahkan '+tgl(r.tgl_serah):''}</small></div><span class="st" style="--c:${SC[r.status]||'#667085'}">${esc(r.status)}</span></div>`).join('')||'<p class="empty">Belum ada pengajuan berjalan.</p>'}</div></div>`}
+
+// ===== Matriks Pegawai per hari (beranda) =====
+let dmxD='';
+const dmxGeser=(iso,n)=>{const d=new Date(iso+'T00:00:00Z');d.setUTCDate(d.getUTCDate()+n);return d.toISOString().slice(0,10)};
+function dmxKepala(d,hr,ket,sum){
+ const lbl=new Date(d+'T00:00:00').toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'});
+ const rr=d==hr?'<span class="chip">Hari ini</span>':'';
+ const info=ket?`<span class="chip dn">${esc(ket)}</span>`:'';
+ return `<div class="dmx-h"><span class="pi" style="--c:#f97316">${IC.matriks}</span><div><h2>Matriks Pegawai ${rr}${info}</h2><small>Kegiatan pegawai pada ${lbl}</small></div>
+ <div class="dmx-nav"><button id="dmp" title="Hari sebelumnya" aria-label="Hari sebelumnya">‹</button><button id="dmt" ${d==hr?'disabled':''}>Hari ini</button><button id="dmn" title="Hari berikutnya" aria-label="Hari berikutnya">›</button><button id="dmo" class="p">Buka Matriks</button></div></div>${sum||''}`}
+function dmxPasang(d){
+ const g=id=>document.getElementById(id);
+ if(g('dmp'))g('dmp').onclick=()=>dashMx(dmxGeser(d,-1));
+ if(g('dmn'))g('dmn').onclick=()=>dashMx(dmxGeser(d,1));
+ if(g('dmt'))g('dmt').onclick=()=>dashMx(hari());
+ if(g('dmo'))g('dmo').onclick=()=>go('matriks')}
+async function dashMx(iso){
+ if(!document.getElementById('dmx'))return;
+ const hr=hari(),d=iso||hr;dmxD=d;
+ document.getElementById('dmx').innerHTML=dmxKepala(d,hr,'')+'<p class="empty">Memuat…</p>';dmxPasang(d);
+ const [t,l]=await Promise.all([db.from('matriks_kegiatan').select('pegawai,tim,jenis,kegiatan,keterangan').eq('tanggal',d).limit(500),db.from('hari_libur').select('keterangan').eq('tanggal',d)]);
+ const box=document.getElementById('dmx');if(!box||dmxD!==d)return;
+ if(t.error){box.innerHTML=dmxKepala(d,hr,'')+'<p class="empty">Data Matriks Pegawai belum bisa dimuat.</p>';dmxPasang(d);return}
+ const libur=l&&!l.error&&l.data&&l.data[0]?(l.data[0].keterangan||'Libur'):'',wk=isoDow(d)>5,ket=libur?('Libur: '+libur):(wk?'Akhir pekan':'');
+ const ord={perjadin:0,translok:1,cuti:2},CW={translok:'#3b82f6',perjadin:'#f97316',cuti:'#f5b301'};
+ const a=(t.data||[]).filter(r=>r.pegawai&&!MX_BUKAN.test(r.pegawai)&&MX_NAMA[r.jenis]).sort((x,y)=>(ord[x.jenis]-ord[y.jenis])||x.pegawai.localeCompare(y.pegawai,'id'));
+ const c={translok:0,perjadin:0,cuti:0};a.forEach(r=>c[r.jenis]++);
+ const sum=a.length?`<div class="dmx-sum">${['perjadin','translok','cuti'].map(j=>`<span style="--c:${CW[j]}"><i></i>${MX_NAMA[j]} (${MX_KODE[j]}) <b>${c[j]}</b></span>`).join('')}<span style="--c:#64748b"><i></i>Total <b>${a.length}</b> pegawai</span></div>`:'';
+ const isi=a.length?`<div class="dmx-g">${a.map(r=>`<div class="dmx-c" style="--c:${CW[r.jenis]}"><span class="dmx-av">${esc(ini(r.pegawai))}</span><div class="dmx-b"><b>${esc(r.pegawai)}</b><small>${esc(r.kegiatan||(r.jenis=='cuti'?'Cuti':'Kegiatan belum diisi'))}</small>${r.tim?`<small class="tm">Tim ${esc(r.tim)}</small>`:''}${r.keterangan?`<small class="tm">${esc(r.keterangan)}</small>`:''}</div><span class="dmx-k ${MX_CLS[r.jenis]=='c'?'c':''}">${MX_KODE[r.jenis]}</span></div>`).join('')}</div>`
+  :`<p class="empty"><b>Belum ada kegiatan tercatat</b><br>${ket?esc(ket)+' · ':''}Belum ada pegawai yang diisi di Matriks Pegawai pada tanggal ini.</p>`;
+ box.innerHTML=dmxKepala(d,hr,ket,sum)+isi;dmxPasang(d)}
 async function dash(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
- const ks=Object.keys(J),hr=hari(),[{data},rm,pk,pmq,agq]=await Promise.all([db.from('register').select('jenis,tahun,tanggal,tim').limit(10000),db.from('ruangan').select('tanggal,ruangan,kegiatan,tim,pegawai').gte('tanggal',hr).order('tanggal').order('dibuat_pada').limit(8),db.from('pengajuan_keuangan').select('status,tgl_serah').limit(10000),db.from('pengumuman').select('*').eq('aktif',true).order('tanggal',{ascending:false}).order('dibuat_pada',{ascending:false}),db.from('anggaran').select('*').order('tahun',{ascending:false}).order('urut')]);
+ const ks=Object.keys(J),hr=hari(),[{data},rm,pk,pmq,agq]=await Promise.all([db.from('register').select('jenis,tahun,tanggal,tim').limit(10000),db.from('ruangan').select('tanggal,ruangan,kegiatan,tim,pegawai').gte('tanggal',hr).order('tanggal').order('dibuat_pada').limit(8),db.from('pengajuan_keuangan').select('*').order('dibuat_pada',{ascending:false}).limit(400),db.from('pengumuman').select('*').eq('aktif',true).order('tanggal',{ascending:false}).order('dibuat_pada',{ascending:false}),db.from('anggaran').select('*').order('tahun',{ascending:false}).order('urut')]);
  const all=data||[],cy=new Date().getFullYear(),yrs=[...new Set([cy,...all.map(r=>r.tahun)])].sort((x,y)=>y-x).slice(0,4);
  if(!yrs.includes(dy))dy=cy;
  const m={};ks.forEach(k=>m[k]=Array(12).fill(0));
@@ -1268,13 +1432,17 @@ async function dash(){
  <div class="yr">${yrs.map(y=>`<button class="${y==dy?'on':''}" data-y="${y}">${y}</button>`).join('')}</div>
  <div class="cards">${ks.map(k=>{const t=m[k].reduce((x,y)=>x+y,0),d=dy==cy?m[k][bi]-(bi?m[k][bi-1]:0):null;
   return `<div class="card" data-go="${k}" role="button" tabindex="0" style="--cc:${CL[k]}" title="Buka ${J[k].t}"><div class="ch"><i style="background:${CL[k]}"></i>${J[k].t}</div><div class="cn">${t}</div><div class="cf">${d===null?'<span class="muted">Total '+dy+'</span>':`<span class="chip ${d<0?'dn':''}">${d<0?'▼':'▲'} ${Math.abs(d)} <small>vs bulan lalu</small></span>`}${spark(m[k],CL[k])}</div></div>`}).join('')}</div>
- <div class="dg">${pkStatHTML(pk,dy)}
- ${anggaranHTML(ag)}</div>`;
+ <div class="dg">${pkListHTML(pk)}
+ ${anggaranHTML(ag)}</div>
+ <div class="pn dmx" id="dmx"><p class="empty">Memuat matriks pegawai…</p></div>`;
  $('#lr').onclick=()=>go('ruangan');
+ if($('#lpk'))$('#lpk').onclick=()=>{pjPre='';go('pengajuan')};
  const aksi=(c,f)=>{c.onclick=f;c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}};
  $('#main').querySelectorAll('[data-go]').forEach(c=>aksi(c,()=>go(c.dataset.go)));
  $('#main').querySelectorAll('[data-pj]').forEach(c=>aksi(c,()=>{pjPre=c.dataset.pj;go('pengajuan')}));
  $('#main').querySelectorAll('[data-y]').forEach(x=>x.onclick=()=>{dy=+x.dataset.y;dash()});
+ $('#main').querySelectorAll('[data-pg]').forEach(c=>aksi(c,()=>{pjPre='';go('pengajuan')}));
+ dashMx(hari());
 }
 async function load(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
