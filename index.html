@@ -982,10 +982,10 @@ nav{border-color:var(--bd)}
  #app.nav-off nav b{flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:2px 0 10px}
  #app.nav-off nav b i{width:44px;height:44px}
  #app.nav-off #nc{position:static;margin:0;transform:rotate(180deg)}
- #app.nav-off .bn,#app.nav-off #nbar,#app.nav-off nav a span,#app.nav-off nav a em,#app.nav-off .cp,#app.nav-off #clk{display:none}
+ #app.nav-off .bn,#app.nav-off #nbar,#app.nav-off nav>a>span,#app.nav-off .grp>a>span,#app.nav-off .grp>a>em,#app.nav-off .cp,#app.nav-off #clk{display:none}
  #app.nav-off .nl{font-size:0;line-height:0;height:1px;padding:0;margin:8px 16px;background:rgba(255,255,255,.3);border-radius:1px}
- #app.nav-off nav a{justify-content:center;padding:12px 0;gap:0}
- #app.nav-off nav a svg{width:22px;height:22px}
+ #app.nav-off nav>a,#app.nav-off .grp>a{justify-content:center;padding:12px 0;gap:0}
+ #app.nav-off nav>a svg,#app.nav-off .grp>a svg{width:22px;height:22px}
  #app.nav-off #mb,#app.nav-off #tbn,#app.nav-off #tbl{display:none}
 }
 
@@ -1058,6 +1058,22 @@ nav{border-color:var(--bd)}
 .dmx-k.c{color:#3a2a00}
 .dmx .empty{padding:26px 20px 30px}
 @media(max-width:700px){.dmx-nav{margin-left:0;width:100%}.dmx-g{padding:0 14px 16px}.dmx-h,.dmx-sum{padding-left:14px;padding-right:14px}}
+
+/* ===== v5: sidebar & bilah atas ikut tombol A-/A+, tooltip nama menu di rail ===== */
+@media(min-width:801px){
+ :root:root:root nav{zoom:var(--zm);top:calc(12px / var(--zm));height:calc((100vh - 24px) / var(--zm));margin:calc(12px / var(--zm)) calc(8px / var(--zm)) calc(12px / var(--zm)) calc(12px / var(--zm))}
+ #app:not(.nav-off){grid-template-columns:calc(var(--nw) * var(--zm)) 1fr}
+ #app.nav-off{grid-template-columns:calc(84px * var(--zm)) 1fr}
+ #app.nav-off nav{margin:calc(12px / var(--zm)) calc(8px / var(--zm)) calc(12px / var(--zm)) calc(12px / var(--zm))}
+ #top{zoom:var(--zm)}
+ #app::before{width:calc(330px * var(--zm))}#app.nav-off::before{width:calc(190px * var(--zm))}
+}
+#ntip{position:fixed;z-index:90;pointer-events:none;padding:7px 14px;border-radius:12px;font-size:13.5px;font-weight:600;color:#fff;white-space:nowrap;
+ background:linear-gradient(165deg,rgba(12,62,134,.94),rgba(2,39,93,.96));border:1px solid rgba(255,255,255,.4);
+ -webkit-backdrop-filter:blur(20px) saturate(180%);backdrop-filter:blur(20px) saturate(180%);
+ box-shadow:0 10px 28px rgba(2,39,93,.4),inset 0 1px 0 rgba(255,255,255,.4);opacity:0;transform:translateX(-6px);transition:opacity .14s,transform .14s}
+#ntip.show{opacity:1;transform:none}
+@media(max-width:800px){#ntip{display:none}}
 </style></head><body>
 
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
@@ -1307,9 +1323,9 @@ async function boot(){
  $('#nav').innerHTML='<b><i><img src="logo-bps.png" alt="Logo BPS" onerror="noLogo(this)"></i><span class="bn">SIMPATI - 2171<em>BPS Kota Batam</em></span><button id="nc" type="button" title="Tutup menu" aria-label="Tutup menu">‹</button><div id="nbar"></div></b>'+'<div class="nl">Menu</div>'+ni('dashboard','Beranda')+(gh=>'<div class="nl">Layanan</div>'+GR.filter(g=>g[0]!='pengaturan').map(gh).join('')+'<div class="nl">Lainnya</div>'+ni('link_app','Link Aplikasi BPS')+GR.filter(g=>g[0]=='pengaturan').map(gh).join(''))(g=>`<div class="grp" data-k="${g[0]}"><a data-g="1">${IC[g[0]]}<span>${g[1]}</span><em>▾</em></a><div class="sub">${g[2].map(v=>ni(v,nm(v))).join('')}</div></div>`)
   +(ad?'':`<a href="${DRIVE}" target="_blank" rel="noopener" data-x="1">${IC.format}<span>Format Dokumen</span></a>`)
   +`<span class="sp"></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div><div class="cp">© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</div>`;
- buildBn();document.querySelectorAll('#nav a').forEach(a=>{const s=a.querySelector('span');if(s)a.title=s.textContent.trim()});
+ buildBn();document.querySelectorAll('#nav>a,#nav .grp>a').forEach(a=>{const s=a.querySelector('span');if(s)a.dataset.tip=s.textContent.trim()});navTipInit();
  const closeNav=()=>{$('#nav').classList.remove('show');$('#ov').classList.remove('show');document.body.classList.remove('lock')};
- $('#nav').onclick=e=>{if(e.target.closest('#nc'))return;const a=e.target.closest('a');if(!a)return;if(a.dataset.x)return closeNav();if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));g.classList.toggle('open',!o);if(innerWidth>800&&!o){const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect(),s=g.querySelector('.sub');s.style.left=(n.right+8)+'px';s.style.top=Math.max(12,Math.min(r.top,innerHeight-s.offsetHeight-12))+'px'}return}go(a.dataset.v);closeNav()};
+ $('#nav').onclick=e=>{if(e.target.closest('#nc'))return;const a=e.target.closest('a');if(!a)return;if(a.dataset.x)return closeNav();if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');document.querySelectorAll('.grp').forEach(x=>x.classList.remove('open'));g.classList.toggle('open',!o);if(innerWidth>800&&!o){const r=a.getBoundingClientRect(),n=$('#nav').getBoundingClientRect(),s=g.querySelector('.sub');const z=zmv();s.style.left=((n.right+8)/z)+'px';s.style.top=(Math.max(12,Math.min(r.top,innerHeight-s.getBoundingClientRect().height-12))/z)+'px';hideTip()}return}go(a.dataset.v);closeNav()};
  const _cg=()=>{if(innerWidth>800)document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'))};$('#nav').addEventListener('scroll',_cg);addEventListener('resize',_cg);
  document.addEventListener('click',e=>{if(innerWidth>800&&!e.target.closest('.grp'))document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'))});
  $('#mb').onclick=()=>{if(innerWidth>800)return setNav(true);const o=$('#nav').classList.toggle('show');$('#ov').classList.toggle('show',o);document.body.classList.toggle('lock',o)};$('#ov').onclick=closeNav;
@@ -1416,6 +1432,17 @@ async function dashMx(iso){
  const isi=a.length?`<div class="dmx-g">${a.map(r=>`<div class="dmx-c" style="--c:${CW[r.jenis]}"><span class="dmx-av">${esc(ini(r.pegawai))}</span><div class="dmx-b"><b>${esc(r.pegawai)}</b><small>${esc(r.kegiatan||(r.jenis=='cuti'?'Cuti':'Kegiatan belum diisi'))}</small>${r.tim?`<small class="tm">Tim ${esc(r.tim)}</small>`:''}${r.keterangan?`<small class="tm">${esc(r.keterangan)}</small>`:''}</div><span class="dmx-k ${MX_CLS[r.jenis]=='c'?'c':''}">${MX_KODE[r.jenis]}</span></div>`).join('')}</div>`
   :`<p class="empty"><b>Belum ada kegiatan tercatat</b><br>${ket?esc(ket)+' · ':''}Belum ada pegawai yang diisi di Matriks Pegawai pada tanggal ini.</p>`;
  box.innerHTML=dmxKepala(d,hr,ket,sum)+isi;dmxPasang(d)}
+
+// ===== tooltip nama menu saat sidebar diminimalkan =====
+const zmv=()=>+getComputedStyle(document.documentElement).getPropertyValue('--zm')||1;
+function hideTip(){const t=document.getElementById('ntip');if(t)t.classList.remove('show')}
+function navTipInit(){
+ let t=document.getElementById('ntip');if(!t){t=document.createElement('div');t.id='ntip';document.body.appendChild(t)}
+ const nv=document.getElementById('nav');
+ nv.onmouseover=e=>{const a=e.target.closest('[data-tip]');
+  if(!a||innerWidth<=800||!document.getElementById('app').classList.contains('nav-off')||(a.parentNode.classList&&a.parentNode.classList.contains('open')))return hideTip();
+  const r=a.getBoundingClientRect();t.textContent=a.dataset.tip;t.style.left=(r.right+10)+'px';t.style.top=(r.top+r.height/2-16)+'px';t.classList.add('show')};
+ nv.onmouseleave=hideTip;nv.addEventListener('click',hideTip)}
 async function dash(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
  const ks=Object.keys(J),hr=hari(),[{data},rm,pk,pmq,agq]=await Promise.all([db.from('register').select('jenis,tahun,tanggal,tim').limit(10000),db.from('ruangan').select('tanggal,ruangan,kegiatan,tim,pegawai').gte('tanggal',hr).order('tanggal').order('dibuat_pada').limit(8),db.from('pengajuan_keuangan').select('*').order('dibuat_pada',{ascending:false}).limit(400),db.from('pengumuman').select('*').eq('aktif',true).order('tanggal',{ascending:false}).order('dibuat_pada',{ascending:false}),db.from('anggaran').select('*').order('tahun',{ascending:false}).order('urut')]);
@@ -1429,12 +1456,9 @@ async function dash(){
  <div class="g2">${pgmHTML(pmq.data||[],hr)}
  <div class="pn"><div style="display:flex;justify-content:space-between;align-items:center;gap:10px"><h2 class="ph"><span class="pi" style="--c:#12b5a6">${IC.ruangan}</span>Status Pemakaian Ruangan</h2><button id="lr">Lihat semua</button></div>
  ${rm.error?'<p class="empty">Data status pemakaian ruangan belum bisa dimuat.</p>':(rm.data||[]).map(r=>`<div class="li"><div class="av" style="background:${r.ruangan=='Ruang PST'?'#12b5a6':'#2a62c9'}">${r.ruangan=='Ruang PST'?'PST':'RR'}</div><div class="lt"><b>${esc(r.kegiatan)}</b><span>${esc(r.ruangan)} · ${esc(r.pegawai)}</span></div>${r.tanggal==hr?'<span class="chip">Hari ini</span>':`<small class="muted">${tgl(r.tanggal)}</small>`}</div>`).join('')||'<p class="empty"><b>Ruangan Rapat dan PST tidak dipakai</b></p>'}</div></div>
- <div class="yr">${yrs.map(y=>`<button class="${y==dy?'on':''}" data-y="${y}">${y}</button>`).join('')}</div>
- <div class="cards">${ks.map(k=>{const t=m[k].reduce((x,y)=>x+y,0),d=dy==cy?m[k][bi]-(bi?m[k][bi-1]:0):null;
-  return `<div class="card" data-go="${k}" role="button" tabindex="0" style="--cc:${CL[k]}" title="Buka ${J[k].t}"><div class="ch"><i style="background:${CL[k]}"></i>${J[k].t}</div><div class="cn">${t}</div><div class="cf">${d===null?'<span class="muted">Total '+dy+'</span>':`<span class="chip ${d<0?'dn':''}">${d<0?'▼':'▲'} ${Math.abs(d)} <small>vs bulan lalu</small></span>`}${spark(m[k],CL[k])}</div></div>`}).join('')}</div>
+ <div class="pn dmx" id="dmx"><p class="empty">Memuat matriks pegawai…</p></div>
  <div class="dg">${pkListHTML(pk)}
- ${anggaranHTML(ag)}</div>
- <div class="pn dmx" id="dmx"><p class="empty">Memuat matriks pegawai…</p></div>`;
+ ${anggaranHTML(ag)}</div>`;
  $('#lr').onclick=()=>go('ruangan');
  if($('#lpk'))$('#lpk').onclick=()=>{pjPre='';go('pengajuan')};
  const aksi=(c,f)=>{c.onclick=f;c.onkeydown=e=>{if(e.key=='Enter'||e.key==' '){e.preventDefault();f()}}};
