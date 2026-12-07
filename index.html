@@ -1387,6 +1387,54 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes qic{0%{transform:rotate(0) scale(1)}50%{transform:rotate(-14deg) scale(1.2)}100%{transform:none}}
 @media(max-width:600px){.qk.qall{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.qk.qall .qi{padding:12px;gap:10px}}
 @media(prefers-reduced-motion:reduce){.qk.qall .qi.pop,.qk.qall .qi.pop .qic{animation:none!important}}
+
+/* ===== Revisi 9: tanpa box menu, sambutan lebih menarik, footer baru, submenu terbaca ===== */
+.qk{display:none!important}
+.cx::before,.cx::after{display:none!important}
+.cx{padding:22px;gap:22px;background:var(--card)}
+.cxl{position:relative;overflow:hidden;justify-content:flex-start;padding:26px 32px 30px;border-radius:22px;border:1px solid color-mix(in srgb,var(--sky) 16%,var(--bd));background:linear-gradient(150deg,color-mix(in srgb,var(--sky) 12%,var(--card)) 0%,color-mix(in srgb,var(--card) 88%,#fff) 48%,color-mix(in srgb,#f5a524 13%,var(--card)) 100%);box-shadow:inset 0 1px 0 rgba(255,255,255,.7)}
+.cxl>*{position:relative;z-index:1}
+.cxl::before{content:"";position:absolute;left:0;top:0;right:0;height:5px;background:linear-gradient(90deg,#12408f,#12b5a6 55%,#f5a524);z-index:1}
+.cxl::after{content:"";position:absolute;right:-30px;bottom:-30px;width:300px;height:300px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg fill='none' stroke='%237d8590' stroke-width='1.3'%3E%3Cellipse cx='40' cy='20' rx='11' ry='20'/%3E%3Cellipse cx='40' cy='60' rx='11' ry='20'/%3E%3Cellipse cx='20' cy='40' rx='20' ry='11'/%3E%3Cellipse cx='60' cy='40' rx='20' ry='11'/%3E%3Cellipse cx='40' cy='20' rx='4.5' ry='11'/%3E%3Cellipse cx='40' cy='60' rx='4.5' ry='11'/%3E%3Cellipse cx='20' cy='40' rx='11' ry='4.5'/%3E%3Cellipse cx='60' cy='40' rx='11' ry='4.5'/%3E%3C/g%3E%3Ccircle cx='40' cy='40' r='3' fill='%237d8590'/%3E%3Ccircle cx='0' cy='0' r='2' fill='%237d8590'/%3E%3Ccircle cx='80' cy='0' r='2' fill='%237d8590'/%3E%3Ccircle cx='0' cy='80' r='2' fill='%237d8590'/%3E%3Ccircle cx='80' cy='80' r='2' fill='%237d8590'/%3E%3C/svg%3E");background-size:70px 70px;opacity:.20;-webkit-mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);mask-image:radial-gradient(circle at 100% 100%,#000 0,transparent 70%);pointer-events:none;z-index:0}
+:root[data-theme=dark] .cxl::after{filter:invert(1);opacity:.12}
+.wl-top{margin:0 0 auto;padding-bottom:26px}
+.wl-ic{width:50px;height:50px;background:var(--card);box-shadow:0 4px 14px rgba(24,40,90,.12)}.wl-ic svg{width:28px;height:28px}
+.wl-live{background:var(--card);border:1px solid var(--bd)}
+.cxs{margin:0 0 20px;font-size:clamp(30px,1.5vw + 17px,50px);line-height:1.15}
+.cxs .sp,.cxs .nm{font-size:1em}
+.wl-rot{background:var(--card);box-shadow:0 8px 22px rgba(24,40,90,.10)}
+@media(max-width:800px){.cx{padding:14px;gap:14px}.cxl{padding:20px 20px 22px}.cxs,.cxs .sp,.cxs .nm{font-size:clamp(26px,6.4vw + 6px,36px)}.cxl::after{width:200px;height:200px}.wl-top{padding-bottom:18px}}
+/* submenu: warna jelas, beda dari latar */
+#nav .sub a{color:var(--ctr);font-weight:600}
+#nav .sub a svg{color:var(--sky)}
+#nav .sub a:hover{background:color-mix(in srgb,var(--sky) 12%,var(--card))}
+.sub h4{color:var(--sky)}
+.sdc{background:var(--card)}
+.sdc p{color:var(--ctr);opacity:.9;font-size:15px}
+/* footer */
+#app>footer.ft{display:block;position:relative;overflow:hidden;isolation:isolate;margin:30px clamp(0px,2.4vw,46px) 8px;padding:40px 44px 20px;border-radius:28px;border:1px solid var(--bd);background:linear-gradient(180deg,color-mix(in srgb,var(--sky) 5%,var(--card)),color-mix(in srgb,var(--sky) 11%,var(--card)));text-align:left;font-size:14px;font-weight:400;font-style:normal;opacity:1;color:var(--tx)}
+.ft::before,.ft::after{content:"";position:absolute;border-radius:50%;border:1.5px solid color-mix(in srgb,var(--sky) 16%,transparent);z-index:-1;pointer-events:none}
+.ft::before{width:620px;height:620px;right:-120px;top:-380px}.ft::after{width:460px;height:460px;left:22%;bottom:-340px}
+.ft-g{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:34px}
+.ft-l{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.ft-logo{display:flex;height:48px}.ft-logo img{height:100%;width:auto;object-fit:contain}
+.ft-n{display:flex;flex-direction:column;line-height:1.15;padding-left:12px;border-left:1px solid var(--bd)}.ft-n b{font-size:17px;color:var(--ctr);font-weight:800}.ft-n em{font-style:normal;font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.ft-t{margin:0 0 6px;font-weight:700;font-size:16px;color:var(--ctr)}.ft-s{margin:0;color:var(--mut);line-height:1.6;max-width:360px}
+.ft-c{display:flex;flex-direction:column;gap:12px;align-items:flex-start;min-width:0}
+.ft-c h3{margin:6px 0 6px;font-size:16px;font-weight:800;color:var(--ctr)}
+.ft-c a,.ft-c span{display:flex;gap:10px;align-items:flex-start;color:var(--mut);text-decoration:none;line-height:1.45;transition:color .2s,transform .2s}
+.ft-c a:hover{color:var(--sky);transform:translateX(3px)}
+.ft-c svg{width:18px;height:18px;flex:none;margin-top:2px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#ftup{position:absolute;right:26px;top:26px;width:52px;height:52px;padding:0;border-radius:50%;border:0;background:color-mix(in srgb,var(--sky) 45%,#fff);color:#fff;display:grid;place-items:center;box-shadow:0 8px 20px rgba(24,40,90,.18);transition:transform .25s,background .25s}
+#ftup svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+#ftup:hover{background:var(--sky);transform:translateY(-4px)}
+.ft-cp{margin-top:26px;padding-top:16px;border-top:1px solid var(--bd);color:var(--mut);font-size:13px}
+@media(max-width:1000px){.ft-g{grid-template-columns:1fr 1fr}#app>footer.ft{padding:34px 28px 18px}}
+@media(max-width:800px){#app>footer.ft{display:block;margin:22px 12px 14px;padding:28px 20px 16px}.ft-g{grid-template-columns:1fr;gap:24px}#ftup{width:44px;height:44px;right:16px;top:16px}}
+.cxs .nm{background:linear-gradient(transparent 80%,color-mix(in srgb,#f5a524 55%,transparent) 80%)!important;-webkit-box-decoration-break:clone;box-decoration-break:clone;padding:0 .1em}
+@media(min-width:1001px){.cx{grid-template-columns:minmax(420px,1.15fr) 1.35fr}}
+.ft::before,.ft::after{border-color:color-mix(in srgb,var(--sky) 8%,transparent)}
+.cxs .sp{display:inline}.cxs .nm{display:inline}.cxs{display:block}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
@@ -1420,7 +1468,14 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
  <div id="ov"></div>
  <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div></div><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M6 11l6-6 6 6M6 19l6-6 6 6"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
  <main id="main"></main>
- <footer>© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</footer>
+ <footer class="ft"><div class="ft-g">
+ <div class="ft-b"><div class="ft-l"><span class="ft-logo"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span class="ft-n"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div>
+ <p class="ft-t">Badan Pusat Statistik Kota Batam</p><p class="ft-s">Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi, dikelola Subbagian Umum.</p></div>
+ <div class="ft-c"><h3>Bantuan</h3><a href="https://drive.google.com/drive/folders/1cGgOcIyqSTSYfqSmEPPA0yS0x5SrNCli?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2zM4 19V5"/></svg>Panduan Aplikasi</a><a href="https://drive.google.com/drive/folders/1cGgOcIyqSTSYfqSmEPPA0yS0x5SrNCli?usp=sharing" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l5 5v13H7z"/><path d="M14 3v5h5M10 13h6M10 17h6"/></svg>Format Dokumen</a><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Lupa kata sandi? Hubungi Administrator.</span></div>
+ <div class="ft-c"><h3>Layanan Digital</h3><a href="https://www.bps.go.id" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>www.bps.go.id</a><a href="https://batamkota.bps.go.id" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>batamkota.bps.go.id</a><a href="https://s.id/monumen" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></svg>Monumen-PPK</a></div>
+ <div class="ft-c"><h3>Tentang Aplikasi</h3><span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Subbagian Umum BPS Kota Batam</span><span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></svg>Made by Hogan Sinurat</span></div>
+ </div><button type="button" id="ftup" aria-label="Kembali ke atas" title="Kembali ke atas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 14l6-6 6 6"/></svg></button>
+ <div class="ft-cp">© 2026 Subbagian Umum BPS Kota Batam. All rights reserved.</div></footer>
 </div>
 <div id="lf" hidden>© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</div>
 <div id="modal" hidden></div><div id="toast"></div>
@@ -1771,10 +1826,9 @@ function heroHTML(pm,hr){
  const w=sapaTipe();
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
   <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
- <div class="wl-rot"><em>Hari ini saya bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
+ <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
  <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
-function quickHTML(){const it=[];GR.forEach(g=>g[2].forEach(v=>it.push([v,nm(v),g[1]])));
- return `<div class="qk qall" aria-label="Daftar menu">${it.map(x=>`<button type="button" class="qi" data-press="1"><span class="qic">${IC[x[0]]||''}</span><span><b>${esc(x[1])}</b><small>${esc(x[2])}</small></span></button>`).join('')}</div>`}
+function quickHTML(){return ''}
 function heroBind(){
  const m=document.getElementById('hbn');if(!m)return;clearInterval(hbT);
  const s=[...m.querySelectorAll('.sl2')];let i=0;
@@ -2806,4 +2860,5 @@ try{set(localStorage.getItem('mnz')==='1',0)}catch(e){}
 b.addEventListener('click',function(){document.querySelectorAll('#nav .grp.open').forEach(function(g){g.classList.remove('open')});set(!t.classList.contains('mini'),1)});
 })();</script>
 <script>document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.qi[data-press]');if(!b)return;b.classList.remove('pop');void b.offsetWidth;b.classList.add('pop');setTimeout(function(){b.classList.remove('pop')},500)});</script>
+<script>(function(){var b=document.getElementById("ftup");if(b)b.addEventListener("click",function(){window.scrollTo({top:0,behavior:"smooth"})})})();</script>
 </body></html>
