@@ -2137,15 +2137,11 @@ async function save(d,id){
   off(false);if(error)return toast('Gagal menyimpan: '+error.message,1);
   closeM();toast('Perubahan disimpan');return load();
  }
- const {data,error}=await db.rpc('ambil_nomor',{p_jenis:view,p_tanggal:d.tanggal,p_perihal:d.perihal??null,p_tim:timSaya()||null,p_klas:d.klasifikasi??null,p_link:d.link??null,p_output:d.output??null,p_uraian:d.uraian??null});
+ const {data,error}=await db.rpc('ambil_nomor',{p_jenis:view,p_tanggal:d.tanggal,p_perihal:d.perihal??null,p_tim:timSaya()||null,p_klas:d.klasifikasi??null,p_link:d.link??null,p_output:d.output??null,p_uraian:d.uraian??null,p_nomor:manual||null});
  off(false);
  if(error)return toast(/foreign key/.test(error.message)?'Kode klasifikasi tidak ada dalam daftar':error.message,1);
  let nomor=data.nomor;
- if(manual){let rid=data&&data.id;
-  if(!rid){const {data:q}=await db.from('register').select('id').eq('jenis',view).eq('nomor',nomor).limit(1);rid=q&&q[0]&&q[0].id}
-  const {error:e2}=rid?await db.from('register').update({nomor:manual}).eq('id',rid):{error:{message:'baris register tidak ditemukan'}};
-  if(e2){closeM();toast('Data tersimpan dengan nomor otomatis '+nomor+', tetapi gagal diganti manual: '+e2.message,1);return load()}
-  nomor=manual}
+ if(manual)nomor=data.nomor
  try{await navigator.clipboard.writeText(nomor)}catch(_){}
  closeM();toast('Nomor: '+nomor+' (sudah disalin)');load();
 }
