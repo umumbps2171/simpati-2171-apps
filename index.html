@@ -1582,6 +1582,53 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes hsl{from{opacity:0;transform:translateX(-28px);filter:blur(6px)}to{filter:blur(0)}}
 @keyframes hnm{0%{opacity:0;clip-path:inset(0 100% 0 0);transform:translateY(16px);filter:blur(8px)}60%{opacity:1}100%{clip-path:inset(0 0 0 0);transform:none;filter:blur(0)}}
 @keyframes hup{from{opacity:0;transform:translateY(22px) scale(.96)}}
+/* ===== Revisi 13: header hilang saat scroll, mode penomoran, tombol pengumuman, kontrol tampilan, tombol profil ===== */
+#top{transition:max-width .55s cubic-bezier(.3,.9,.3,1),box-shadow .4s,transform .6s cubic-bezier(.2,.9,.3,1.12),opacity .4s ease,filter .4s ease}
+#top.hid{transform:translateY(calc(-100% - 28px)) scale(.96);opacity:0;filter:blur(5px);pointer-events:none;box-shadow:none;transition:max-width .55s cubic-bezier(.3,.9,.3,1),transform .45s cubic-bezier(.55,0,.85,.4),opacity .3s ease,filter .3s ease}
+
+.nmbox{display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;margin:12px 0}
+.nmode{display:inline-flex;gap:4px;padding:4px;border-radius:999px;background:var(--sky2);border:1px solid var(--bd)}
+.nmode button{display:inline-flex;align-items:center;gap:8px;border:0;background:none;padding:10px 24px;border-radius:999px;font-weight:700;color:var(--mut);transition:background .3s,color .3s,box-shadow .3s,transform .2s}
+.nmode button svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.nmode button:hover:not(.on){color:var(--ctr);transform:translateY(-1px)}
+.nmode button.on{background:linear-gradient(135deg,#2a62c9,#12b5a6);color:#fff;box-shadow:0 8px 18px rgba(42,98,201,.35)}
+.nmoff{opacity:.45;transition:opacity .3s}
+
+.sl2{padding:34px 48px 68px}
+.sl2 h2{font-size:clamp(18px,.55vw + 14px,25px)}
+.sl2 p{font-size:clamp(14px,.25vw + 13px,16.5px)}
+.cpa .bnav{position:absolute;right:18px;bottom:12px;display:flex;gap:8px;z-index:4}
+.cpa .bnv{position:static;top:auto;transform:none;width:auto;height:30px;padding:0 13px;border-radius:999px;font-size:12px;font-weight:700;line-height:1;display:inline-flex;align-items:center;gap:6px}
+.cpa .bnv b{font-size:17px;line-height:1;font-weight:700;transition:transform .25s}
+.cpa .bnv.pv:hover b{transform:translateX(-3px)}.cpa .bnv.nx:hover b{transform:translateX(3px)}
+.bdots{bottom:20px}
+@media(max-width:800px){.sl2{padding:26px 24px 64px}}
+@media(max-width:600px){.cpa .bnv .bl{display:none}.cpa .bnv{width:34px;padding:0;justify-content:center}.cpa .bnv b{font-size:20px}}
+
+#fsz{gap:2px;padding:4px;border-radius:999px;background:linear-gradient(135deg,var(--sky2),color-mix(in srgb,var(--sky2) 55%,var(--card)));border:1px solid var(--bd);box-shadow:inset 0 1px 0 rgba(255,255,255,.55),0 3px 10px rgba(24,40,90,.08)}
+#fsz button{width:34px;height:34px;transition:background .25s,transform .2s,box-shadow .25s}
+#fsz #fzm,#fsz #fzp{font-weight:800}
+#fsz button:hover:not(:disabled){background:var(--card);transform:translateY(-1px);box-shadow:0 4px 10px rgba(24,40,90,.14)}
+#fsz button:active:not(:disabled){transform:scale(.92)}
+#fsz .fsd{display:block;width:1px;height:18px;background:var(--bd);margin:0 5px}
+#fsz #th{color:#fff;background:linear-gradient(135deg,#3b4fc4,#7a5be0);box-shadow:0 4px 12px rgba(80,80,210,.4)}
+#fsz #th[data-m=sun]{background:linear-gradient(135deg,#ffb938,#f5801f);box-shadow:0 4px 12px rgba(245,140,30,.45)}
+#fsz #th:hover:not(:disabled){background:linear-gradient(135deg,#3b4fc4,#7a5be0);filter:brightness(1.08)}
+#fsz #th[data-m=sun]:hover:not(:disabled){background:linear-gradient(135deg,#ffb938,#f5801f)}
+#th svg{animation:thspin .55s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes thspin{from{transform:rotate(-120deg) scale(.4);opacity:0}}
+#top.mini #fsz{padding:0;border-width:0}
+
+#uc .av2{display:none}
+#uc{gap:12px;padding:7px 16px;border-radius:999px;min-width:0;max-width:320px;transition:box-shadow .25s,transform .2s}
+#uc:hover{box-shadow:0 6px 16px rgba(24,40,90,.14);transform:translateY(-1px)}
+#uc .un{max-width:none!important;overflow:visible!important;white-space:normal}
+#uc .un b{max-width:none;overflow:visible;text-overflow:clip;white-space:normal;line-height:1.2;font-size:14px}
+#top.mini #uc .un{max-width:none!important;opacity:1!important}
+@media(min-width:801px){#top.t2 #uc{padding:7px 16px;min-width:0}#top.t2 #uc .un{display:block}#top.t2 #uc em{display:inline}#top.mini #uc em{max-width:none;opacity:1}}
+@media(max-width:800px){#uc .av2{display:grid}#uc{padding:4px;border-radius:50%}}
+@media(prefers-reduced-motion:reduce){#top.hid,#th svg,.nmode button{transition:none!important;animation:none!important}}
+
 @media(prefers-reduced-motion:reduce){.cx,.cxr,.wl-live,.wl-rot,.cxs .sp,.cxs .nm,.wl-ic{animation:none!important}.cxs .nm{clip-path:none}}
 
 @media(prefers-reduced-motion:reduce){.cx::before,.cx::after,.cxs .sp,.cxs .sp::after,.cxs .nm,.cxs .nm::after,.wl-ic,.wl-ic .rays,.wl-ic::before,.wl-live i{animation:none!important}.cxs .nm::after{width:72px}}
@@ -1829,9 +1876,10 @@ async function boot(){
  if(!session){$('#lf').hidden=false;$('#app').hidden=true;$('#login').hidden=false;try{$('#em').focus()}catch(_){}return}
  const {data:p}=await db.from('profiles').select('*').eq('id',session.user.id).single();
  me=p||{role:'pegawai',nama:session.user.email};me.id=session.user.id;
- const [a,b,fx,tm,dk]=await Promise.all([ambilPg(),db.from('klasifikasi').select('*').order('kode'),db.from('format_nomor').select('*'),ambilTim(),db.from('pengaturan').select('kunci,nilai').like('kunci','desk:%')]);
+ const [a,b,fx,tm,dk,mn]=await Promise.all([ambilPg(),db.from('klasifikasi').select('*').order('kode'),db.from('format_nomor').select('*'),ambilTim(),db.from('pengaturan').select('kunci,nilai').like('kunci','desk:%'),db.from('pengaturan').select('nilai').eq('kunci','mode_nomor').maybeSingle()]);
  DESK=Object.fromEntries(((dk&&dk.data)||[]).map(x=>[String(x.kunci).slice(5),x.nilai??'']));
  FMT=Object.fromEntries((fx.data||[]).map(x=>[x.jenis,x.pola]));
+ NMODE=mn&&mn.data&&mn.data.nilai=='manual'?'manual':'otomatis';
  pg=a||[];kl=b.data||[];TIM=tm;
  $('#login').hidden=true;$('#lf').hidden=true;$('#app').hidden=false;
  if(!['admin','pegawai_keuangan','pegawai_bmn'].includes(me.role))me.role='pegawai';me.email=me.email||session.user.email;const ad=me.role=='admin';
@@ -1884,7 +1932,7 @@ function go(v){clearInterval(hbT);if(typeof mxLepas=='function')mxLepas();view=v
  document.querySelectorAll('.grp').forEach(g=>{const on=GR.find(x=>x[0]==g.dataset.k)[2].includes(v);g.classList.toggle('act',on);g.classList.toggle('open',on&&innerWidth<=800)});
  v=='dashboard'?dash():v.startsWith('set_')?setelan():v=='pengajuan'?pengajuanPage():v=='perjadin'?perjadinPage():v=='matriks'?matriksPage():v=='ruangan'?ruangPage():v=='kartu_persediaan'?persPage():v=='link_app'?linkPage():v=='revisi_anggaran'?revisiPage():load()}
 
-let dy=0,jt,FMT={};
+let dy=0,jt,FMT={},NMODE='otomatis';
 const BL=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'],CL={surat_keluar:'#2a62c9',surat_tugas:'#12b5a6',sk_kpa:'#f5a524',form_permintaan:'#8b5cf6'},IN={surat_keluar:'SK',surat_tugas:'ST',sk_kpa:'KPA',form_permintaan:'FP'};
 function chart(m){
  const ks=Object.keys(J),top=Math.ceil(Math.max(4,...ks.flatMap(k=>m[k]))/4)*4,W=720,H=260,L=34,T=14,Bt=28,pw=(W-L)/12,bw=pw/(ks.length+1.2);
@@ -1977,7 +2025,7 @@ function heroHTML(pm,hr){
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span><span class="wl-live"><i></i>Selamat datang kembali</span></div>
   <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
  <div class="wl-rot"><em>Hari ini bisa bantu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
- <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<button class="bnv pv" type="button" aria-label="Sebelumnya">‹</button><button class="bnv nx" type="button" aria-label="Berikutnya">›</button>':''}</div></div></section>`}
+ <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div></section>`}
 function quickHTML(){return ''}
 function heroBind(){
  const m=document.getElementById('hbn');if(!m)return;clearInterval(hbT);
@@ -2013,6 +2061,7 @@ async function dash(){
  heroBind();dashMx(hari());
 }
 async function load(){
+ try{const {data:mm,error:em}=await db.from('pengaturan').select('nilai').eq('kunci','mode_nomor').maybeSingle();if(!em)NMODE=mm&&mm.nilai=='manual'?'manual':'otomatis'}catch(_){}
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
  const {data,error}=await db.from('register').select('*').eq('jenis',view).order('tahun',{ascending:false}).order('urut',{ascending:false}).order('sisipan',{ascending:false}).limit(5000);
  if(error)return toast('Gagal memuat data: '+error.message,1);
@@ -2056,25 +2105,31 @@ const bangun=(j,u,sis,kl,tg,y,pl)=>{const p=pl||FMT[j];if(!p||!tg)return '';cons
 function form(id,pre){
  const o=id?rows.find(x=>x.id==id):null,r=pre||o||{tanggal:hari()};
  const f=J[view].f.filter(k=>!(id&&k=='klasifikasi'));
- modal(`<h2>${id?'Ubah':'Ambil Nomor'} ${J[view].t}</h2><form id="fm">${id?`<label>Nomor</label><input value="${esc(o.nomor)}" disabled>`:''}
+ modal(`<h2>${id?'Ubah':NMODE=='manual'?'Input Nomor':'Ambil Nomor'} ${J[view].t}</h2><form id="fm">${id?`<label>Nomor</label><input value="${esc(o.nomor)}" disabled>`:(NMODE=='manual'?`<label>Nomor Surat (manual)</label><input name="nomor_manual" value="${esc(r.nomor_manual||'')}" placeholder="Ketik nomor surat" autocomplete="off" required>`:'')}
  ${f.map(k=>`<label>${lbl(k)}</label>${fld(k,r[k])}`).join('')}
  ${!id?`<p class="muted" style="font-size:13px;margin:12px 0 0">Tim pembuat terisi otomatis: <b>${esc(timSaya()||'belum diatur')}</b></p><p id="hint" class="muted" style="font-size:13px;margin:6px 0 0"></p>`:''}
  <datalist id="kl">${kl.map(k=>`<option value="${esc(k.kode)}">${esc(k.uraian)}</option>`).join('')}</datalist>
- <div class="row"><button type="button" id="bt">Batal</button><button class="p" type="submit">${id?'Simpan Perubahan':'Simpan dan Ambil Nomor'}</button></div></form>`);
+ <div class="row"><button type="button" id="bt">Batal</button><button class="p" type="submit">${id?'Simpan Perubahan':NMODE=='manual'?'Simpan Nomor':'Simpan dan Ambil Nomor'}</button></div></form>`);
  $('#bt').onclick=closeM;$('#fm').onsubmit=e=>konfSimpan(e,id);
- if(!id){const t=$('#fm [name=tanggal]'),hn=()=>{const D=t.value,y=D.slice(0,4),rs=rows.filter(x=>String(x.tahun)==y);
+ if(!id){const t=$('#fm [name=tanggal]'),hn=()=>{if(NMODE=='manual'){$('#hint').textContent='Penomoran manual: ketik nomor sesuai surat Anda. Pembuat: '+me.nama;return}const D=t.value,y=D.slice(0,4),rs=rows.filter(x=>String(x.tahun)==y);
   const pv=Math.max(0,...rs.filter(x=>x.tanggal<=D).map(x=>x.urut)),lt=rs.filter(x=>x.tanggal>D).map(x=>x.urut),nx=lt.length?Math.min(...lt):null,c=pv+1,
    pakai=rs.some(x=>x.urut==c&&!x.sisipan),mx=Math.max(0,...rs.map(x=>x.urut));
   $('#hint').textContent=!D?'':(pakai||(nx!==null&&c>=nx))?'Tanggal lebih awal dari nomor sesudahnya: sistem otomatis memberi nomor sisipan (A, B, …).':c<=mx?'Nomor '+c+' sedang kosong dan akan dipakai kembali sesuai urutan tanggal.':'Nomor diberikan otomatis sesuai tanggal. Pembuat: '+me.nama};t.onchange=hn;hn()}
 }
 function konfSimpan(e,id){e.preventDefault();const d=Object.fromEntries(new FormData(e.target));
- const rs=J[view].f.filter(k=>!(id&&k=='klasifikasi')).map(k=>[lbl(k),k=='tanggal'?tgl(d[k]):(k=='perihal'||k=='uraian')?proper(d[k]||''):d[k]]);
+ const rs=[...(!id&&NMODE=='manual'?[['Nomor',(d.nomor_manual||'').trim()]]:[]),...J[view].f.filter(k=>!(id&&k=='klasifikasi')).map(k=>[lbl(k),k=='tanggal'?tgl(d[k]):(k=='perihal'||k=='uraian')?proper(d[k]||''):d[k]])];
  modal(`<h2>Peringatan</h2><p>Pastikan Isian Data Sudah Benar, Data yang Sudah Diinput Tidak Bisa Dihapus!</p>${rinci(rs)}<p><b>Apakah Anda Tetap Ingin Melanjutkan?</b></p><div class="row"><button id="bt">Edit Kembali</button><button class="p" id="ok">Simpan</button></div>`);
  $('#bt').onclick=()=>form(id,d);$('#ok').onclick=()=>save(d,id)}
 async function save(d,id){
  d={...d};for(const k in d)if(d[k]==='')d[k]=null;
  ['perihal','uraian'].forEach(k=>{if(d[k])d[k]=proper(d[k])});
  const btn=$('#ok'),off=v=>{if(btn)btn.disabled=v};off(true);
+ let manual=null;
+ if(!id&&NMODE=='manual'){manual=String(d.nomor_manual||'').trim();
+  if(!manual){off(false);return toast('Nomor wajib diisi',1)}
+  const {data:dp}=await db.from('register').select('id').eq('jenis',view).eq('nomor',manual).limit(1);
+  if(dp&&dp.length){off(false);return toast('Nomor '+manual+' sudah terpakai',1)}}
+ delete d.nomor_manual;
  if(id){
   const o=rows.find(x=>x.id==id);
   if(+d.tanggal.slice(0,4)!=o.tahun){off(false);return toast('Tahun harus sama dengan tahun pada nomor ('+o.tahun+')',1)}
@@ -2086,6 +2141,11 @@ async function save(d,id){
  off(false);
  if(error)return toast(/foreign key/.test(error.message)?'Kode klasifikasi tidak ada dalam daftar':error.message,1);
  let nomor=data.nomor;
+ if(manual){let rid=data&&data.id;
+  if(!rid){const {data:q}=await db.from('register').select('id').eq('jenis',view).eq('nomor',nomor).limit(1);rid=q&&q[0]&&q[0].id}
+  const {error:e2}=rid?await db.from('register').update({nomor:manual}).eq('id',rid):{error:{message:'baris register tidak ditemukan'}};
+  if(e2){closeM();toast('Data tersimpan dengan nomor otomatis '+nomor+', tetapi gagal diganti manual: '+e2.message,1);return load()}
+  nomor=manual}
  try{await navigator.clipboard.writeText(nomor)}catch(_){}
  closeM();toast('Nomor: '+nomor+' (sudah disalin)');load();
 }
@@ -2366,21 +2426,28 @@ $('#main').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
  $('#main').querySelectorAll('[data-d]').forEach(b=>b.onclick=()=>{
   modal(`<h2>Hapus Pegawai?</h2><p><b>${esc(b.dataset.nm)}</b> akan dihapus dari referensi nama pegawai. Akun pengguna dan data yang sudah tercatat tidak ikut terhapus.</p><div class="row"><button id="bt">Batal</button><button class="p" id="ok">Ya, Hapus</button></div>`);
   $('#bt').onclick=closeM;$('#ok').onclick=async()=>{const {error}=await db.from('pegawai').delete().eq('id',b.dataset.d);closeM();if(error)return toast('Gagal menghapus: '+error.message,1);await segarPg();toast('Pegawai dihapus');setPegawai()}})}
+const nmodeUI=()=>`<div class="pn nmbox"><div><b>Sistem Penomoran</b><p class="muted" style="margin:4px 0 0">Berlaku untuk Surat Keluar, Surat Tugas, SK KPA, dan Form Permintaan (FP). <b>Otomatis</b>: sistem memberi nomor berurutan. <b>Manual</b>: pengguna mengetik sendiri nomor surat saat menyimpan.</p></div><div class="nmode" role="group" aria-label="Sistem penomoran"><button type="button" data-nm="otomatis" class="${NMODE!='manual'?'on':''}">${sv('<path d="M13 2 3 14h9l-1 8 10-12h-9z"/>')}Otomatis</button><button type="button" data-nm="manual" class="${NMODE=='manual'?'on':''}">${sv('<path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/>')}Manual</button></div></div>`;
 async function setNomor(y){
  const cy=new Date().getFullYear();y=y||cy;
  const [{data:rg},{data:ct}]=await Promise.all([db.from('register').select('jenis,urut').eq('tahun',y).limit(10000),db.from('nomor_counter').select('*').eq('tahun',y)]);
  const ks=Object.keys(J),mx={},fl={};(rg||[]).forEach(x=>mx[x.jenis]=Math.max(mx[x.jenis]||0,x.urut));(ct||[]).forEach(c=>fl[c.jenis]=c.terakhir);
  const ex=k=>{const f=$('[data-f="'+k+'"]'),c=$('[data-c="'+k+'"]');return bangun(k,Math.max(mx[k]||0,+(c?c.value:fl[k])||0)+1,'','VS.330',y==cy?hari():y+'-01-01',y,f?f.value:FMT[k])||'-'};
- $('#main').innerHTML=`<p class="muted" style="margin:0">Pengaturan</p><h1>Setting Pengguna dan Penomoran</h1>${penTabs('nomor')}
+ $('#main').innerHTML=`<p class="muted" style="margin:0">Pengaturan</p><h1>Setting Pengguna dan Penomoran</h1>${penTabs('nomor')}${nmodeUI()}
  <div class="pn"><b>Nomor Direset Otomatis Setiap Tahun.</b><p class="muted" style="margin:6px 0 0">Nomor dihitung per jenis dan per tahun surat. Saat tahun berganti, nomor kembali mulai dari 001. Kolom “Lanjutkan dari Nomor” dipakai bila sebagian nomor tahun tersebut sudah terpakai di luar aplikasi.</p></div>
  <div class="yr">${[cy,cy+1].map(t=>`<button class="${t==y?'on':''}" data-y="${t}">${t}</button>`).join('')}</div>
- <div class="tw"><table><tr><th>Jenis</th><th>Format Nomor</th><th>Nomor Terakhir ${y}</th><th>Lanjutkan dari Nomor</th><th>Contoh Nomor Berikutnya</th></tr>
+ <div class="tw${NMODE=='manual'?' nmoff':''}"><table><tr><th>Jenis</th><th>Format Nomor</th><th>Nomor Terakhir ${y}</th><th>Lanjutkan dari Nomor</th><th>Contoh Nomor Berikutnya</th></tr>
  ${ks.map(k=>`<tr><td data-l="Jenis"><b>${J[k].t}</b></td><td data-l="Format Nomor"><input data-f="${k}" value="${esc(FMT[k]||'')}" autocapitalize="none" spellcheck="false"></td><td data-l="Nomor Terakhir ${y}">${mx[k]||0}</td><td data-l="Lanjutkan dari Nomor"><input data-c="${k}" type="number" min="0" value="${fl[k]??''}" placeholder="0" style="max-width:110px"></td><td data-l="Contoh" data-ex="${k}"></td></tr>`).join('')}</table></div>
  <div class="row"><button class="p" id="sf">Simpan Setting Penomoran</button></div>
  <div class="set" style="max-width:none"><h2>Kode Format</h2><p class="muted" style="margin:6px 0 0"><b>{urut}</b> nomor · <b>{urut3}</b> nomor 3 digit · <b>{sisipan}</b> huruf sisipan · <b>{klas}</b> kode klasifikasi · <b>{bulan}</b> / <b>{bulan2}</b> bulan · <b>{tahun}</b> tahun. Perubahan format hanya berlaku untuk nomor baru.</p></div>`;
  const seg=()=>ks.forEach(k=>$('[data-ex="'+k+'"]').textContent=ex(k));seg();
  $('#main').querySelectorAll('[data-f],[data-c]').forEach(i=>i.oninput=seg);
  $('#main').querySelectorAll('[data-y]').forEach(b=>b.onclick=()=>setNomor(+b.dataset.y));
+ $('#main').querySelectorAll('[data-nm]').forEach(b=>b.onclick=()=>{const v=b.dataset.nm;if(v==NMODE)return;
+  konfirmasi('Ubah Sistem Penomoran?',v=='manual'?'Penomoran akan menjadi <b>manual</b>. Saat mengambil nomor, pengguna mengetik sendiri nomor surat pada Surat Keluar, Surat Tugas, SK KPA, dan Form Permintaan.':'Penomoran akan kembali <b>otomatis</b>. Sistem memberi nomor berurutan sesuai format dan nomor terakhir.','Ya, Ubah',async()=>{
+   let r1=await db.from('pengaturan').update({nilai:v}).eq('kunci','mode_nomor').select();
+   if(!r1.error&&!(r1.data||[]).length)r1=await db.from('pengaturan').insert({kunci:'mode_nomor',nilai:v});
+   if(r1.error)return toast('Gagal menyimpan: '+r1.error.message,1);
+   NMODE=v;toast('Penomoran diubah ke '+(v=='manual'?'manual':'otomatis'));setNomor(y)})});
  $('#sf').onclick=async()=>{const fm=ks.map(k=>({jenis:k,pola:$('[data-f="'+k+'"]').value.trim()}));
   if(fm.some(x=>!x.pola.includes('{urut')))return toast('Setiap format harus memuat {urut} atau {urut3}',1);
   const cn=ks.filter(k=>$('[data-c="'+k+'"]').value!=='').map(k=>({jenis:k,tahun:y,terakhir:Math.max(0,+$('[data-c="'+k+'"]').value||0)}));
@@ -2972,7 +3039,7 @@ function impor(a){
 const SVG_M='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
  SVG_S='<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>';
 const temaAktif=()=>document.documentElement.dataset.theme||(matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light');
-function ikonTema(){const d=temaAktif()=='dark',b=$('#th');b.innerHTML=d?SVG_S:SVG_M;b.title=d?'Ganti ke tema terang':'Ganti ke tema gelap';b.setAttribute('aria-label',b.title)}
+function ikonTema(){const d=temaAktif()=='dark',b=$('#th');b.innerHTML=d?SVG_S:SVG_M;b.dataset.m=d?'sun':'moon';b.title=d?'Ganti ke tema terang':'Ganti ke tema gelap';b.setAttribute('aria-label',b.title)}
 const FZ=[.9,1,1.1,1.2,1.35];
 function terapFz(i){i=Math.max(0,Math.min(FZ.length-1,i));document.documentElement.style.setProperty('--zm',FZ[i]);try{localStorage.setItem('fz',i)}catch(_){}
  $('#fzm').disabled=i==0;$('#fzp').disabled=i==FZ.length-1;$('#fzm').title='Perkecil tulisan ('+Math.round(FZ[i]*100)+'%)';$('#fzp').title='Perbesar tulisan ('+Math.round(FZ[i]*100)+'%)';return i}
@@ -3025,5 +3092,18 @@ d.classList.toggle('en',eff<1000);if(t){t.classList.toggle('t1',eff<1400);t.clas
 addEventListener('resize',fit);new MutationObserver(fit).observe(d,{attributes:true,attributeFilter:['style']});fit();
 function phd(){if(!m)return;var h=m.querySelector(':scope>h1');if(!h||h.parentElement!==m)return;var p=h.previousElementSibling;if(!p||!p.matches('p.muted'))return;var n=h.nextElementSibling,w=document.createElement('div');w.className='phd';m.insertBefore(w,p);w.appendChild(p);w.appendChild(h);if(n&&n.classList&&n.classList.contains('deskw'))w.appendChild(n)}
 if(m){new MutationObserver(phd).observe(m,{childList:true});phd()}
+})();</script>
+<script>(function(){var t=document.getElementById('top');if(!t)return;var ly=window.pageYOffset||0,tk=false,mq=window.matchMedia('(max-width:800px)');
+function blok(){var um=document.getElementById('um'),nv=document.getElementById('nav');
+ if(um&&!um.hidden)return true;
+ if(t.contains(document.activeElement)&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))return true;
+ if(mq.matches&&nv&&nv.getBoundingClientRect().right>0)return true;
+ return false}
+function cek(){tk=false;var y=window.pageYOffset||0,d=y-ly;
+ if(y<90||blok()){t.classList.remove('hid');ly=y;return}
+ if(d>6){t.classList.add('hid');ly=y}else if(d<-6){t.classList.remove('hid');ly=y}}
+window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFrame(cek)}},{passive:true});
+t.addEventListener('focusin',function(){t.classList.remove('hid')});
+document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')t.classList.remove('hid')});
 })();</script>
 </body></html>
