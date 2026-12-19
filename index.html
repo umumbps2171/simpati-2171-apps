@@ -1894,102 +1894,27 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes mqw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
 @keyframes mqr{0%,60%{opacity:0;transform:scale(1)}70%{opacity:.45}100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){#main.home.home .mq .mqc,#main.home.home .mq .mqc::after,#main.home.home .mq .mqc svg{animation:none!important}}
-
-/* SIMPATI Workspace — independent visual system */
-:root{--bg:#f3f5f4;--card:#fff;--tx:#202c2a;--mut:#65736f;--sky:#087f72;--sky2:#e8f4f0;--bd:#dce5e1;--ctr:#203b35;--pill:#d9eee7;--hl:#a8d8c5;--navy:#183c35;--ink:#173f36;--inktx:#fff;--pbtn:#087f72;--sh:0 2px 5px #173f3608;--ws-side:#153b34;--ws-text:#e1eee9}
-:root[data-theme=dark]{--bg:#121d1b;--card:#1b2926;--tx:#e5efeb;--mut:#a6b9b2;--sky:#69cdb5;--sky2:#253d36;--bd:#344941;--ctr:#e2eee8;--pill:#294c40;--hl:#477f6b;--pbtn:#176d5d;--ws-side:#102b25;--ws-text:#e1eee9}
-@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#121d1b;--card:#1b2926;--tx:#e5efeb;--mut:#a6b9b2;--sky:#69cdb5;--sky2:#253d36;--bd:#344941;--ctr:#e2eee8;--pill:#294c40;--hl:#477f6b;--pbtn:#176d5d;--ws-side:#102b25;--ws-text:#e1eee9}}
-body{font-family:Inter,system-ui,sans-serif!important;background:var(--bg)!important;font-size:14px}#bgfx,#lbg{display:none!important}main>*,.card,.pn,.pr,.lkc,.mqc,.mqc::after,.mqc svg{animation:none!important} .card:hover,.pr:hover,.lkc:hover,.g2>.pn:hover{transform:none!important}button,input,select,.ta{border-radius:7px!important}button.p{background:var(--pbtn)!important}button:hover:not(:disabled){box-shadow:none}h1{font-size:26px}h2{font-size:17px}.card,.pn,.set,.tw,.pr,.lkc{border-radius:10px!important;border:1px solid var(--bd);box-shadow:none!important}.card::before{width:3px}.cn{font-size:30px}th{background:var(--sky2);color:var(--ctr)}th,td{padding:11px 13px}.bar input{border-radius:7px}.hero{background:var(--ws-side)!important;border-radius:12px!important;box-shadow:none!important;padding:24px!important;margin:0 0 18px!important}.hero::before,.hero::after{display:none}.hero h1{font-size:28px!important}
-#top{border-radius:0!important;box-shadow:none!important;background:var(--card);border:0;border-bottom:1px solid var(--bd)}.tr1{gap:12px}.ns{max-width:420px}#nsq{border:1px solid var(--bd);border-radius:7px!important}#uc{border-radius:8px!important;min-width:0}.av2{background:#087f72!important}.ct{font-size:14px}.grp.open .sub{box-shadow:none}
-@media(min-width:801px){
-#app{max-width:none!important;padding:76px 28px 24px 272px!important;min-height:100vh}#app main{padding:12px 0!important;max-width:none!important;margin:0!important}#top{position:fixed!important;top:0!important;left:0!important;right:0!important;margin:0!important;z-index:40;zoom:1!important;height:66px!important;overflow:visible!important}.tr1{height:66px;padding:10px 24px 10px 270px!important}.brand{position:fixed;left:18px;top:14px;width:218px;gap:9px;z-index:2}.brand #tbl{height:34px;background:#fff;padding:4px;border-radius:6px}.brand #tbn{border:0;padding:0}.brand #tbn b{color:#fff!important;font-size:15px}.brand #tbn em{color:#a8c7bb!important;font-size:10px}.brand #clk{position:fixed;left:18px;bottom:16px;top:auto;width:210px;align-items:flex-start;background:#ffffff0b;color:white}.brand #clk .ct,.brand #clk .cd{color:#cce1d8}.brand #clk .ct b{background:#ffffff20}.brand #clk .ct{font-size:19px}#top #nav{position:fixed!important;left:0!important;top:0!important;bottom:0!important;width:244px!important;height:100vh!important;display:flex!important;flex-direction:column!important;align-items:stretch!important;justify-content:flex-start!important;gap:5px!important;padding:86px 12px 92px!important;background:var(--ws-side)!important;border:0!important;overflow-y:auto!important;overflow-x:hidden!important;z-index:1;scrollbar-width:thin}#nav::before{content:'RUANG KERJA';font-size:10px;letter-spacing:.16em;font-weight:700;color:#9bbeb0;padding:0 12px 12px}#nav a{color:var(--ws-text)!important;white-space:normal!important;font-size:13.5px!important;padding:12px!important;border-radius:7px!important;gap:10px!important}#nav a svg{color:#a8cfc1!important}#nav a.on,.grp.open>a,.grp.act>a{background:#ffffff19!important;color:#fff!important;box-shadow:inset 3px 0 #70d6b7}#nav a:hover{background:#ffffff12!important}.grp{width:100%}.grp>a em{margin-left:auto}.grp.open .sub{position:static!important;display:block!important;width:auto!important;min-width:0!important;margin:3px 0 5px;padding:0 0 0 10px!important;background:transparent!important;border:0!important;border-radius:0!important}.sub .sml{background:none!important;padding:0!important}.sub .sdc,.sub h4{display:none!important}.sub a{font-size:12.5px!important;padding:9px 10px!important}#mnz,#mb{display:none!important}#top #um{top:66px!important;right:20px!important}#app>footer.ft{margin:24px 0 0!important;padding:22px!important;border-radius:10px!important}.ft-g{gap:16px!important}
-}
-#main.home.home .cx{display:grid!important;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)!important;gap:22px!important;border-radius:12px!important;padding:22px!important;margin:0 0 18px!important;box-shadow:none!important}.cxl h1{font-size:29px!important}.cxl h1 span{background:none!important;color:var(--sky)}.ctab{padding:12px 0!important}.ctab b{font-size:16px!important}.cpa{border-radius:9px!important}.cpa>.sl2{background:#20594d!important;padding:28px 38px!important}.cpa>.sl2::before,.cpa>.sl2::after{display:none!important}.sl2 h2,.sl2 p,.sl2 small{text-shadow:none!important}
-#main.home.home .mq{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(190px,1fr))!important;gap:10px!important;background:none!important;border:0!important;box-shadow:none!important;overflow:visible!important;padding:0!important}#main.home.home .mq .mqi:nth-child(n){background:var(--card)!important;border:1px solid var(--bd)!important;border-radius:10px!important;padding:15px!important;min-width:0!important;min-height:108px!important}#main.home.home .mq .mqi::before,#main.home.home .mq .mqc::after{display:none!important}#main.home.home .mq .mqc{animation:none!important;border-radius:8px!important}#main.home.home .mq .mqt b{font-size:14px!important}.g2>.pn{border-top:1px solid var(--bd)!important}.qic{border-radius:8px;background:var(--sky2);color:var(--sky)}
-#app>footer.ft{background:var(--card)!important;color:var(--tx)!important;box-shadow:none!important;border:1px solid var(--bd)!important}#app>footer.ft :is(h3,a,span,b,em,.ft-cp,.ftd){color:var(--mut)!important}.ft-bar{display:none!important}
-body:has(#login:not([hidden])){background:#e9efec!important}#login{width:min(440px,calc(100vw - 32px))!important;min-height:0!important;display:block!important;margin: max(24px, 8vh) auto!important;border-radius:14px!important;background:#fff!important;color:#20332d!important;box-shadow:0 12px 45px #153b3414!important;border:1px solid #dce5e1!important;animation:none!important}#login .lv{display:none!important}#login .lr{padding:32px!important;display:flex!important;justify-content:flex-start!important}#login .lgr{display:block!important;width:54px!important;height:54px!important;padding:5px!important;margin:0 0 20px!important;box-shadow:none!important}#login h1{font-size:27px!important;color:#183c35!important;padding:0!important;margin:0 0 8px!important}#login h1::after{display:none!important}#login .sb{display:block!important;color:#65736f!important;font-size:13px!important;margin:0 0 12px!important}#login label{color:#30473e!important;margin:14px 0 6px!important}#login input{background:#f8faf9!important;color:#20332d!important;border:1px solid #cddbd4!important;padding:0 12px!important;height:44px!important}#login .pw input{padding-right:70px!important}#login input::placeholder{color:#788880!important}#login .eye{color:#087f72!important}#login .p{background:#087f72!important;color:#fff!important;box-shadow:none!important;margin-top:22px!important}#login .warn,#login .lcp{color:#65736f!important;font-size:11.5px!important;margin-top:18px!important;padding-top:12px!important;border-color:#dce5e1!important}#login #cl{color:#a15c00!important}
-@media(max-width:800px){#main.home.home .cx{grid-template-columns:1fr!important;padding:15px!important}.cxl h1{font-size:25px!important}.tr1{gap:8px!important}#main.home.home .mq{grid-template-columns:repeat(2,minmax(0,1fr))!important;margin:12px!important}#main.home.home .mq .mqi{flex-direction:column!important;min-height:0!important}#login .lr{padding:24px!important}}
-@media(max-width:420px){#main.home.home .mq{grid-template-columns:1fr!important}#main.home.home .mq .mqi{flex-direction:row!important}}
-
-
-/* Workspace layout repair */
-html body #login[hidden],html body #app[hidden],html body #gate[hidden],html body [hidden]{display:none!important}
-html body:has(#login:not([hidden])){background:#edf3f0!important;animation:none!important}
-html body #login:not([hidden]){margin: max(24px, 8vh) auto!important;position:relative!important;inset:auto!important;transform:none!important}
-#login::before,#login::after{display:none!important}
-html body #login input,html body #login input:hover,html body #login input:focus{background:#f8faf9!important;color:#20332d!important;-webkit-text-fill-color:#20332d!important;caret-color:#20332d!important;border:1px solid #cddbd4!important}
-html body #login input:-webkit-autofill{-webkit-box-shadow:0 0 0 60px #f8faf9 inset!important;-webkit-text-fill-color:#20332d!important}
-#login .warn *,#login .lcp *{color:#65736f!important}
-@media(min-width:801px){
-html body #top{transform:none!important;filter:none!important;opacity:1!important;pointer-events:auto!important;contain:none!important;backdrop-filter:none!important;max-width:none!important}
-html body #top #nav{max-height:none!important;min-height:100vh!important;flex-wrap:nowrap!important;opacity:1!important;pointer-events:auto!important;transform:none!important;align-content:normal!important;box-sizing:border-box!important}
-html body #top #nav>*{flex:0 0 auto!important;width:100%!important;min-width:0!important;margin:0!important}
-html body #top #nav a{justify-content:flex-start!important;width:100%!important;box-sizing:border-box!important}
-html body #top #nav .grp:not(.open) .sub{display:none!important}
-html body #top .tr1{width:100%!important;max-width:none!important;box-sizing:border-box!important}
-html body #app:not([hidden]){margin:0!important;width:100%!important;box-sizing:border-box!important}
-html body #app #main{min-width:0!important;width:100%!important;box-sizing:border-box!important}
-}
-
-.coast{width:100%;display:block}
-body:has(#login:not([hidden])){min-height:100dvh}
-html body:has(#login:not([hidden])){background:radial-gradient(ellipse at 15% 10%,#c8ede5,transparent 57%),radial-gradient(ellipse at 92% 94%,#ffead5,transparent 55%),#f6f8f6!important}
-html body #login:not([hidden]){border-radius:26px!important;margin:4vh auto!important;box-shadow:0 20px 64px #13494319!important}
-#login .lr .lgr{display:none!important}
-#login .lr{padding:24px 32px!important}
-#login .lr .p,#login .lr input{border-radius:13px!important}
-html body #login input:focus{border-color:#169987!important;box-shadow:0 0 0 3px #18b69c23!important}
-#app #nav{flex-wrap:nowrap}
-#app #nav>*{flex-shrink:0}
-#app #nav a,#app #nsq,#app #uc,#main .pn,#main .card,#main .tw,#main .set,#main button.p{border-radius:15px!important}
-#app #nav a.on,#app #nav .open>a{background:#b2efe0!important;color:#104741!important;box-shadow:none}
-#app #nav :is(a.on,.open>a) svg{color:#176357!important}
-@media(min-width:801px){
-#app #top #nav{background:linear-gradient(165deg,#123f44,#19615b)!important;top:68px!important;bottom:72px!important;height:auto!important;min-height:0!important;padding:18px 12px!important}
-#top:before{content:"";position:fixed;inset:0 auto 0 0;width:244px;background:linear-gradient(#123f44,#19615b)}
-#app #top .brand #tbn,#app #top .brand #clk{display:flex!important}
-#app #top .brand #clk{bottom:9px;height:54px}
-#top.mini .tr1{padding:10px 24px 10px 270px!important}
-}
-#app #main.home.home .cx{background:linear-gradient(112deg,color-mix(in srgb,#63dcb5 20%,var(--card)),var(--card))!important;border:0!important;border-radius:24px!important;backdrop-filter:none!important}
-#main .cx .cxl{padding:16px;min-width:0;align-self:center}
-#main .cx .cxs :is(.nm,.sp){color:var(--ctr)!important;background:none!important;-webkit-text-fill-color:currentColor;overflow-wrap:anywhere}
-#main .cx .cxs .nm{font-size:clamp(24px,2.3vw,36px)!important}
-#main .greet{margin:14px 0 0;color:var(--mut)}
-#main .cx :is(.cxr,.cpa){min-height:226px;min-width:0;border-radius:19px!important;box-shadow:none}
-#main .cx .cpa>.sl2{padding:74px 38px 52px!important;background:radial-gradient(circle at 98% 115%,#ffcf8130 0 25%,#ffffff0b 25% 42%,transparent 42%),linear-gradient(120deg,#17434f,#157d77)!important}
-#main .sl2 h2{font-size:22px}
-#main .cpa>.bd,#main .cx:before,#main .cx:after{display:none!important}
-#app #main.home.home .mq{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:14px!important;backdrop-filter:none!important}
-#app #main.home.home .mq .mqi:nth-child(n){border-radius:20px!important;padding:18px!important;background:linear-gradient(140deg,color-mix(in srgb,var(--c) 8%,var(--card)),var(--card) 80%)!important;gap:12px;flex-direction:row!important}
-#app #main .mq .mqt b{font-size:15px!important;margin:8px 0}
-#app #main .mq .shortcut{display:block;width:100%;border:none;box-shadow:none;background:none;text-align:left;padding:5px 0;font:500 13px/1.45 system-ui;color:var(--mut);text-decoration:none;white-space:normal;cursor:pointer}
-#app #main .mq .shortcut:is(:hover,:focus-visible){color:var(--sky);text-decoration:underline;text-underline-offset:3px}
-@media(max-width:1120px){#app #main.home.home .mq{grid-template-columns:repeat(2,minmax(0,1fr))!important}#app #main.home.home .cx{grid-template-columns:1fr!important;gap:10px!important}}
-@media(max-width:600px){#app #main.home.home .mq{grid-template-columns:1fr!important}#app #main.home.home .cx{margin:10px!important}#main .cx .cxl{padding:6px}}
-@keyframes arrive{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
-@keyframes sunrise{from{transform:translateY(32px);opacity:.2}to{transform:none;opacity:1}}
-@media(prefers-reduced-motion:no-preference){
-html body #login:not([hidden]),#main.home.home .cx,#app #main.home.home .mq .mqi,#top #nav .grp.open .sub,#top #um:not([hidden]),#modal:not([hidden]) .box{animation:arrive .32s ease-out backwards!important}
-.coast circle{animation:sunrise .85s ease-out backwards}
-#app #main.home.home .mq .mqi:nth-child(3n+2){animation-delay:55ms!important}
-#app #main.home.home .mq .mqi:nth-child(3n){animation-delay:110ms!important}
-#app #main .mq .mqi,#app .shortcut,#nav a,#nav a svg,button.p{transition:transform .19s ease,background-color .19s,box-shadow .19s}
-@media(hover:hover){#app #main.home .mq .mqi:hover{transform:translateY(-3px);box-shadow:0 9px 24px #10464412!important}
-#nav a:hover svg,#app .shortcut:hover{transform:translateX(3px)}
-button.p:hover{transform:translateY(-2px)}}
-button.p:active,#app .shortcut:active{transform:scale(.97)}}
-@media(prefers-reduced-motion:reduce){html body :is(#app,#login,#modal) *,html body #app *::after,html body #app *::before{animation:none!important;transition:none!important}}
-#main .cx :is(.nm,.sp,.cxr,.wl-ic,.wl-ic *),#main .mq .mqc svg,#app #main .mq .mqc{animation:none!important;clip-path:none!important;opacity:1!important}
-#main .cx .nm:after,#main .cx .sp:after,#app #main .mq .mqi:nth-child(n):before{display:none!important}
-#app #main.home.home .mq .mqi:hover .mqc{transform:none}
-#app #main .cx .cxs{margin-bottom:0!important}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
+<div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
 <form id="login" hidden>
- <svg aria-hidden="true" viewBox="0 0 480 126" class="coast"><rect width="480" height="126" fill="#cbede6"/><circle cx="365" cy="64" r="35" fill="#ffbc76"/><path fill="#88cfc4" d="M0 65Q58 27 128 68T261 79T390 78L480 44V126H0Z"/><path fill="#409d98" d="M0 86Q84 45 176 90T390 84L480 71V126H0Z"/><path fill="#176460" d="M0 84Q77 63 159 113L320 121Q416 80 480 90V126H0Z"/><g stroke="#185055" fill="none"><path d="M0 84L480 107" stroke-width="5"/><path d="M115 112L133 17L149 115M286 120L301 29L317 120" stroke-width="6"/><path d="M44 86L132 21L215 94L301 33L386 102M77 87L132 29L186 93M246 96L301 40L358 101M100 89L132 35L165 92M270 97L301 46L336 100"/><path d="M211 32q6 -3 10 3q4 -7 10 -6M238 19q5 -2 8 2q3 -6 8 -5" stroke-width="2"/></g></svg><div class="lr">
+ <div class="lv"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i>
+  <div class="lvh"><div class="lgo"><img src="logo-bps.png" alt="Logo BPS" onerror="noLogo(this)"></div><div class="lvn"><b>SIMPATI - 2171</b><small>Badan Pusat Statistik Kota Batam</small></div></div>
+  <svg class="ill" viewBox="0 0 360 300" aria-hidden="true">
+   <g class="fh"><circle cx="180" cy="152" r="130" fill="#e3ecf2"/><circle cx="180" cy="152" r="94" fill="#d1dfea"/></g>
+   <rect x="104" y="74" width="112" height="140" rx="12" fill="#fff" stroke="#b4c8d8" stroke-width="2" transform="rotate(-9 160 144)"/>
+   <rect x="148" y="60" width="116" height="150" rx="13" fill="#fff" stroke="#2a4870" stroke-width="2.5"/>
+   <rect x="165" y="80" width="54" height="9" rx="4.5" fill="#2a4870"/>
+   <rect x="165" y="102" width="82" height="6" rx="3" fill="#b4c8d8"/><rect x="165" y="118" width="70" height="6" rx="3" fill="#b4c8d8"/><rect x="165" y="134" width="78" height="6" rx="3" fill="#b4c8d8"/>
+   <g class="fc"><circle cx="240" cy="192" r="23" fill="#2a4870"/><path d="M229 192l8 8 14-16" stroke="#fff" fill="none" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/></g>
+   <g class="fa"><g transform="translate(74 196)"><rect width="80" height="54" rx="10" fill="#fff" stroke="#2a4870" stroke-width="2.5"/><path d="M5 9l35 25 35-25" fill="none" stroke="#2a4870" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></g></g>
+   <g class="fb"><g transform="translate(262 48)"><rect width="58" height="54" rx="11" fill="#1c2e45"/><rect x="8" y="22" width="9" height="9" rx="2.5" fill="#87a5cc"/><rect x="24" y="22" width="9" height="9" rx="2.5" fill="#fff"/><rect x="40" y="22" width="9" height="9" rx="2.5" fill="#fff"/><rect x="8" y="37" width="9" height="9" rx="2.5" fill="#fff"/><rect x="24" y="37" width="9" height="9" rx="2.5" fill="#fff"/><rect x="16" y="-5" width="5" height="14" rx="2.5" fill="#2a4870"/><rect x="37" y="-5" width="5" height="14" rx="2.5" fill="#2a4870"/></g></g>
+   <g class="fd"><circle cx="70" cy="92" r="9" fill="#87a5cc" opacity=".7"/><circle cx="300" cy="226" r="12" fill="#87a5cc" opacity=".55"/><circle cx="52" cy="150" r="5" fill="#2a4870" opacity=".4"/></g>
+  </svg>
+ </div>
+ <div class="lr">
    <div class="lgo lgr"><img src="logo-bps.png" alt="Logo Badan Pusat Statistik" onerror="noLogo(this)"></div>
-   <h1>Selamat datang</h1><p class="sb">SIMPATI · Portal internal BPS Kota Batam</p>
+   <h1>Login</h1><p class="sb">Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi Badan Pusat Statistik Kota Batam</p>
   <label for="em">Username / Email</label><input id="em" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username atau email">
   <label for="pw">Kata Sandi</label><div class="pw"><input id="pw" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" class="eye" id="eye">Lihat</button></div><p id="cl" hidden>Caps Lock sedang aktif</p>
   <div class="row"><button class="p" type="submit">Masuk</button></div>
@@ -2389,20 +2314,12 @@ function heroHTML(pm,hr){
  const w=sapaTipe();
  return `<section class="cx"><div class="cxl"><div class="wl-top"><span class="wl-ic ${w}">${SAPA_IC[w]}</span></div>
   <div class="cxs"><span class="sp">${sapa()},</span> <b class="nm">${esc(me.nama)}</b></div>
- <p class="greet">Pilih layanan di bawah untuk mulai bekerja.</p></div>
+ <div class="wl-rot"><em>Hari ini saya bisa bantu kamu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div>
  <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div></section>`}
-function quickItem(k,label){
- const url=k==='format'?DRIVE:k==='monumen'?MONUMEN:null;
- return url? `<a class="shortcut" href="${esc(url)}" target="_blank" rel="noopener">${esc(label)} ↗</a>`:`<button type="button" class="shortcut" data-quick="${esc(k)}">${esc(label)}</button>`
-}
-document.getElementById('main').addEventListener('click',e=>{
- const item=e.target.closest('.mq [data-quick]');
- if(item)document.querySelectorAll('#nav [data-v]').forEach(a=>{if(a.dataset.v===item.dataset.quick)a.click()})
-});
 function quickHTML(){
  const MQC={surat:'#2a62c9',keuangan:'#0f9d58',bmn:'#e5631e',link_app:'#7a4fd6',peraturan:'#d6409f',format:'#0e8fb5'},
   MQD={surat:'Ambil nomor dan kelola register surat keluar, surat tugas, dan SK KPA.',keuangan:'Form permintaan, pengajuan keuangan, perjalanan dinas, matriks pegawai, dan revisi anggaran.',bmn:'Peminjaman ruangan dan permintaan barang persediaan.',link_app:'Kumpulan tautan aplikasi BPS yang sering dipakai pegawai.',peraturan:'Daftar peraturan BPS beserta tautan untuk membukanya.',format:'Kumpulan format dokumen yang dapat diunduh.'},
-  card=(k,n,ic,chip)=>`<article class="mqi" style="--c:${MQC[k]||'#2a62c9'}"><span class="mqc">${ic}</span><span class="mqt"><b>${esc(n)}</b><small>${Array.isArray(chip)?chip.map(x=>quickItem(x,nm(x)||x)).join(''):quickItem(k,chip)}</small></span><span class="mqa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></article>`;
+  card=(k,n,ic,chip)=>`<article class="mqi" style="--c:${MQC[k]||'#2a62c9'}"><span class="mqc">${ic}</span><span class="mqt"><b>${esc(n)}</b><small>${Array.isArray(chip)?chip.map(x=>'<span>'+esc(nm(x)||x)+'</span>').join(''):esc(chip||'')}</small></span><span class="mqa" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></article>`;
  const gs=GR.filter(g=>g[0]!='pengaturan').map(g=>card(g[0],g[1],IC[g[0]]||IC.dashboard,g[2])).join('');
  const t=gs+card('link_app','Link Aplikasi BPS',IC.link_app,'Tautan aplikasi BPS')+card('peraturan','Peraturan BPS',IC.peraturan,'Daftar peraturan')+(me&&me.role!='admin'?card('format','Format Dokumen',IC.format,'Unduh format dokumen'):'');
  return `<section class="mq" aria-label="Daftar menu">${t}</section>`}
