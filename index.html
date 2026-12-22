@@ -6,7 +6,7 @@
 <meta name="description" content="SIMPATI - 2171: Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi BPS Kota Batam">
 <link rel="icon" href="logo-bps.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <script>window.noLogo=function(e){var p=e.parentElement;if(p&&p.classList.contains("lgo"))p.remove();else e.replaceWith("U")}</script>
 <script>(function(){try{var z=[.9,1,1.1,1.2,1.35][+localStorage.getItem('fz')];if(z)document.documentElement.style.setProperty('--zm',z)}catch(e){}try{var t=localStorage.getItem('tema');if(t==='dark'||t==='light')document.documentElement.dataset.theme=t}catch(e){}})()</script>
 <style>
@@ -1028,7 +1028,7 @@ html body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 :root{--pg:#e7ecf3;--gl1:rgba(255,255,255,.85);--gl2:rgba(176,190,232,.42);--pill:#fcecb6;--ctr:#1c2a58;--red:#c4222d;--hl:#f5b301}
 :root[data-theme=dark]{--pg:#0b1017;--gl1:rgba(70,100,160,.18);--gl2:rgba(90,80,160,.12);--pill:#4a4120;--ctr:#dbe5f3}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]){--pg:#0b1017;--gl1:rgba(70,100,160,.18);--gl2:rgba(90,80,160,.12);--pill:#4a4120;--ctr:#dbe5f3}}
-html body{font-family:"Inter","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+html body{font-family:"Plus Jakarta Sans","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
 html body:not(:has(#login:not([hidden]))){background:radial-gradient(900px 480px at 6% -4%,var(--gl1),transparent 70%),radial-gradient(760px 520px at 100% 34%,var(--gl2),transparent 70%),var(--pg)!important;background-attachment:fixed}
 #app{display:block;max-width:1760px;margin:0 auto;padding:12px 16px 24px;min-height:100vh}
 #app main{padding:4px 6px 16px}
@@ -1894,6 +1894,40 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes mqw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
 @keyframes mqr{0%,60%{opacity:0;transform:scale(1)}70%{opacity:.45}100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){#main.home.home .mq .mqc,#main.home.home .mq .mqc::after,#main.home.home .mq .mqc svg{animation:none!important}}
+
+/* Tema jurnal */
+:root{--bg:#fff;--bd:#ececee;--sh:none}
+body,button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+#app #bgfx{display:none}
+#top{box-shadow:none;border:0;border-bottom:1px solid var(--bd);border-radius:0}
+#nav{border-top:0}
+#nav a.on,.grp.open>a,.grp.act>a{background:#0d0d0f;color:#fff}
+#nav a.on svg,.grp.open>a svg,.grp.act>a svg{color:#fff}
+#main button:not(.bdt){border-radius:999px}
+.cx{display:flex!important;flex-direction:column;padding:0!important;border:0!important;background:none!important;box-shadow:none!important;gap:28px!important;overflow:visible!important}
+.cx::before,.cx::after{display:none!important}
+.cxr{order:-1}
+.cpa{min-height:clamp(380px,52vh,520px)!important;border-radius:0 0 24px 24px!important;box-shadow:none!important}
+.cpa .bd,.cpa .bhd{display:none!important}
+.sl2{background:linear-gradient(0deg,rgba(0,0,0,.62),rgba(0,0,0,.05) 70%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Crect%20width%3D%271200%27%20height%3D%27500%27%20fill%3D%27%236f8195%27/%3E%3Cpath%20d%3D%27M0%20190L170%2070%20330%20160%20520%2040%20760%20180%20960%2080%201200%20170V500H0Z%27%20fill%3D%27%233d4856%27/%3E%3Cpath%20d%3D%27M0%20260Q260%20130%20560%20240T1200%20210V500H0Z%27%20fill%3D%27%238a6a55%27/%3E%3Cpath%20d%3D%27M0%20390Q380%20210%20740%20330T1200%20300V500H0Z%27%20fill%3D%27%235d463c%27/%3E%3Cpath%20d%3D%27M0%20430Q420%20340%20800%20440T1200%20400V500H0Z%27%20fill%3D%27%2333292a%27/%3E%3C/svg%3E") center/cover!important;justify-content:flex-end!important;padding:40px clamp(20px,5vw,64px) 70px!important}
+.sl2 h2{font-size:clamp(28px,3.6vw,48px)!important;line-height:1.14!important;font-weight:700!important;text-align:left!important;max-width:640px!important}
+.sl2 p{text-align:left!important;max-width:520px!important}
+.cxl{padding:0 4px}
+.mq{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px!important;background:none!important;border:0!important;box-shadow:none!important;padding:24px 0!important}
+.mq::before{content:"Menu layanan";grid-column:1/-1;font-size:24px;font-weight:700}
+.mqi{position:relative!important;display:flex!important;flex-direction:column;justify-content:flex-end!important;align-items:flex-start!important;min-height:270px;padding:20px!important;border:0!important;border-radius:16px!important;overflow:hidden;cursor:pointer;color:#fff!important;background:linear-gradient(0deg,rgba(0,0,0,.72),transparent 65%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Cpath%20d%3D%27M0%20360L300%20170%20480%20300%20760%20120%201200%20370V500H0Z%27%20fill%3D%27%23000%27%20opacity%3D%27.22%27/%3E%3Cpath%20d%3D%27M0%20420Q330%20300%20650%20400T1200%20380V500H0Z%27%20fill%3D%27%23000%27%20opacity%3D%27.35%27/%3E%3Ccircle%20cx%3D%27880%27%20cy%3D%2790%27%20r%3D%2755%27%20fill%3D%27%23fff%27%20opacity%3D%27.25%27/%3E%3C/svg%3E") center/cover,linear-gradient(180deg,color-mix(in srgb,var(--c) 45%,#cfd9e2),var(--c))!important;box-shadow:none!important}
+.mqi::before,.mqi::after{display:none!important}
+.mqi .mqc{position:absolute!important;left:16px;top:16px}
+.mqi .mqt{display:block;min-width:0}
+.mqi .mqt b{display:block;font-size:22px!important;color:#fff!important;margin-bottom:6px}
+.mqi .mqt small,.mqi .mqt small span{color:rgba(255,255,255,.88)!important;font-size:12.5px;line-height:1.55}
+.mqi .mqt small span{display:inline-block;margin-right:10px;background:none!important;border:0!important;padding:0!important}
+.mqi .mqa{position:absolute!important;right:16px;top:16px;width:34px;height:34px;border-radius:50%;background:#fff!important;color:#000!important;display:grid!important;place-items:center;opacity:1!important;transform:rotate(-45deg)!important}
+.mqi .mqa svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2}
+#main .pn{border:0!important;border-top:1px solid var(--bd)!important;border-radius:0!important;box-shadow:none!important;background:none!important}
+.ft{background:#000!important;color:#fff!important;border:0!important;border-radius:18px!important}
+.ft :is(h3,a,b,em,span,div,p){color:#fff!important}
+.ft-bar{display:none!important}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
