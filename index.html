@@ -2383,8 +2383,8 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
  #rail .menuSymbol:nth-child(2n) svg{animation-delay:-1.6s!important}
  #rail .menuSymbol:nth-child(3n) svg{animation-delay:-3s!important}
  #rail .menuSymbol.lit svg{animation:iconTap .48s ease-out,iconDrift 5.5s .5s ease-in-out infinite!important}
- #main.home .salute .introUser{animation:helloIn 1.25s ease-out both!important}
- #main.home .salute .introUser .userName{animation:helloName 1.35s .3s ease-out both,navyLight 8s 1.2s ease-in-out infinite!important}
+ #main.home .salute .introUser{animation:helloIn 1.95s ease-out both!important}
+ #main.home .salute .introUser .userName{animation:helloName 2.1s .35s ease-out both,navyLight 8s 1.2s ease-in-out infinite!important}
  #main.home :is(.plotHead h2,.assistCard em,.pn h2,.sum,.sl2.on small,.sl2.on h2,.sl2.on p,#typeFilters button,.column b,.column span){animation:wordsIn 1.1s calc(var(--wait,0s) + .07s) ease-out backwards!important}
  #main.home .sl2.on p{--wait:.2s}
  #main.home .sl2.on h2{--wait:.1s}
@@ -2392,7 +2392,7 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
 }
 @keyframes iconDrift{0%,72%,100%{transform:translateY(0)}85%{transform:translateY(-2px)}}
 @keyframes iconTap{0%{transform:scale(.91)}55%{transform:scale(1.07)}100%{transform:scale(1)}}
-@keyframes helloIn{from{opacity:0;translate:-10px 0}to{opacity:1;translate:none}}
+@keyframes helloIn{from{opacity:0;translate:0 16px}to{opacity:1;translate:none}}
 @keyframes helloName{from{opacity:0;filter:blur(3px)}to{opacity:1;filter:none}}
 @keyframes navyLight{0%,72%,100%{text-shadow:none}86%{text-shadow:0 1px 11px #438cf761}}
 @keyframes wordsIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
@@ -2787,7 +2787,19 @@ body:has(#um:not([hidden]),#nav.show,#nav .grp.open,#modal:not([hidden]),#bs.sho
 #app #main #taxList .taxCard h3{margin:4px 0!important}
 #app #main #taxList .taxCard output{font-size:20px!important}
 #app #main .taxMore{padding-top:6px;margin-top:5px}
-}}</style><style media="not all" id="originalLogin">
+}}</style><style data-app-css media="screen">@layer biru{
+#app #main #transactionForm{grid-template-columns:repeat(2,minmax(0,1fr))!important;align-items:end!important}
+#transactionForm>div{min-width:0}
+#app #main #transactionForm select{display:block!important;width:100%!important;min-width:0!important;max-width:100%!important;text-overflow:ellipsis;margin:0!important;height:45px!important;border-radius:13px!important}
+#app #main #transactionForm .amountBox input{width:100%!important;min-width:0!important;flex:1 1 0!important;padding:0!important;background:none!important;border:0!important;box-shadow:none!important;margin:0!important;outline:none!important;font-size:clamp(16px,1.5vw,22px)!important;font-weight:700!important;height:52px!important;font-variant-numeric:tabular-nums}
+#app #main #transactionForm label{display:block!important;line-height:1.4!important}
+#app #main #transactionForm .trxInfo{grid-column:1/-1;color:var(--mut);font-size:13px;line-height:1.5}
+#amountMsg{display:block}
+#app #main #taxList .taxCard:only-child{grid-column:1/-1!important}
+#app #main #taxList .taxCard .netLine{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:6px;margin-top:12px}
+#app #main #taxList .taxCard .netLine b{margin:0}
+@media(max-width:600px){#app #main #transactionForm{grid-template-columns:minmax(0,1fr)!important;gap:12px!important}}
+}</style><style media="not all" id="originalLogin">
 :root{--bg:#eef1f3;--card:#fff;--tx:#131a24;--mut:#69737e;--navy:#14233d;--sky:#284d84;--sky2:#e7edf3;--bd:#e1e7ed;--err:#d92d20;--up:#0f9d58;--sh:0 1px 2px rgba(17,34,53,.05),0 8px 22px rgba(17,34,53,.07);--ink:#14233d;--inktx:#fff;--pbtn:linear-gradient(135deg,#284d84,#1a3359)}
 :root{color-scheme:light}
 :root[data-theme=dark]{--bg:#0b1017;--card:#121923;--tx:#e5ebf1;--mut:#919eac;--navy:#99bce6;--sky:#457fcd;--sky2:#182332;--bd:#232e42;--err:#ff8a80;--up:#3ddc97;--sh:none;--ink:#457fcd;--inktx:#0b1017;--pbtn:linear-gradient(135deg,#3166ac,#204881);color-scheme:dark}
@@ -4793,7 +4805,7 @@ IC.link_app=sv('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10
 IC.matriks=sv('<rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/>');
 IC.perjadin=sv('<path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>');
 const GR=[['surat','Surat Menyurat',['surat_keluar','surat_tugas','sk_kpa']],['keuangan','Keuangan',['form_permintaan','pengajuan','perjadin','matriks','revisi_anggaran','monumen']],['bmn','BMN dan Persediaan',['ruangan','kartu_persediaan']]];
-const NM={syarat:'Syarat Pengajuan Keuangan',pajak:'Kalkulator Pajak',peraturan:'Peraturan BPS',revisi_anggaran:'Ajukan Revisi Anggaran',ruangan:'Peminjaman Ruangan',kartu_persediaan:'Form Permintaan Persediaan',monumen:'Monumen-PPK',pengajuan:'Pengajuan Keuangan',perjadin:'Perjalanan Dinas Pegawai',matriks:'Matriks Pegawai',set_pengguna:'Setting Pengguna dan Penomoran',set_beranda:'Pengumuman dan Anggaran'},nm=v=>J[v]?J[v].t:NM[v];
+const NM={syarat:'Syarat Pengajuan Keuangan',pajak:'Kalkulator Pajak',peraturan:'Peraturan BPS',revisi_anggaran:'Ajukan Revisi Anggaran',ruangan:'Peminjaman Ruangan',kartu_persediaan:'Form Permintaan Persediaan',monumen:'Monumen-PPK',pengajuan:'Pengajuan Keuangan',perjadin:'Perjalanan Dinas Pegawai',matriks:'Matriks Pegawai',set_pengguna:'Setting Pengguna dan Penomoran',set_beranda:'Pengumuman dan Anggaran'},nm=v=>v==='form_permintaan'?'Nomor Form Permintaan':J[v]?J[v].t:NM[v];
 const DRIVE='https://drive.google.com/drive/folders/1cGgOcIyqSTSYfqSmEPPA0yS0x5SrNCli?usp=sharing',RLN={admin:'Admin',pegawai:'Pegawai',pegawai_keuangan:'Pegawai Keuangan',pegawai_bmn:'Pegawai BMN dan Persediaan'};
 let TIM=['Umum','Sosial','Produksi','Nerwilis','Distribusi','IPDS'];
 const lbl=k=>((J[view]||{}).lb||{})[k]||LB[k];
@@ -5392,7 +5404,7 @@ function heroHTML(pm,hr){
  const sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'} v${i%3}" style="background:${HB[i%HB.length]}">${p.when?`<small>${esc(p.when)}</small>`:p.auto?`<small class="noticeKind">${esc(p.label)}</small>`:p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on v1" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
  return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1></div><div class="timePair"><button class="dateTag" type="button" aria-haspopup="dialog" title="Buka kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="todayText">${tgl(hr)}</span></button><button id="liveTime" type="button" title="Ganti zona waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="ch"></span>:<span id="cm"></span>:<span id="cs"></span><b id="cz"></b></button></div></div>
- <div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><div class="guideMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 7C21 18 17 22 6 24c11 2 15 6 17 17 2-11 6-15 17-17C29 22 25 18 23 7Z" fill="currentColor"/><path d="M37 2c-1 6-2 7-8 8 6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM9 31c-1 4-2 5-6 6 4 1 5 2 6 6 1-4 2-5 6-6-4-1-5-2-6-6Z" fill="#ffda7d"/></svg></div><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
+ <div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><div class="guideMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 7C21 18 17 22 6 24c11 2 15 6 17 17 2-11 6-15 17-17C29 22 25 18 23 7Z" fill="currentColor"/><path d="M37 2c-1 6-2 7-8 8 6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM9 31c-1 4-2 5-6 6 4 1 5 2 6 6 1-4 2-5 6-6-4-1-5-2-6-6Z" fill="#ffda7d"/></svg></div><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Nomor Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
 function quickHTML(){
  const MQC={surat:'#2a62c9',keuangan:'#0f9d58',bmn:'#e5631e',link_app:'#7a4fd6',peraturan:'#d6409f',format:'#0e8fb5'},
   MQD={surat:'Ambil nomor dan kelola register surat keluar, surat tugas, dan SK KPA.',keuangan:'Form permintaan, pengajuan keuangan, perjalanan dinas, matriks pegawai, dan revisi anggaran.',bmn:'Peminjaman ruangan dan permintaan barang persediaan.',link_app:'Kumpulan tautan aplikasi BPS yang sering dipakai pegawai.',peraturan:'Daftar peraturan BPS beserta tautan untuk membukanya.',format:'Kumpulan format dokumen yang dapat diunduh.'},
@@ -5713,51 +5725,87 @@ function mountGuide(home){
  records=data;refresh();list.querySelectorAll('details').forEach(d=>d.open=opened.includes(d.querySelector('summary').textContent))
  })
 }
+
 function taxPage(){
  if(me?.role!=='pegawai_keuangan')return;
+ const types=[
+ ['Barang nonmewah',0,'Pembelian barang'],
+ ['Jasa teknik, manajemen, atau konsultasi',1,'Jasa tertentu'],
+ ['Sewa alat atau kendaraan',1,'Sewa harta selain tanah dan bangunan'],
+ ['Sewa tanah atau bangunan',2,'Sewa tanah dan/atau bangunan'],
+ ['Katering badan usaha (objek pajak daerah)',1,'Jasa katering oleh badan usaha']
+ ];
+ const amount=(id,label)=>`<div><label for="${id}">${label}</label><div class="amountBox"><b>Rp</b><input autocomplete="off" type="text" inputmode="numeric" id="${id}" placeholder="0" aria-describedby="amtHelp amountMsg"></div></div>`;
  $('#main').innerHTML=`<p class="muted">Keuangan</p><h1>Kalkulator Pajak</h1>
- <section class="pn taxForm"><div><label for="amtFin">Nilai Pembelian Sebelum PPN</label>
- <div class="amountBox"><b>Rp</b><input type="text" inputmode="numeric" placeholder="0" autocomplete="off" id="amtFin" aria-describedby="taxHelp"></div>
- <small id="amountMsg" role="alert"></small></div>
- <div id="taxHelp"><b>Transaksi Instansi Pemerintah</b><p>Masukkan nilai sebelum PPN. Gunakan PPh sesuai jenis belanja. Jangan jumlahkan ketiga PPh.</p></div></section>
+ <section class="pn taxForm" id="transactionForm">
+ <div><label for="trxKind">Jenis Transaksi</label><select id="trxKind">${types.map(([name],i)=>`<option value="${i}">${name}</option>`).join('')}</select></div>
+ <div><label for="vatKind">Perlakuan PPN</label><select id="vatKind"><option value="normal">PPN umum · PKP</option><option value="facility">PPN tidak dipungut · fasilitas</option><option value="none">Tanpa PPN · non-PKP / bukan objek</option></select></div>
+ ${amount('amtFin','Nilai Pembelian Sebelum Pajak')}${amount('amtTotal','Nilai Pembelian Setelah Pajak')}
+ <div class="trxInfo"><span id="amtHelp">Isi salah satu nilai. Total tagihan termasuk PPN jika berlaku, sebelum potongan PPh.</span><small id="amountMsg" role="alert"></small></div>
+ </section>
  <div id="taxList" aria-live="polite"></div>
- <details class="pn finNote"><summary>Ketentuan dan Pengecualian</summary><p>Simulasi transaksi langsung dengan badan dalam negeri ber-NPWP aktif dan berstatus PKP. Nilai transaksi tidak dipecah. Untuk pembayaran hingga Rp2 juta sebelum PPN, PPN dipungut oleh PKP rekanan, bukan instansi.</p><p>Periksa fasilitas kawasan bebas Batam. Simulasi ini tidak mencakup kartu kredit pemerintah, pemungutan pihak lain, pembebasan, atau tarif khusus.</p><small id="rateSource"></small></details>`;
- const field=$('#amtFin'),cards=$('#taxList'),msg=$('#amountMsg');
- let rates=localRates;
- function calculate(){
- const raw=field.value.trim(),ok=/^(?:\d+|\d{1,3}(?:\.\d{3})+)$/.test(raw)&&raw.replace(/\./g,'').length<=15;
- msg.textContent=!raw||ok?'':'Gunakan maksimal 15 digit rupiah penuh tanpa desimal.';
- const value=ok?BigInt(raw.replace(/\./g,'')):0n;
- const money=v=>'Rp'+v.toLocaleString('id-ID');
- if(ok&&field.value!==value.toLocaleString('id-ID')){
- const remaining=field.value.slice(field.selectionStart).replace(/\D/g,'').length;
- field.value=value.toLocaleString('id-ID');let pos=field.value.length,n=remaining;
- while(n&&pos>0){if(/\d/.test(field.value[--pos]))n--}field.setSelectionRange(pos,pos)
+ <details class="pn finNote"><summary>Ketentuan dan Pengecualian</summary><p>Simulasi transaksi langsung instansi pemerintah dengan badan dalam negeri ber-NPWP aktif. Gunakan nilai satu transaksi yang tidak dipecah. PPh dihitung atas nilai sebelum PPN. DPP PPN umum nonmewah memakai 11/12 nilai tersebut. Angka dibulatkan ke rupiah terdekat.</p><p>Untuk pembayaran sampai Rp2 juta sebelum PPN, PKP rekanan memungut PPN jika terutang. Periksa dokumen fasilitas kawasan bebas Batam sebelum memilih PPN tidak dipungut. Pajak daerah, jasa konstruksi, penginapan, kartu kredit pemerintah, pemungutan pihak lain, pembebasan PPh, dan skema khusus tidak dihitung.</p><small id="rateSource"></small></details>`;
+ const kind=$('#trxKind'),mode=$('#vatKind'),before=$('#amtFin'),after=$('#amtTotal'),cards=$('#taxList'),msg=$('#amountMsg');
+ let rates=localRates,active=before,previous='normal';
+ const fmt=n=>n.toLocaleString('id-ID'),money=n=>'Rp'+fmt(n),round=(a,b)=>(a+b/2n)/b;
+ function calc(){
+  const raw=active.value.replace(/\./g,''),valid=/^\d{1,15}$/.test(raw),v=valid?BigInt(raw):0n;
+  const num=mode.value==='normal'?BigInt(rates[3].bps)*11n:0n;
+  const net=active===before?v:round(v*120000n,120000n+num);
+  const total=active===after?v:net+round(net*num,120000n),vat=total-net;
+  const other=active===before?after:before;
+  other.value=valid?fmt(active===before?total:net):'';
+  msg.textContent=raw&&!valid?'Gunakan maksimal 15 digit rupiah penuh.':'';
+  if(valid&&active===after&&vat!==round(net*num,120000n))msg.textContent='Selisih pembulatan Rp1 disesuaikan dengan total tagihan.';
+  const rate=rates[types[+kind.value][1]],exempt=net<=BigInt(rate.ambang)&&rate.ambang>0;
+  const tax=exempt?0n:round(net*BigInt(rate.bps),10000n);
+  for(const el of cards.children){
+   const ppn=el.dataset.tax==='vat';
+   el.querySelector('output').textContent=valid?money(ppn?vat:tax):'—';
+   el.querySelector('.netFin').textContent=valid?money(ppn?round(net*11n,12n):net):'—';
+   el.querySelector('.taxCalc').textContent=!valid||!net?'':ppn?(mode.value==='facility'?'Fasilitas PPN tidak dipungut':net<=2000000n?'Dipungut PKP rekanan':'Dipungut instansi'):exempt?'Tidak dipungut hingga '+money(rate.ambang):'Dipotong atau dipungut instansi';
+  }
  }
- [rates[3],...rates.slice(0,3)].forEach((t,i)=>{
- const vat=t.pasal==="PPN";
- const exempt=t.ambang>0&&value<=BigInt(t.ambang);
- const tax=vat?(value*BigInt(t.bps)*11n+60000n)/120000n:exempt?0n:(value*BigInt(t.bps)+5000n)/10000n;
- const card=cards.children[i];
- card.querySelector('output').textContent=ok?money(tax):'—';
- card.querySelector('.taxCalc').textContent=!ok||!value?'':vat?(value<=2000000n?'Dipungut PKP rekanan':'Dipungut instansi'):exempt?'Tidak dipungut hingga '+money(t.ambang):'';
- card.querySelector('.netFin').textContent=ok?money(vat?value+tax:value-tax):'—';
- })
+ function draw(){
+  const [name,index,desc]=types[+kind.value],catering=+kind.value===4;
+  if(catering){mode.value='none';mode.disabled=true}else if(mode.disabled){mode.disabled=false;mode.value=previous}
+  const visible=mode.value==='none'?[index]:[3,index];
+  cards.innerHTML=visible.map(i=>{
+   const t=rates[i],vat=i===3;
+   const label=vat?(mode.value==='facility'?'Tidak dipungut':'Efektif '+fmt(t.bps*11/1200)+'%'):fmt(t.bps/100)+'%';
+   const detail=vat?('Tarif '+fmt(t.bps/100)+'% × DPP nilai lain. '+t.uraian):catering?'Simulasi jasa katering oleh badan dalam negeri yang merupakan objek pajak daerah. PPN dan pajak daerah tidak ditambahkan.':t.uraian;
+   return `<section class="pn taxCard" data-tax="${vat?'vat':'income'}"><div class="guideTop"><h2>${esc(t.pasal)}</h2><strong>${label}</strong></div>
+   <h3>${vat?'Pajak Pertambahan Nilai':desc}</h3><output for="amtFin amtTotal">—</output><small class="taxCalc"></small>
+   <div class="netLine">${vat?'DPP PPN · 11/12':'Dasar Pengenaan PPh'}<b class="netFin"></b></div>
+   <details class="taxMore"><summary>Rincian</summary><p>${esc(detail)}</p><a target="_blank" rel="noopener noreferrer" href="${esc(localRates[i].url)}">${esc(t.sumber)} ↗</a></details></section>`
+  }).join('');
+  calc()
  }
- function paint(dbReady){
- cards.innerHTML=[rates[3],...rates.slice(0,3)].map((t,i)=>`<section class="pn taxCard" style="--wait:${i*.09}s"><div class="guideTop"><h2>${esc(t.pasal)}</h2><strong>${t.pasal==='PPN'?'Efektif '+(t.bps*11/1200).toLocaleString('id-ID',{maximumFractionDigits:4}):(t.bps/100).toLocaleString('id-ID')}%</strong></div>
- <h3>${['Barang/Jasa Nonmewah','Pembelian Barang','Jasa Tertentu atau Sewa Alat','Sewa Tanah/Bangunan'][i]}</h3><output for="amtFin">—</output><small class="taxCalc"></small>
- <details class="taxMore"><summary>Rincian</summary><div class="netLine">${t.pasal==="PPN"?"Total Termasuk PPN":"Setelah PPh, Sebelum PPN"}<b class="netFin"></b></div><p>${t.pasal==='PPN'?'Tarif '+(t.bps/100).toLocaleString('id-ID')+'% × DPP nilai lain. ':''}${esc(t.uraian)}</p>
- <a target="_blank" rel="noopener noreferrer" href="${esc(localRates[t.urut-1].url)}">${esc(t.sumber)} ↗</a></details></section>`).join('');
- $('#rateSource').textContent=(dbReady?'Tarif dari database':'Tarif bawaan aplikasi')+' · Estimasi dibulatkan ke rupiah terdekat. Verifikasi objek dan aturan sebelum pembayaran.';
- calculate()
+ for(const el of [before,after]){
+  el.addEventListener('beforeinput',e=>{
+   const i=el.selectionStart;
+   if(i!==el.selectionEnd)return;
+   if(e.inputType==='deleteContentBackward'&&el.value[i-1]==='.')el.setSelectionRange(i-2,i);
+   if(e.inputType==='deleteContentForward'&&el.value[i]==='.')el.setSelectionRange(i,i+2);
+  });
+  el.oninput=()=>{
+   active=el;
+   const end=el.value.slice(el.selectionStart).replace(/\D/g,'').length;
+   const digits=el.value.replace(/\D/g,'').replace(/^0+(?=\d)/,'');
+   el.value=digits.replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+   let pos=el.value.length,n=end;
+   while(n&&pos>0)if(/\d/.test(el.value[--pos]))n--;
+   el.setSelectionRange(pos,pos);calc()
+  }
  }
- field.oninput=calculate;paint(false);
+ kind.onchange=draw;mode.onchange=()=>{previous=mode.value;draw()};
+ $('#rateSource').textContent='Tarif bawaan aplikasi';draw();
  db.from('simpati_tarif').select('*').order('urut').then(({data,error})=>{
- if(!error&&cards.isConnected&&Array.isArray(data)&&[3,4].includes(data.length)&&data.every((t,i)=>t.urut===i+1&&t.pasal===localRates[i].pasal&&Number.isInteger(t.bps)&&t.bps>=0&&t.bps<=10000&&Number.isSafeInteger(t.ambang)&&t.ambang>=0)){rates=data.length===4?data:[...data,localRates[3]];paint(true);if(data.length===3)$('#rateSource').textContent='PPN dari aplikasi • PPh dari database · Estimasi dibulatkan ke rupiah terdekat.'}
+ if(!error&&cards.isConnected&&Array.isArray(data)&&[3,4].includes(data.length)&&data.every((t,i)=>t.urut===i+1&&t.pasal===localRates[i].pasal&&Number.isInteger(t.bps)&&t.bps>=0&&t.bps<=10000&&Number.isSafeInteger(t.ambang)&&t.ambang>=0)){
+ rates=data.length===4?data:[...data,localRates[3]];$('#rateSource').textContent=data.length===4?'Tarif dari database':'PPN dari aplikasi • PPh dari database';draw()
+ }
  })
 }
-
 
 async function dash(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
@@ -5803,7 +5851,7 @@ function draw(){
  const cell=(r,k)=>{const l=`data-l="${lbl(k)}"`;return k=='tanggal'?`<td class="tg" ${l} ${can(r)?`data-id="${r.id}" title="Klik dua kali untuk ubah tanggal"`:''}>${tgl(r.tanggal)}</td>`:
   k=='link'?`<td ${l}>${/^https?:\/\//.test(r.link||'')?`<a href="${esc(r.link)}" target="_blank" rel="noopener">Buka</a>`:''}</td>`:
   k=='nomor'?`<td ${l}><b>${esc(r.nomor)}</b></td>`:`<td ${l}>${esc(r[k])}</td>`};
- $('#main').innerHTML=`<p class="muted" style="margin:0">${GR.find(g=>g[2].includes(view))[1]}</p><h1>${J1.t}</h1>${deskBox(view)}<div class="bar"><input id="cari" type="search" placeholder="Cari nomor, perihal, tim…" value="${esc(q)}"><span class="sp"></span>${me.role=='admin'?'<button id="exp">Ekspor Excel</button>':''}<button id="rw">Riwayat Hapus Data</button><button class="p" id="tambah">Ambil Nomor Baru</button></div>
+ $('#main').innerHTML=`<p class="muted" style="margin:0">${GR.find(g=>g[2].includes(view))[1]}</p><h1>${nm(view)}</h1>${deskBox(view)}<div class="bar"><input id="cari" type="search" placeholder="Cari nomor, perihal, tim…" value="${esc(q)}"><span class="sp"></span>${me.role=='admin'?'<button id="exp">Ekspor Excel</button>':''}<button id="rw">Riwayat Hapus Data</button><button class="p" id="tambah">Ambil Nomor Baru</button></div>
  <div class="tw"><table><tr>${J1.c.map(k=>`<th>${lbl(k)}</th>`).join('')}${ed?'<th>Aksi</th>':''}</tr>
  ${part.map(r=>`<tr>${J1.c.map(k=>cell(r,k)).join('')}${ed?`<td class="ac">${can(r)?`<button data-e="${r.id}">Ubah</button> <button class="d" data-x="${r.id}">Hapus</button>`:''}</td>`:''}</tr>`).join('')||`<tr><td colspan="9" class="empty">${s?'Tidak ada data yang cocok dengan pencarian.':'Belum ada data. Klik “Ambil Nomor Baru” untuk memulai.'}</td></tr>`}</table></div>
  <div class="pgn"><span class="muted">${f.length} data</span><button id="pv" ${page<2?'disabled':''}>Sebelumnya</button><span>${page} / ${tp}</span><button id="nx" ${page>=tp?'disabled':''}>Berikutnya</button></div>`;
