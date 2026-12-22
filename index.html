@@ -5695,7 +5695,7 @@ function financePage(){
 function mountGuide(home){
  const root=$('#finGuide');
  let records=localGuide;
- root.innerHTML=`<div class="guideTop"><h2>${home?'Syarat Pengajuan Keuangan':'Daftar Persyaratan'}</h2>${home?'<button id="moreFin">Lihat Semua ↗</button>':''}</div>
+ root.innerHTML=`<div class="guideTop"><h2>${home?'Syarat Pengajuan Keuangan':'Daftar Persyaratan sesuai Peraturan Kepala BPS Nomor 8 Tahun 2024 tentang Pedoman Administrasi Keuangan Kegiatan Sensus dan Survei di Lingkungan BPS'}</h2>${home?'<button id="moreFin">Lihat Semua ↗</button>':''}</div>
  <div class="guideFilters"><input id="findFin" aria-label="Cari kode akun, jenis tagihan, atau dokumen" type="search" placeholder="Cari akun, tagihan, atau dokumen…"><select id="acctFin" aria-label="Filter akun"></select></div>
  <div class="guideMeta"><span id="countFin" aria-live="polite"></span><span>Perka BPS No. 8 Tahun 2024</span></div>
  <div class="guideResults" id="listFin"></div>`;
