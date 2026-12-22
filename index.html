@@ -2208,8 +2208,6 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
 #main .dateTag span{margin:0!important;display:inline!important;color:var(--tx)!important;font-size:inherit!important}
 @media(min-width:1220px){
  #top:not(.mini) #tns{order:0!important;margin:0 4px!important}
- #top:not(.mini) #tns:is(:focus-within,:has(#nsr:not([hidden]))) #nsq,#top:not(.mini) #tns:is(:focus-within,:has(#nsr:not([hidden]))) #nsr{left:0!important;right:auto!important}
- #top:not(.mini) #tns:is(:focus-within,:has(#nsr:not([hidden]))){z-index:10!important}
 }
 @media(min-width:801px) and (max-width:1219px){
  #top:not(.mini) #tns{margin:0 auto 0 0!important;flex:0 1 290px!important}
@@ -2220,8 +2218,6 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
  #top:not(.mini) #tns>svg{left:9px!important;top:9px!important;width:16px!important;height:16px!important}
  #top:not(.mini) #nsq{height:34px!important;width:34px!important;padding:0!important;color:transparent!important;cursor:pointer!important}
  #top:not(.mini) #tns:not(:focus-within) input::placeholder,#top:not(.mini) #tns .kk{opacity:0!important}
- #top:not(.mini) #tns:is(:focus-within,:has(#nsr:not([hidden]))){position:absolute!important;left:52px!important;right:10px!important;top:9px!important;z-index:15!important;max-width:none!important;background:var(--card)!important}
- #top:not(.mini) #tns:is(:focus-within,:has(#nsr:not([hidden]))) #nsq{width:100%!important;padding:0 12px 0 32px!important;color:var(--tx)!important;font-size:16px!important}
  #top:not(.mini) #nsr{left:0!important;right:auto!important;width:100%!important;min-width:0!important}
  #main .timePair{gap:7px!important}
  #main .timePair>*{padding:9px 11px!important;font-size:12px!important;white-space:nowrap!important}
@@ -2252,7 +2248,64 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
  #top #tbl{display:none!important}
  #top:not(.mini) .tr1{gap:3px!important;padding-inline:5px!important}
 }
-}</style><style media="screen">@layer biru{@media(min-width:1220px) and (max-width:1560px){#top:not(.mini) #nav>a,#top:not(.mini) #nav .grp>a{padding-inline:5px!important;font-size:12px!important;gap:3px!important}#top:not(.mini) #nav{gap:0!important}#top:not(.mini){gap:6px!important}}}</style><style media="screen">@layer biru{@media(min-width:1220px) and (max-width:1320px){#top:not(.mini) #nav>a,#top:not(.mini) #nav .grp>a{padding-inline:4px!important}#top:not(.mini){padding-inline:10px!important}#top:not(.mini) #uc{padding-inline:8px!important}}}</style></head><body>
+}</style><style media="screen">@layer biru{@media(min-width:1220px) and (max-width:1560px){#top:not(.mini) #nav>a,#top:not(.mini) #nav .grp>a{padding-inline:5px!important;font-size:12px!important;gap:3px!important}#top:not(.mini) #nav{gap:0!important}#top:not(.mini){gap:6px!important}}}</style><style media="screen">@layer biru{@media(min-width:1220px) and (max-width:1320px){#top:not(.mini) #nav>a,#top:not(.mini) #nav .grp>a{padding-inline:4px!important}#top:not(.mini){padding-inline:10px!important}#top:not(.mini) #uc{padding-inline:8px!important}}}</style><style media="screen">@layer biru{#main .timePair .dateTag,#main .timePair #liveTime{font-size:13px!important;font-weight:500!important;line-height:1.5!important;height:42px!important;padding:0 15px!important;white-space:nowrap!important;border:0!important}
+#main .timePair #liveTime b,#main .timePair #liveTime span,#main .dateTag #todayText{font:inherit!important;letter-spacing:normal!important}
+#main .timePair{gap:9px!important;flex-wrap:wrap!important}
+#dateViewer{width:min(370px,94vw)!important;max-height:90dvh!important;padding:20px!important;background:var(--card)!important;color:var(--tx)!important;border:none!important;border-radius:24px!important;box-shadow:0 18px 65px #071d4240!important}
+#dateViewer::backdrop{background:#091c3d55!important;backdrop-filter:blur(4px)!important}
+.calTop,.calEnd{display:flex!important;align-items:center!important;justify-content:space-between!important;gap:6px!important}
+.calTop button{width:36px!important;height:36px!important;font-size:23px!important;padding:0!important;line-height:1!important;border-radius:50%!important;background:var(--bg)!important}
+.calDays{display:grid!important;grid-template-columns:repeat(7,1fr)!important;place-items:center!important;font-size:14px!important;margin:18px 0!important;row-gap:5px!important}
+.calDays b{font-size:12px!important;color:var(--mut)!important}
+.calDays span{display:grid!important;place-items:center!important;width:100%!important;max-width:38px!important;aspect-ratio:1!important}
+.calDays span:nth-child(7n){color:var(--err)!important}
+#dateViewer [aria-current]{background:#163f83!important;color:white!important;border-radius:50%!important;font-weight:700!important}
+.calEnd button{border-radius:22px!important;font-size:13px!important}
+#rail>div{background:#163f83!important;box-shadow:0 6px 16px #102d6417!important}
+#rail .menuSymbol{color:#eff5ff!important}
+#rail .menuSymbol.lit{background:white!important;color:#163f83!important}
+#main .assistCard em{font-style:normal!important}
+#main .assistCard .serviceRoll,#main .assistCard .serviceRoll i{color:#fff!important;background:#163f83!important}
+#top #tbn b{font-size:15px!important}
+#top #tbn em{font-size:9px!important}
+#top.mini #tbn b{font-size:13px!important}
+#top:not(.mini) #nav{column-gap:6px!important}
+#top #tns{position:relative!important;z-index:18!important}
+#top:not(.mini) #tns{order:0!important;width:40px!important;height:40px!important;flex:0 0 40px!important;max-width:40px!important;left:auto!important;right:auto!important;top:auto!important;margin:0!important}
+#top:not(.mini) #tns>svg{top:50%!important;left:50%!important;transform:translate(-50%,-50%)!important;z-index:3!important;pointer-events:none!important}
+#top #searchToggle{display:block!important;width:100%!important;height:100%!important;border:0!important;background:var(--bg)!important;padding:0!important}
+#top:not(.mini) #tns .kk,#top:not(.mini) #tns:not(.searching) #nsq,#top.mini #searchToggle{display:none!important}
+#app #top:not(.mini) #tns.searching #nsq,#app #top:not(.mini) #tns.searching #nsr{position:absolute!important;left:0!important;right:auto!important;top:calc(100% + 14px)!important;width:330px!important;max-width:none!important;min-width:0!important;box-shadow:0 8px 28px #112a5526!important;background:var(--card)!important}
+#app #top:not(.mini) #tns.searching #nsq{height:44px!important;padding:0 16px!important;color:var(--tx)!important;cursor:text!important;border:1px solid var(--bd)!important;font-size:15px!important}
+#app #top:not(.mini) #tns.searching #nsr{top:calc(100% + 65px)!important}
+#app #top #tns #nsq::placeholder{opacity:1!important;color:var(--mut)!important}
+#top.mini #tns{width:100%!important;max-width:440px!important;flex:1 1 auto!important;height:40px!important}
+#app #top.mini #tns #nsq{display:block!important;position:static!important;width:100%!important;height:40px!important;cursor:text!important;color:var(--tx)!important;padding:0 72px 0 40px!important;font-size:14px!important}
+#app #top.mini #tns #nsr{left:0!important;top:48px!important;right:auto!important;width:100%!important;min-width:0!important}
+#top.mini #tns>svg{top:11px!important}
+@media(min-width:801px) and (max-width:1460px){
+ #top:not(.mini) #nav{column-gap:4px!important}
+ #top:not(.mini) #nav>a,#top:not(.mini) #nav .grp>a{padding-inline:6px!important}
+}
+@media(min-width:801px) and (max-width:1340px){
+ #top:not(.mini) #uc .un{display:none!important}
+ #top:not(.mini) #uc .av2{display:grid!important}
+}
+@media(max-width:800px){
+ #top:not(.mini) #tbn b{font-size:11px!important}
+ #top:not(.mini) #tns{width:34px!important;height:34px!important;flex-basis:34px!important;max-width:34px!important;margin-right:auto!important}
+ #app #top:not(.mini) #tns.searching #nsq,#app #top:not(.mini) #tns.searching #nsr{left:clamp(-105px,-21vw,-50px)!important;width:min(310px,72vw)!important}
+ #main .timePair .dateTag,#main .timePair #liveTime{font-size:12px!important;padding:0 10px!important;height:38px!important}
+ #main .timePair{gap:6px!important}
+}
+@media(max-width:410px){
+ #main .timePair .dateTag,#main .timePair #liveTime{font-size:11px!important;padding:0 8px!important;gap:4px!important}
+ #main .timePair #liveTime{gap:0!important}
+ #main #liveTime svg{margin-right:4px!important}
+ #main #liveTime b{margin-left:4px!important}
+}
+@media(max-width:369px){#top:not(.mini) #tbn b{font-size:0!important}#main .timePair svg{display:none!important}}
+}</style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
 <form id="login" hidden>
@@ -2283,7 +2336,7 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
 
 <div id="app" hidden>
  <div id="ov"></div>
- <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div><div class="ns" id="tns" title="Cari menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
+ <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div><div class="ns" id="tns" title="Cari menu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><button id="searchToggle" type="button" aria-label="Buka pencarian menu" aria-expanded="false" aria-controls="nsq"></button><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
  <div class="frame"><aside id="rail" aria-hidden="true"></aside><main id="main"></main></div>
  <footer class="ft"><i class="ft-bar" aria-hidden="true"></i><div class="ft-g">
  <div class="ft-b"><div class="ft-l"><span class="ft-logo"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span class="ft-n"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div>
@@ -2385,10 +2438,30 @@ const sapa=()=>{const j=+new Date().toLocaleString('en-GB',{timeZone:'Asia/Jakar
 const NAV_MS=5*60*1000;let navT;
 function setNav(open){const a=$('#app');a.classList.toggle('nav-off',!open);clearTimeout(navT);document.querySelectorAll('.grp.open').forEach(g=>g.classList.remove('open'));const nc=$('#nc');if(nc){nc.title=open?'Ciutkan menu':'Perluas menu';nc.setAttribute('aria-label',nc.title)}
  if(open){const b=$('#nbar');if(b){b.style.animation='none';void b.offsetWidth;b.style.animation=''}}}
+function openAgendaCalendar(){
+ const parts=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:ZN[zi][1],year:'numeric',month:'numeric',day:'numeric'}).formatToParts(new Date()).map(x=>[x.type,x.value]));
+ const today=new Date(+parts.year,+parts.month-1,+parts.day),cursor=new Date(today.getFullYear(),today.getMonth(),1);
+ const popup=document.createElement('dialog');
+ popup.id='dateViewer';popup.setAttribute('aria-labelledby','monthLabel');
+ popup.innerHTML='<div class="calTop"><button aria-label="Bulan sebelumnya" data-shift="-1">‹</button><h2 id="monthLabel" aria-live="polite"></h2><button aria-label="Bulan berikutnya" data-shift="1">›</button></div><div class="calDays"></div><div class="calEnd"><button id="calToday">Hari ini</button><button class="p" id="calClose">Tutup</button></div>';
+ document.body.append(popup);
+ function drawMonth(){
+  const y=cursor.getFullYear(),m=cursor.getMonth(),total=new Date(y,m+1,0).getDate();
+  popup.querySelector('h2').textContent=cursor.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
+  let cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>'.repeat((cursor.getDay()+6)%7);
+  for(let d=1;d<=total;d++)cells+='<span'+(new Date(y,m,d).getTime()===today.getTime()?' aria-current="date"':'')+'>'+d+'</span>';
+  popup.querySelector('.calDays').innerHTML=cells;
+ }
+ popup.querySelectorAll('[data-shift]').forEach(b=>b.onclick=()=>{cursor.setMonth(cursor.getMonth()+Number(b.dataset.shift));drawMonth()});
+ popup.querySelector('#calToday').onclick=()=>{cursor.setFullYear(today.getFullYear(),today.getMonth(),1);drawMonth()};
+ popup.querySelector('#calClose').onclick=()=>popup.close();
+ popup.onclick=e=>{if(e.target===popup){const r=popup.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)popup.close()}};
+ popup.onclose=()=>popup.remove();drawMonth();popup.showModal();
+}
 function tickClk(){const n=new Date(),z=ZN[zi][1],p=Object.fromEntries(new Intl.DateTimeFormat('en-GB',{timeZone:z,hour:'2-digit',minute:'2-digit',second:'2-digit',hourCycle:'h23'}).formatToParts(n).map(x=>[x.type,x.value]));
  const set=(id,v)=>{const e=$(id);if(e&&e.textContent!=v){e.textContent=v;e.classList.remove('flip');void e.offsetWidth;e.classList.add('flip')}};
  set('#ch',p.hour);set('#cm',p.minute);set('#cs',p.second);if(!$('#cz'))return;$('#cz').textContent=ZN[zi][0];
- const dateText=n.toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric',timeZone:z});
+ const dateText=n.toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:z});
  if($('#todayText').textContent!==dateText)$('#todayText').textContent=dateText;
 }
 function userPanel(){const pgd=pg.find(p=>p.nama==me.nama)||{};
@@ -2539,7 +2612,7 @@ async function boot(){
   if(a.dataset.g){const g=a.closest('.grp'),o=g.classList.contains('open');shut();g.classList.toggle('open',!o);return}
   shut();go(a.dataset.v);closeNav()};
  document.addEventListener('click',e=>{if(!e.target.closest('#nav'))shut()});
- document.addEventListener('keydown',e=>{if(e.key=='Escape')shut();if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()=='k'&&!$('#app').hidden){e.preventDefault();$('#nsq').focus()}});
+ document.addEventListener('keydown',e=>{if(e.key=='Escape')shut();if((e.ctrlKey||e.metaKey)&&String(e.key).toLowerCase()=='k'&&!$('#app').hidden){e.preventDefault();openMenuSearch()}});
  renderFooter();
   ['#tbl','#tbn','.ft-l'].forEach(sl=>{const e=document.querySelector(sl);if(!e)return;e.classList.add('tohome');e.setAttribute('role','link');e.setAttribute('tabindex','0');e.title='Ke Beranda';const h=()=>{shut();closeNav();go('dashboard');window.scrollTo({top:0,behavior:'smooth'})};e.onclick=h;e.onkeydown=ev=>{if(ev.key=='Enter'||ev.key==' '){ev.preventDefault();h()}}});
   $('#mb').onclick=()=>{if(innerWidth>800)return;const o=$('#nav').classList.toggle('show');$('#ov').classList.toggle('show',o);document.body.classList.toggle('lock',o)};$('#ov').onclick=closeNav;
@@ -2551,11 +2624,20 @@ async function boot(){
   const hit=nsi.filter(i=>(i.t+' '+i.g).toLowerCase().includes(q));r.hidden=false;
   r.innerHTML=hit.length?hit.map(i=>{const inn=`${IC[i.v]||''}<span>${esc(i.t)}</span><small>${esc(i.g)}</small>`;
    return i.v=='monumen'?`<a href="${MONUMEN}" target="_blank" rel="noopener" data-x="1">${inn}</a>`:i.x?`<a href="${i.x}" target="_blank" rel="noopener" data-x="1">${inn}</a>`:`<a data-v="${i.v}">${inn}</a>`}).join(''):'<div class="nsn">Menu tidak ditemukan</div>'}
+ function openMenuSearch(){
+  $('#tns').classList.add('searching');$('#searchToggle').setAttribute('aria-expanded','true');$('#nsq').focus();nsFilter()
+ }
+ function closeMenuSearch(){
+  $('#tns').classList.remove('searching');$('#searchToggle').setAttribute('aria-expanded','false');$('#nsr').hidden=true
+ }
+ $('#searchToggle').onclick=()=>$('#tns').classList.contains('searching')?closeMenuSearch():openMenuSearch();
+ $('#tns').addEventListener('focusout',()=>setTimeout(()=>{if(!$('#tns').contains(document.activeElement))closeMenuSearch()},150));
+ $('#mnz').addEventListener('click',closeMenuSearch);
  $('#nsq').value='';$('#nsr').hidden=true;
  $('#nsq').oninput=nsFilter;$('#nsq').onfocus=nsFilter;
- $('#nsq').onkeydown=e=>{if(e.key=='Enter'){const a=$('#nsr a');if(a){e.preventDefault();a.click()}}if(e.key=='Escape'){e.target.value='';nsFilter()}};
- $('#nsr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.v){e.preventDefault();go(a.dataset.v)}setTimeout(()=>{$('#nsq').value='';nsFilter()},0)};
- document.addEventListener('click',e=>{if(!e.target.closest('#tns'))$('#nsr').hidden=true});
+ $('#nsq').onkeydown=e=>{if(e.key=='Enter'){const a=$('#nsr a');if(a){e.preventDefault();a.click()}}if(e.key=='Escape'){e.target.value='';nsFilter();closeMenuSearch();$('#searchToggle').focus()}};
+ $('#nsr').onclick=e=>{const a=e.target.closest('a');if(!a)return;if(a.dataset.v){e.preventDefault();go(a.dataset.v)}setTimeout(()=>{$('#nsq').value='';nsFilter();closeMenuSearch()},0)};
+ document.addEventListener('click',e=>{if(!e.target.closest('#tns'))closeMenuSearch()});
  $('#uc').innerHTML=`<span class="av2">${ini(me.nama)}</span><span class="un"><small>${RLN[me.role]||esc(me.role)}</small><b>${esc(me.nama)}</b></span><em>▾</em>`;
  $('#uc').onclick=e=>{e.stopPropagation();const o=$('#um').hidden;if(o)userPanel();$('#um').hidden=!o;$('#uc').setAttribute('aria-expanded',o)};
  const tutupUm=()=>{$('#um').hidden=true;$('#uc').setAttribute('aria-expanded','false')};
@@ -2686,7 +2768,7 @@ function heroHTML(pm,hr){
  const a=pm.filter(p=>p&&p.judul&&p.aktif!==false&&(!p.sampai||p.sampai>=hr)).slice(0,6),
   sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'} v${i%3}" style="background:${HB[i%HB.length]}">${p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on v1" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
- return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1></div><div class="timePair"><div class="dateTag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="todayText">${tgl(hr)}</span></div><button id="liveTime" type="button" title="Ganti zona waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="ch"></span>:<span id="cm"></span>:<span id="cs"></span><b id="cz"></b></button></div></div>
+ return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1></div><div class="timePair"><button class="dateTag" type="button" aria-haspopup="dialog" title="Buka kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="todayText">${tgl(hr)}</span></button><button id="liveTime" type="button" title="Ganti zona waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="ch"></span>:<span id="cm"></span>:<span id="cs"></span><b id="cz"></b></button></div></div>
  <div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><div class="guideMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 7C21 18 17 22 6 24c11 2 15 6 17 17 2-11 6-15 17-17C29 22 25 18 23 7Z" fill="currentColor"/><path d="M37 2c-1 6-2 7-8 8 6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM9 31c-1 4-2 5-6 6 4 1 5 2 6 6 1-4 2-5 6-6-4-1-5-2-6-6Z" fill="#ffda7d"/></svg></div><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
 function quickHTML(){
  const MQC={surat:'#2a62c9',keuangan:'#0f9d58',bmn:'#e5631e',link_app:'#7a4fd6',peraturan:'#d6409f',format:'#0e8fb5'},
@@ -2736,6 +2818,7 @@ async function dash(){
  $('#main').querySelectorAll('[data-pj]').forEach(c=>aksi(c,()=>{pjPre=c.dataset.pj;go('pengajuan')}));
  $('#main').querySelectorAll('[data-y]').forEach(x=>x.onclick=()=>{dy=+x.dataset.y;dash()});
  $('#main').querySelectorAll('[data-pg]').forEach(c=>aksi(c,()=>{pjPre='';go('pengajuan')}));
+ $('.dateTag').onclick=openAgendaCalendar;
  tickClk();$('#liveTime').onclick=()=>{zi=(zi+1)%ZN.length;tickClk()};
  heroBind();dashMx(hari());
  stag();const dm=$('#dmx');if(dm)new MutationObserver(()=>stag(dm)).observe(dm,{childList:true});
