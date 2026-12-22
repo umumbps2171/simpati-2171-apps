@@ -1962,6 +1962,36 @@ table td,table th{border-color:var(--bd)!important}
 #login .lr :is(h1,label,.sb,.sb b){color:#0d0d0f!important}
 #login h1::after{display:none}
 #login input{background:#fff!important;color:#0d0d0f!important}
+
+/* Susunan jurnal */
+@media (min-width:1000px){
+#top{display:flex!important;flex-wrap:wrap;align-items:center;column-gap:14px;padding:12px 20px}
+#top .tr1{display:contents}
+#top .brand{order:1}
+#nav{order:2;flex:1 1 0;min-width:0;flex-wrap:wrap;justify-content:flex-start!important;padding:0!important}
+#nav a{font-size:13.5px!important;padding:8px 10px!important}
+#nav a svg{display:none}
+#tns{order:3;flex:0 1 190px!important;min-width:0}
+#tns .kk{display:none}
+#top .tact{order:4;margin-left:auto}
+#clk{display:none!important}
+body:has(#main>.cx) #top{position:absolute!important;top:0;left:0;right:0;margin:0 auto;background:transparent!important;border:0!important}
+body:has(#main>.cx) #top :is(.brand b,.brand em,#nav>a,#nav>.grp>a){color:#fff!important}
+body:has(#main>.cx) #nav>a.on,body:has(#main>.cx) #nav>.grp.act>a,body:has(#main>.cx) #nav>.grp.open>a{background:#fff!important;color:#000!important}
+body:has(#main>.cx) #uc{background:#fff!important;color:#000!important}
+body:has(#main>.cx) .sl2{padding-top:110px!important}
+#main:has(>.cx){display:grid!important;grid-template-columns:minmax(0,2fr) minmax(0,1fr);column-gap:28px;align-content:start}
+#main:has(>.cx)>*{grid-column:1/-1}
+#main:has(>.cx)>:is(.g2,.dg){display:contents!important}
+#main>.cx{order:1}
+#main>.mq{order:2}
+#main .g2>.pn:not(.dmx){order:3;grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));column-gap:20px;align-content:start;margin-bottom:32px}
+#main .g2>.pn:not(.dmx)>:first-child,#main .g2>.pn:not(.dmx)>.empty{grid-column:1/-1}
+#main .dg>:first-child{order:4;grid-column:1/-1;margin-bottom:32px}
+#main .g2>.dmx{order:5;grid-column:1;min-width:0;overflow-x:auto}
+#main .dg>:last-child:not(:first-child){order:6;grid-column:2;min-width:0;align-self:start}
+}
+#main .dg>:first-child{--tx:#fff;--mut:#b4b4bb;--navy:#fff;--card:#000;--bd:#2a2a2e;--sky2:#1d1d20;--ink:#fff;--inktx:#000;background:#000!important;color:#fff!important;border-radius:18px!important;padding:40px clamp(20px,4vw,56px)!important}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
