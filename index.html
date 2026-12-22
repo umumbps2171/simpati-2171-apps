@@ -2158,28 +2158,45 @@ tbody tr:nth-child(even) td:not([style]){background-color:color-mix(in srgb,var(
 }
 </style><style media="screen">
 @layer biru{
-#main .salute .introUser{flex:1 1 530px!important;min-width:0!important;max-width:100%!important}
-#main .salute .introUser h1{font-size:22px!important;line-height:1.25!important;letter-spacing:0!important;color:var(--ctr)!important;font-weight:700!important;text-wrap:initial!important}
-#main .salute .introUser h1 .waveHello{font-size:.9em!important;display:inline!important;margin:0 0 0 .15em!important}
-#main .salute .introUser h1 .userName{display:block!important;font-size:1.74em!important;line-height:1.15!important;letter-spacing:-.03em!important;font-weight:800!important;margin:7px 0 0!important;overflow-wrap:anywhere!important;text-wrap:balance!important}
-#main .introUser .wl-rot{width:fit-content!important;max-width:100%!important;margin:18px 0 0!important;font-size:15px!important;background:var(--card)!important;padding:7px 8px 7px 17px!important;gap:10px!important}
-#main .introUser .rw{flex:0 1 auto!important;width:max-content!important;max-width:100%!important;padding:0 16px!important}
-#main .introUser .rw i{color:inherit!important;font-weight:700!important;height:2.3em!important;line-height:2.3em!important}
-@media(prefers-reduced-motion:no-preference){
- #main.home .introUser .rw i{animation:wlrw 30s cubic-bezier(.7,0,.2,1) infinite!important}
- #main.home .introUser .wl-rot:hover .rw i{animation-play-state:paused!important}
-}
+#main .salute .introUser{min-width:0!important;max-width:100%!important;margin-right:auto!important}
+#main .salute .introUser h1,#main .salute .introUser .userName{display:inline!important;font-size:clamp(25px,calc(2.28vw / var(--screenScale,1)),34px)!important;line-height:1.3!important;letter-spacing:-.032em!important;margin:0!important}
+#main .salute .introUser h1{font-weight:600!important;color:var(--ctr)!important}
+#main .salute .introUser .userName{font-weight:800!important;color:var(--blue)!important}
+#main.home .newsRow{display:grid!important;grid-template-columns:minmax(0,3fr) minmax(0,1fr)!important;gap:18px!important;margin:0 0 18px!important}
+#main .newsRow .cxr{margin:0!important;min-width:0!important}
+#main .newsRow #hbn{height:100%!important}
+#main .newsRow .assistCard{display:flex!important;flex-direction:column!important;align-items:center!important;justify-content:center!important;gap:20px!important;text-align:center!important;padding:24px 6%!important;min-width:0!important;container-type:inline-size!important;background:var(--card)!important;border-radius:22px!important;box-shadow:var(--sh)!important;overflow:hidden!important}
+#main .assistCard em{font:700 clamp(16px,7.3cqi,22px)/1.38 Inter,"Segoe UI",sans-serif!important;letter-spacing:-.02em!important;color:var(--ctr)!important;text-wrap:balance!important;max-width:20ch!important}
+#main .assistCard .serviceRoll{display:block!important;width:100%!important;overflow:hidden!important;border-radius:22px!important;background:linear-gradient(115deg,#ffe8a0,#fff4ce)!important;color:#614500!important;font-size:clamp(13px,5.7cqi,17px)!important;height:3.7em!important}
+#main .serviceRoll i{display:flex!important;align-items:center!important;justify-content:center!important;height:3.7em!important;padding:0 8px!important;line-height:1.28!important;font-style:normal!important;font-weight:700!important;text-wrap:balance!important}
+#main .serviceSteps{display:flex!important;gap:7px!important}
+#main .serviceSteps b{width:6px!important;height:6px!important;border-radius:50%!important;background:var(--blue)!important;opacity:.18}
 @media(max-width:800px){
- #main .salute .introUser{flex-basis:100%!important}
- #main .salute .introUser h1{font-size:18px!important}
- #main .salute .introUser h1 .userName{font-size:1.52em!important}
- #main .introUser .wl-rot{margin:14px 0 2px!important;font-size:14px!important}
+ #main.home .newsRow{grid-template-columns:minmax(0,1fr)!important;gap:14px!important;margin-bottom:14px!important}
+ #main .newsRow .assistCard{padding:18px 16px!important;gap:11px!important}
+ #main .assistCard em{max-width:100%!important;font-size:16px!important}
+ #main .assistCard .serviceRoll{max-width:380px!important;font-size:14px!important}
+ #main .salute .introUser{width:100%!important}
+ #main .salute .introUser h1,#main .salute .introUser .userName{font-size:clamp(12.6px,4.05vw,24px)!important}
 }
-@media(max-width:580px){
- #main .introUser .wl-rot{width:100%!important;justify-content:center!important;gap:6px!important;padding:10px!important;border-radius:22px!important}
- #main .introUser .rw{width:100%!important;text-align:center!important;padding:0 6px!important;font-size:clamp(12px,3.6vw,14px)!important}
+@media(prefers-reduced-motion:no-preference){
+ #main.home .assistCard .serviceRoll i{animation:wlrw 30s cubic-bezier(.7,0,.2,1) infinite!important}
+ #main.home .assistCard .serviceSteps b{animation:stepPulse 30s linear calc(var(--step) * 30s / 9) infinite!important}
+ #main.home .assistCard:hover :is(.serviceRoll i,.serviceSteps b){animation-play-state:paused!important}
+ #app #main :is(.cxr,.assistCard,.plot,.pn,.phd,.tw,.st),#modal .box{animation:boxArrive .52s cubic-bezier(.2,.8,.25,1) var(--wait,0s) both!important;transition:box-shadow .22s ease!important}
+ #main .assistCard{--wait:.06s}#main .plot{--wait:.12s}#main .overview .pn{--wait:.18s}#main .g2 .pn{--wait:.24s}#main .finance .pn{--wait:.3s}
+ #main.home :is(.introUser,.dateTag,.salute button,.assistCard em,.plotHead,.sum,.pn h2,.kv,.ab,.li,.pkr,.sl2.on h2,.sl2.on p,.sl2.on small),#main:not(.home) .phd h1{animation:wordsArrive .5s ease-out calc(var(--wait,0s) + .06s) both!important}
+ #main.home .column i{animation:blueRise .75s ease-out .16s backwards!important;transform-origin:bottom!important}
+ #main.home .ab .at i{animation:grow .8s ease .2s backwards!important;transform-origin:left!important}
 }
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ #main.home :is(.assistCard,.plot,.pn,.cxr):hover{box-shadow:0 9px 26px #193e8017!important}
 }
+@media(prefers-reduced-motion:reduce){#main .serviceSteps{display:none!important}}
+}
+@keyframes stepPulse{0%,9.11%{opacity:1;scale:1.45}11.11%,98%{opacity:.18;scale:1}100%{opacity:1;scale:1.45}}
+@keyframes boxArrive{from{opacity:0;translate:0 12px}to{opacity:1;translate:none}}
+@keyframes wordsArrive{from{opacity:0;translate:0 5px}to{opacity:1;translate:none}}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
@@ -2599,8 +2616,8 @@ function heroHTML(pm,hr){
  const a=pm.filter(p=>p&&p.judul&&p.aktif!==false&&(!p.sampai||p.sampai>=hr)).slice(0,6),
   sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'} v${i%3}" style="background:${HB[i%HB.length]}">${p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on v1" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
- return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="waveHello" aria-hidden="true">👋</span><span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1><div class="wl-rot"><em>Hari ini saya bisa bantu kamu</em><span class="rw"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i>Ambil nomor surat keluar</i></span></div></div><div class="dateTag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>${tgl(hr)}</div><button class="p" data-go="surat_keluar">Surat keluar &nbsp; ↗</button></div>
- <div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="overview">`}
+ return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1></div><div class="dateTag"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg>${tgl(hr)}</div><button class="p" data-go="surat_keluar">Surat keluar &nbsp; ↗</button></div>
+ <div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
 function quickHTML(){
  const MQC={surat:'#2a62c9',keuangan:'#0f9d58',bmn:'#e5631e',link_app:'#7a4fd6',peraturan:'#d6409f',format:'#0e8fb5'},
   MQD={surat:'Ambil nomor dan kelola register surat keluar, surat tugas, dan SK KPA.',keuangan:'Form permintaan, pengajuan keuangan, perjalanan dinas, matriks pegawai, dan revisi anggaran.',bmn:'Peminjaman ruangan dan permintaan barang persediaan.',link_app:'Kumpulan tautan aplikasi BPS yang sering dipakai pegawai.',peraturan:'Daftar peraturan BPS beserta tautan untuk membukanya.',format:'Kumpulan format dokumen yang dapat diunduh.'},
