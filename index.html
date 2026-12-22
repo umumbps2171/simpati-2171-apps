@@ -3499,4 +3499,25 @@ document.addEventListener('click',function(e){
   a.appendChild(p);setTimeout(function(){p.remove()},620)})(document.createElement('span'),k)}
 },true);
 </script>
+<style id="tampilan-baru">
+/* ===== Tampilan baru: menu di atas, latar polos, ubin warna ===== */
+html body{background:#f2f4f8!important}
+:root[data-theme=dark] body{background:#0b1017!important}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) body{background:#0b1017!important}}
+html #bgfx,html #main.home .cx::before,html #main.home .cx::after{display:none!important}
+/* beranda: pengumuman lebar di atas, sapaan di bawahnya */
+html #main.home .cx{grid-template-columns:1fr;gap:18px;padding:18px!important}
+html #main.home .cxr{order:-1}
+html #main.home .cxs{margin-bottom:12px}
+html #main.home.home :is(.cx,.g2>.pn,.dg>.pn,.dmx,.pkl){background:var(--card)!important;backdrop-filter:none;-webkit-backdrop-filter:none;border:0!important;border-radius:24px!important;box-shadow:0 8px 28px rgba(28,47,70,.09)!important}
+html #main.home.home .mq{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;background:none!important;border:0!important;box-shadow:none!important;padding:0;backdrop-filter:none;-webkit-backdrop-filter:none}
+html #main.home.home .mq .mqi{display:flex;flex-direction:column;align-items:flex-start;gap:14px;padding:20px;border:0!important;border-radius:24px;background:linear-gradient(150deg,var(--c),color-mix(in srgb,var(--c) 62%,#0b1530))!important;box-shadow:0 7px 0 color-mix(in srgb,var(--c) 45%,#000)!important;cursor:pointer;transition:translate .25s,scale .15s,box-shadow .2s}
+html #main.home .mq .mqi::before,html #main.home .mq .mqi::after{display:none}
+html #main.home .mq .mqi :is(b,small,span,svg){color:#fff!important}
+html #main.home .mq .mqc{background:rgba(255,255,255,.2)!important;width:52px;height:52px;display:grid;place-items:center;border-radius:18px;transition:rotate .35s,scale .35s}
+html #main.home.home .mq .mqi:hover{translate:0 -6px}
+html #main.home .mq .mqi:hover .mqc{rotate:-12deg;scale:1.15}
+html #main.home.home .mq .mqi:active{translate:0 6px;scale:.95;box-shadow:0 1px 0 #000!important}
+@media(prefers-reduced-motion:reduce){html #main .mqi,html #main .mqc{transition:none!important}}
+</style>
 </body></html>
