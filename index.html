@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#1c2e45">
+<meta name="theme-color" content="#ffffff">
 <title>SIMPATI - 2171</title>
 <meta name="description" content="SIMPATI - 2171: Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi BPS Kota Batam">
 <link rel="icon" href="logo-bps.png">
@@ -1928,6 +1928,40 @@ body,button,input,select,textarea{font-family:"Plus Jakarta Sans",system-ui,sans
 .ft{background:#000!important;color:#fff!important;border:0!important;border-radius:18px!important}
 .ft :is(h3,a,b,em,span,div,p){color:#fff!important}
 .ft-bar{display:none!important}
+
+/* Tema jurnal: seluruh halaman */
+:root{--bg:#fff;--card:#fff;--tx:#0d0d0f;--mut:#76767d;--navy:#0d0d0f;--sky:#0d0d0f;--sky2:#f4f4f5;--bd:#ececee;--sh:none;--ink:#0d0d0f;--inktx:#fff;--pbtn:#0d0d0f;--pill:#f1f1f3;--ctr:#0d0d0f}
+:root[data-theme=dark]{--bg:#0c0c0e;--card:#141417;--tx:#f3f3f4;--mut:#9b9ba3;--navy:#f3f3f4;--sky:#e8e8ea;--sky2:#1f1f23;--bd:#29292e;--sh:none;--ink:#f3f3f4;--inktx:#0c0c0e;--pbtn:#f3f3f4;--pill:#26262b;--ctr:#f3f3f4}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0c0c0e;--card:#141417;--tx:#f3f3f4;--mut:#9b9ba3;--navy:#f3f3f4;--sky:#e8e8ea;--sky2:#1f1f23;--bd:#29292e;--sh:none;--ink:#f3f3f4;--inktx:#0c0c0e;--pbtn:#f3f3f4;--pill:#26262b;--ctr:#f3f3f4}}
+*:not(code):not(pre),svg text,::placeholder{font-family:"Plus Jakarta Sans",system-ui,sans-serif!important}
+body{background:var(--bg)!important}
+h1,h2,h3{letter-spacing:-.015em}
+#main .pn,.g2>.pn,.dg>*{box-shadow:none!important;border-radius:0!important;background:none!important;border:0!important;border-top:1px solid var(--bd)!important}
+#main .pi{background:var(--sky2)!important;color:var(--tx)!important}
+#main button:not(.bdt):not(.bnv),dialog button,#login .p{border-radius:999px!important;box-shadow:none!important}
+#main button.p,dialog button.p,#login .p{background:var(--ink)!important;color:var(--inktx)!important;border:1px solid var(--ink)!important}
+input:not([type=checkbox]):not([type=radio]),select{border-radius:999px!important;border-color:var(--bd)!important}
+textarea{border-radius:16px!important}
+dialog,#um,#nav .sub,#nsr{border-radius:18px!important;border:1px solid var(--bd)!important}
+table th{background:var(--sky2)!important;color:var(--tx)!important}
+table td,table th{border-color:var(--bd)!important}
+#nav a svg,#nav .sub a svg{color:inherit!important}
+#nav a{border-radius:999px!important}
+#nav a.on,.grp.open>a,.grp.act>a{background:var(--ink)!important;color:var(--inktx)!important}
+#uc{background:var(--ink)!important;color:var(--inktx)!important;border-radius:999px!important;border:0!important}
+#uc *{color:inherit!important}
+.ft{background:#000!important}
+#lbg,#login .bb{display:none!important}
+#login{background:#fff}
+#login .lv{background:linear-gradient(0deg,rgba(0,0,0,.6),transparent 70%),url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A//www.w3.org/2000/svg%27%20viewBox%3D%270%200%201200%20500%27%20preserveAspectRatio%3D%27xMidYMid%20slice%27%3E%3Crect%20width%3D%271200%27%20height%3D%27500%27%20fill%3D%27%236f8195%27/%3E%3Cpath%20d%3D%27M0%20190L170%2070%20330%20160%20520%2040%20760%20180%20960%2080%201200%20170V500H0Z%27%20fill%3D%27%233d4856%27/%3E%3Cpath%20d%3D%27M0%20260Q260%20130%20560%20240T1200%20210V500H0Z%27%20fill%3D%27%238a6a55%27/%3E%3Cpath%20d%3D%27M0%20390Q380%20210%20740%20330T1200%20300V500H0Z%27%20fill%3D%27%235d463c%27/%3E%3Cpath%20d%3D%27M0%20430Q420%20340%20800%20440T1200%20400V500H0Z%27%20fill%3D%27%2333292a%27/%3E%3C/svg%3E") center/cover!important;border-radius:24px!important}
+#login .lv::before,#login .lv::after,#login .ill{display:none!important}
+#login .lv{justify-content:flex-end!important}
+#login .lvn b{font-size:clamp(28px,3vw,44px)!important;color:#fff!important}
+#login .lvn small{color:#fff!important}
+#login .lr{background:#fff!important;color:#0d0d0f!important;box-shadow:none!important;--tx:#0d0d0f;--mut:#76767d;--bd:#e4e4e7;--ink:#0d0d0f;--inktx:#fff}
+#login .lr :is(h1,label,.sb,.sb b){color:#0d0d0f!important}
+#login h1::after{display:none}
+#login input{background:#fff!important;color:#0d0d0f!important}
 </style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
