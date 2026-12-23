@@ -2753,18 +2753,10 @@ body:has(#um:not([hidden]),#nav.show,#nav .grp.open,#modal:not([hidden]),#bs.sho
  #app #main .finItem summary strong{padding:6px!important}
 }
 @keyframes finIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
-@keyframes textSoft{from{opacity:.32;translate:0 5px}to{opacity:1;translate:0 0}}
+@keyframes textSoft{from{opacity:.1}to{opacity:1}}
 @media(prefers-reduced-motion:no-preference){
  #app :is(#nav>a,#nav>.grp>a,#nav .grp.open .sub a,#um:not([hidden]),#nsr a,.finItem,.finBody,.guideFilters,.li,.bar,.lkc,.card,.box,.ft-c),#bs.show a,#login:not([hidden]) :is(.lr,.lv,.loginHeading){animation:finIn .66s ease-out var(--delay,0s) backwards}
- #app :is(h1,h2,h3,h4,p,small,b,strong,em,th,td,label,button,span,li,summary,output,.muted,.deskw,.ft-cp,.ftd-t div,.menuHint,.ft-c a),#modal :is(h2,h3,p,label,button,small,li,.muted),#login :is(h1,p,label,button,small,b),#bs :is(span,h3,.menuHint),#pwp :is(b,p,button){
- animation:textSoft .82s cubic-bezier(.2,.72,.24,1) var(--readDelay,0ms) backwards}
- #app :is(.ft-c,.pn,.phd,.deskCatalog,.reportItem,.accountView),#modal .box,#login .lr{--readDelay:85ms}
- #app :is(.ft-c:nth-child(3),.pn:nth-child(even),.phd .deskw,.reportItem:nth-child(even)),#login .lr label:nth-of-type(2){--readDelay:155ms}
- #app :is(.ft-c:nth-child(4),.ft-cp,.pn button),#login .row{--readDelay:215ms}
- #app #main tbody tr:nth-child(-n+6) td{animation-delay:90ms}
- #app #main tbody tr:nth-child(n+4):nth-child(-n+6) td{animation-delay:165ms}
- #app #main tbody tr:nth-child(n+40) td{animation:none}
- #app #main :is(.dateTag,.clockTag) *{animation-delay:0ms}
+ #app :is(h1,h2,h3,h4,p,small,b,th,td,label,button,span,li,summary,output),#modal :is(h2,p,label,button),#login :is(h1,p,label,button),#bs :is(span,h3){animation:textSoft .72s ease-out backwards}
  #app #nav .grp.open .sub a:nth-child(2n),#bs.show a:nth-child(2n){--delay:65ms}
  #app #nav .grp.open .sub a:nth-child(n+5),#bs.show a:nth-child(n+5){--delay:120ms}
  #app :is(button,a,summary):active{scale:.98}
@@ -2899,23 +2891,6 @@ body:has(#um:not([hidden]),#nav.show,#nav .grp.open,#modal:not([hidden]),#bs.sho
 #app footer.ft .ft-cp{font-size:10.5px!important;margin-top:10px!important;padding-top:8px!important}
 #app footer.ft #ftup{width:32px!important;height:32px!important;top:14px!important;right:15px!important}
 #app footer.ft .ft-c h3 .ftToggle{display:none!important}
-@media(min-width:1025px){
- body:not(.compactUI) #app>footer.ft{
- --foot-size:clamp(13px, .88vw, 15px);
- padding:clamp(26px,2.1vw,36px) clamp(58px,4.3vw,82px) 18px clamp(26px,2.1vw,42px)!important;
- margin-top:26px!important;border-radius:22px!important}
- body:not(.compactUI) #app>footer.ft .ft-g{gap:clamp(18px,2vw,38px)!important;align-items:start!important}
- body:not(.compactUI) #app>footer.ft .ft-g>*{min-width:0!important}
- body:not(.compactUI) #app>footer.ft .ft-l{gap:12px!important;margin-bottom:12px!important}
- body:not(.compactUI) #app>footer.ft .ft-logo{width:48px!important;height:42px!important;padding:5px!important}
- body:not(.compactUI) #app>footer.ft .ft-c{gap:8px!important}
- body:not(.compactUI) #app>footer.ft :is(.ft-c a,.ft-c span,.ftd-t,.ftd-t div,.ft-n em,.ft-b p){font-size:var(--foot-size)!important;line-height:1.55!important}
- body:not(.compactUI) #app>footer.ft :is(.ft-c h3,.ft-c h3 .footerLabel,.ft-n b,.ftd-t div:first-child){font-size:calc(var(--foot-size) + 2px)!important;line-height:1.4!important;margin:0 0 5px!important}
- body:not(.compactUI) #app>footer.ft .ft-c h3 .footerLabel{margin:0!important}
- body:not(.compactUI) #app>footer.ft .ft-c svg{height:16px!important;width:16px!important;flex:none!important}
- body:not(.compactUI) #app>footer.ft .ft-cp{font-size:calc(var(--foot-size) - 1px)!important;margin-top:20px!important;padding-top:14px!important}
- body:not(.compactUI) #app>footer.ft #ftup{width:38px!important;height:38px!important;right:15px!important;top:19px!important}
-}
 @media(max-width:1024px){#app footer.ft .ft-g{grid-template-columns:repeat(2,minmax(0,1fr))!important}}
 @media(max-width:800px){
 #app footer.ft{padding:14px!important;margin-inline:12px!important}
@@ -2957,20 +2932,11 @@ body:has(#um:not([hidden]),#nav.show,#nav .grp.open,#modal:not([hidden]),#bs.sho
 #app #main .reportTabs button[aria-pressed=true]{background:#173f80!important;color:white!important}
 #app #main .reportReminder{background:#fff4d4!important;color:#734200!important;border-radius:12px!important;padding:12px!important;line-height:1.55!important}
 #app #main .deskw{white-space:normal!important;overflow-wrap:anywhere!important}
-
+#app #main.home>.deskw{margin:0 0 14px!important}
 #app #top .menuHint,#bs .menuHint{display:block!important;font-size:12px!important;font-weight:400!important;line-height:1.45!important;white-space:normal!important;overflow-wrap:anywhere!important;opacity:.84!important;margin:4px 8px 8px!important;text-transform:none!important}
 #app #top #nav a:has(.menuHint),#bs a:has(.menuHint){height:auto!important;white-space:normal!important}
 #app #top #nav a:has(.menuHint)>span,#bs a:has(.menuHint)>span{white-space:normal!important;overflow:visible!important;min-width:0!important}
 #app #top #nav a .menuHint,#bs a .menuHint{margin:4px 0 0!important}
-}</style><style data-app-css media="screen">@layer biru{
-#app #main.home #hbn .sl2.weeklyQuote{gap:9px!important;justify-content:center!important}
-#app #main.home #hbn .weeklyQuote .quoteSource{display:inline-flex!important;align-items:center!important;align-self:flex-start!important;line-height:1.4!important;padding:4px 0!important;font-weight:600!important;font-size:13px!important;color:#dbecff!important;text-decoration:underline!important;text-underline-offset:4px!important;position:relative!important;z-index:2!important;white-space:normal!important}
-#app #main.home #hbn .weeklyQuote .quoteSource:is(:hover,:focus-visible){color:white!important}
-#app #main.home #hbn .weeklyQuote p{font-style:normal!important;text-wrap:pretty!important;line-height:1.5!important;max-width:76ch!important}
-@media(max-width:600px){#app #main.home #hbn .sl2.weeklyQuote{padding:54px 18px 64px!important;gap:8px!important}
-#app #main.home #hbn .weeklyQuote h2{font-size:19px!important}
-#app #main.home #hbn .weeklyQuote :is(small,p){font-size:14px!important}
-#app #main.home #hbn .weeklyQuote .quoteSource{font-size:12px!important}}
 }</style><style media="not all" id="originalLogin">
 :root{--bg:#eef1f3;--card:#fff;--tx:#131a24;--mut:#69737e;--navy:#14233d;--sky:#284d84;--sky2:#e7edf3;--bd:#e1e7ed;--err:#d92d20;--up:#0f9d58;--sh:0 1px 2px rgba(17,34,53,.05),0 8px 22px rgba(17,34,53,.07);--ink:#14233d;--inktx:#fff;--pbtn:linear-gradient(135deg,#284d84,#1a3359)}
 :root{color-scheme:light}
@@ -5017,7 +4983,7 @@ function openAgendaCalendar(){
  function drawMonth(){
   const y=cursor.getFullYear(),m=cursor.getMonth(),total=new Date(y,m+1,0).getDate();
   popup.querySelector('h2').textContent=cursor.toLocaleDateString('id-ID',{month:'long',year:'numeric'});
-  let cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>'.repeat(mondayColumn(cursor.getDay()));
+  let cells=['Sen','Sel','Rab','Kam','Jum','Sab','Min'].map(d=>'<b>'+d+'</b>').join('')+'<span></span>'.repeat((cursor.getDay()+6)%7);
   const data=agendaRI[y],events=[];
   for(let d=1;d<=total;d++){
    const key=(m+1)*100+d,day=new Date(y,m,d);
@@ -5149,6 +5115,7 @@ function accountPage(){
 // ===== Deskripsi menu (kotak kuning) - admin dapat mengubah. Disimpan di tabel pengaturan (kunci "desk:<menu>") =====
 // Format teks: **tebal**, baris diawali "- " jadi poin. Kata dalam {kurung} diganti otomatis oleh aplikasi.
 const DESK_DEF={
+ dashboard:'Pantau pengumuman, persyaratan keuangan, kegiatan pegawai, dan penggunaan ruangan.',
  surat:'Ambil nomor surat dan akses format dokumen persuratan.',
  surat_keluar:'Ambil nomor surat keluar dan periksa riwayat nomor yang sudah digunakan.',
  surat_tugas:'Catat keperluan penugasan untuk mendapatkan nomor surat tugas.',
@@ -5476,7 +5443,7 @@ function chart(m){
 function spark(a,c){const mx=Math.max(1,...a);return `<svg viewBox="0 0 80 28" width="80" height="28" aria-hidden="true"><polyline points="${a.map((v,i)=>(i*80/11).toFixed(1)+','+(26-v*24/mx).toFixed(1)).join(' ')}" fill="none" stroke="${c}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>`}
 function pgmHTML(pm,hr){
  const manual=pm.filter(p=>p&&p.judul&&p.aktif!==false&&(!p.sampai||p.sampai>=hr)),br=s=>esc(s).replace(/\n/g,'<br>');
- return `<div class="pn"><h2 class="ph"><span class="pi" style="--c:#f5a524">${IC.set_pengumuman}</span>Pengumuman</h2>`+(a.map(p=>`<div class="an ${p.jenis=='penting'?'penting':''}"><i></i><div><b>${esc(p.judul)}${p.jenis=='penting'?' <span class="chip dn" style="margin-left:6px">Penting</span>':''}</b>${p.when?`<small>${esc(p.when)}</small>`:p.auto?`<small class="noticeKind">${esc(p.label)}</small>`:p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<p>${br(p.isi||'')}</p>${p.weekly?`<a class="quoteSource" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Buka sumber kutipan dari ${esc(p.source)}">Sumber · ${esc(p.source)} ↗</a>`:''}${/^https?:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div></div>`).join('')||'<p class="empty">Belum ada pengumuman.</p>')+`</div>`}
+ return `<div class="pn"><h2 class="ph"><span class="pi" style="--c:#f5a524">${IC.set_pengumuman}</span>Pengumuman</h2>`+(a.map(p=>`<div class="an ${p.jenis=='penting'?'penting':''}"><i></i><div><b>${esc(p.judul)}${p.jenis=='penting'?' <span class="chip dn" style="margin-left:6px">Penting</span>':''}</b>${p.when?`<small>${esc(p.when)}</small>`:p.auto?`<small class="noticeKind">${esc(p.label)}</small>`:p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<p>${br(p.isi||'')}</p>${/^https?:\/\//.test(p.link||'')?`<a href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div></div>`).join('')||'<p class="empty">Belum ada pengumuman.</p>')+`</div>`}
 const rp=n=>'Rp '+Number(n||0).toLocaleString('id-ID'),pc=n=>n.toFixed(1).replace('.',',')+'%',
  rpk=n=>{n=Number(n||0);return n>=1e9?'Rp '+(n/1e9).toFixed(2).replace('.',',')+' M':n>=1e6?'Rp '+Math.round(n/1e6).toLocaleString('id-ID')+' jt':rp(n)},
  wp=p=>p>=80?'#0f9d58':p>=40?'#2a62c9':'#f5a524';
@@ -5635,42 +5602,16 @@ function animateService(){
  stopService=()=>{pause();observer.disconnect();window.removeEventListener("resize",alignHomeRail);reduced.removeEventListener('change',play);card.removeEventListener('mouseenter',pause);card.removeEventListener('mouseleave',play)};
  render();play();document.fonts.ready.then(()=>{if(roll.isConnected)resize()})
 }
-// Gunakan susunan Senin–Minggu yang sama dengan kalender popup.
-const mondayColumn=day=>(day+6)%7;
-const weeklyWords=[
- ['Sir Alex Ferguson','Bagi siapa pun, tak ada yang lebih menyenangkan daripada mendengar ucapan ‘Kerja bagus’.','Sky Sports','https://www.skysports.com/football/news/11096/8916447/premier-league-former-manchester-united-manager-sir-alex-ferguson-reveals-blueprint'],
- ['Steve Jobs','Satu-satunya cara menghasilkan karya hebat adalah mencintai apa yang kamu kerjakan.','Stanford University','https://news.stanford.edu/stories/2005/06/youve-got-find-love-jobs-says'],
- ['Malala Yousafzai','Satu anak, satu guru, satu pena, dan satu buku bisa mengubah dunia.','Malala Fund','https://malala.org/news-and-voices/malala-un-speech'],
- ['Benjamin Franklin','Perbuatan yang baik lebih berharga daripada kata-kata yang indah.','Project Gutenberg','https://www.gutenberg.org/cache/epub/36151/pg36151-images.html'],
- ['Nelson Mandela','Pendidikan adalah senjata paling ampuh yang bisa kamu gunakan untuk mengubah dunia.','Perserikatan Bangsa-Bangsa','https://www.un.org/en/events/mandeladay/assets/pdf/mandela-exhibit-panels.pdf#page=10'],
- ['Martin Luther King Jr.','Selalu ada waktu yang tepat untuk berbuat benar.','The King Institute','https://kinginstitute.stanford.edu/king-papers/documents/press-conference-announcing-continuation-freedom-rides'],
- ['J.K. Rowling','Kegagalan dalam hidup memang tak terelakkan.','Harvard University','https://news.harvard.edu/gazette/story/2008/06/text-of-j-k-rowling-speech/'],
- ['Neil Armstrong','Satu langkah kecil bagi manusia, satu lompatan besar bagi umat manusia.','NASA','https://www.nasa.gov/wp-content/uploads/2015/03/Apollo-11_Day-05-Highlights.pdf#page=5'],
- ['John F. Kennedy','Kita memilih pergi ke Bulan dan melakukan hal-hal lainnya bukan karena mudah, melainkan karena sulit.','JFK Library','https://store.jfklibrary.org/products/choose-the-moon-mug']
-];
-function weeklyNotice(iso){
- const d=new Date(iso+'T00:00:00Z'),y=d.getUTCFullYear(),m=d.getUTCMonth();
- const first=mondayColumn(new Date(Date.UTC(y,m,1)).getUTCDay());
- const row=1+Math.floor((first+d.getUTCDate()-1)/7);
- const monday=+d-mondayColumn(d.getUTCDay())*86400000;
- const week=(monday-Date.UTC(2026,11,28))/604800000;
- const idx=(week%weeklyWords.length+weeklyWords.length)%weeklyWords.length;
- const [name,body,source,url]=weeklyWords[idx];
- const month=d.toLocaleDateString('id-ID',{month:'long',year:'numeric',timeZone:'UTC'});
- return {weekly:true,weekKey:new Date(monday).toISOString().slice(0,10),when:'Minggu ke-'+row+' Bulan '+month,judul:'Quotes dari '+name,isi:'“'+body+'”',source,url}
-}
-
 function heroHTML(pm,hr){
  const manual=pm.filter(p=>p&&p.judul&&p.aktif!==false&&(!p.sampai||p.sampai>=hr)).slice(0,6),automatic=calendarAlerts(hr),a=[];
  for(let i=0;i<Math.max(manual.length,automatic.length);i++){
   if(automatic[i])a.push(automatic[i]);
   if(manual[i])a.push(manual[i])
  }
- a.splice(Math.min(1,a.length),0,weeklyNotice(hr));
- const sl=a.length?a.map((p,i)=>`<div class="sl2${p.weekly?' weeklyQuote':''}${i?'':' on'} v${i%3}" style="background:${HB[i%HB.length]}">${p.when?`<small>${esc(p.when)}</small>`:p.auto?`<small class="noticeKind">${esc(p.label)}</small>`:p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi))}</p>`:''}${p.weekly?`<a class="quoteSource" href="${esc(p.url)}" target="_blank" rel="noopener noreferrer" aria-label="Buka sumber kutipan dari ${esc(p.source)}">Sumber · ${esc(p.source)} ↗</a>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on v1" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
+ const sl=a.length?a.map((p,i)=>`<div class="sl2${i?'':' on'} v${i%3}" style="background:${HB[i%HB.length]}">${p.when?`<small>${esc(p.when)}</small>`:p.auto?`<small class="noticeKind">${esc(p.label)}</small>`:p.tanggal?`<small>${tgl(p.tanggal)}</small>`:''}<h2>${esc(p.judul)}</h2>${p.isi?`<p>${esc(String(p.isi))}</p>`:''}${/^https?:\/\//.test(p.link||'')?`<a class="bcta" href="${esc(p.link)}" target="_blank" rel="noopener">${esc(p.teks_link||'Buka tautan')}</a>`:''}</div>`).join(''):`<div class="sl2 on v1" style="background:${HB[1]}"><h2>Belum ada pengumuman</h2><p>Pengumuman dari admin akan tampil di sini.</p></div>`;
  const w=sapaTipe();
  return `<div class="salute"><div class="introUser"><h1>${sapa()}, <span class="userName">${esc(String(me.nama||'').replace(/,\s*(?=\S)/g,', '))}</span></h1></div><div class="timePair"><button class="dateTag" type="button" aria-haspopup="dialog" title="Buka kalender"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="4"/><path d="M7 3v5m10-5v5M3 11h18"/></svg><span id="todayText">${tgl(hr)}</span></button><button id="liveTime" type="button" title="Ganti zona waktu"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg><span id="ch"></span>:<span id="cm"></span>:<span id="cs"></span><b id="cz"></b></button></div></div>
- <div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><div class="guideMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 7C21 18 17 22 6 24c11 2 15 6 17 17 2-11 6-15 17-17C29 22 25 18 23 7Z" fill="currentColor"/><path d="M37 2c-1 6-2 7-8 8 6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM9 31c-1 4-2 5-6 6 4 1 5 2 6 6 1-4 2-5 6-6-4-1-5-2-6-6Z" fill="#ffda7d"/></svg></div><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Nomor Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
+ ${deskBox('dashboard')}<div class="newsRow"><div class="cxr"><div class="cpa" id="hbn"><i class="bd bd1"></i><i class="bd bd2"></i><i class="bd bd3"></i><div class="bhd"><span class="bhi">${IC.set_pengumuman}</span><span>Pengumuman</span></div>${sl}${a.length>1?'<div class="bdots">'+a.map((_,k)=>'<button type="button" class="bdt'+(k?'':' on')+'" aria-label="Pengumuman '+(k+1)+'"></button>').join('')+'</div><div class="bpr"><i></i></div>':''}${a.length>1?'<div class="bnav"><button class="bnv pv" type="button" aria-label="Pengumuman sebelumnya"><b>‹</b><span class="bl">Sebelumnya</span></button><button class="bnv nx" type="button" aria-label="Pengumuman berikutnya"><span class="bl">Berikutnya</span><b>›</b></button></div>':''}</div></div><div class="assistCard"><div class="guideMark" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M23 7C21 18 17 22 6 24c11 2 15 6 17 17 2-11 6-15 17-17C29 22 25 18 23 7Z" fill="currentColor"/><path d="M37 2c-1 6-2 7-8 8 6 1 7 2 8 8 1-6 2-7 8-8-6-1-7-2-8-8ZM9 31c-1 4-2 5-6 6 4 1 5 2 6 6 1-4 2-5 6-6-4-1-5-2-6-6Z" fill="#ffda7d"/></svg></div><em>Hari ini saya bisa bantu kamu</em><span class="serviceRoll"><i>Ambil nomor surat keluar</i><i>Ambil nomor surat tugas</i><i>Ambil nomor SK KPA</i><i>Nomor Form Permintaan</i><i>Ajukan dan pantau SPJ</i><i>Matriks pegawai</i><i>Ajukan revisi pegawai</i><i>Ajukan peminjaman ruangan</i><i>Butuh barang persediaan?</i><i aria-hidden="true">Ambil nomor surat keluar</i></span><div class="serviceSteps" aria-hidden="true"><b style="--step:0"></b><b style="--step:1"></b><b style="--step:2"></b><b style="--step:3"></b><b style="--step:4"></b><b style="--step:5"></b><b style="--step:6"></b><b style="--step:7"></b><b style="--step:8"></b></div></div></div><div class="overview">`}
 function quickHTML(){
  const MQC={surat:'#2a62c9',keuangan:'#0f9d58',bmn:'#e5631e',link_app:'#7a4fd6',peraturan:'#d6409f',format:'#0e8fb5'},
   MQD={surat:'Ambil nomor dan kelola register surat keluar, surat tugas, dan SK KPA.',keuangan:'Form permintaan, pengajuan keuangan, perjalanan dinas, matriks pegawai, dan revisi anggaran.',bmn:'Ruangan, persediaan, dan pengaduan fasilitas kantor.',knowledge:'Peraturan BPS, syarat pengajuan, dan referensi pegawai.',link_app:'Kumpulan tautan aplikasi BPS yang sering dipakai pegawai.',peraturan:'Daftar peraturan BPS beserta tautan untuk membukanya.',format:'Kumpulan format dokumen yang dapat diunduh.'},
@@ -5678,37 +5619,17 @@ function quickHTML(){
  const gs=GR.filter(g=>g[0]!='pengaturan').map(g=>card(g[0],g[1],IC[g[0]]||IC.dashboard,g[2])).join('');
  const t=gs+card('link_app','Link Aplikasi BPS',IC.link_app,'Tautan aplikasi BPS');
  return `<section class="mq" aria-label="Daftar menu">${t}</section>`}
-// Opsional. Hanya URL publik deployment Apps Script, jangan masukkan kunci API.
-const QUOTE_WEB_APP='';
-const quoteCache=new Map();
-async function syncQuote(banner){
- if(!/^https:\/\/script\.google\.com\/macros\/s\/[\w-]+\/exec$/.test(QUOTE_WEB_APP))return;
- const box=banner.querySelector('.weeklyQuote');if(!box)return;
- const week=weeklyNotice(noticeDay).weekKey;
- try{
-  if(!quoteCache.has(week)){
-   quoteCache.clear();
-   quoteCache.set(week,fetch(QUOTE_WEB_APP,{credentials:'omit',referrerPolicy:'no-referrer',signal:AbortSignal.timeout(15000)}).then(r=>r.ok?r.json():{}))
-  }
-  const data=await quoteCache.get(week);
-  if(!banner.isConnected||data.week!==week||!/^https:\/\/www\.brainyquote\.com\/quotes\/[a-z0-9_]+$/i.test(data.url)||typeof data.author!=='string'||!data.author||data.author.length>48||typeof data.body!=='string'||!data.body||data.body.length>150)return;
-  box.querySelector('h2').textContent='Quotes dari '+data.author;
-  box.querySelector('p').textContent='“'+data.body+'”';
-  const a=box.querySelector('a');a.href=data.url;a.textContent='Sumber · BrainyQuote ↗';a.setAttribute('aria-label','Buka kutipan asli di BrainyQuote');
- }catch{quoteCache.delete(week)}
-}
-
 function heroBind(){
  const m=document.getElementById('hbn');if(!m)return;clearInterval(hbT);
  const s=[...m.querySelectorAll('.sl2')];let i=0;
  const dt=[...m.querySelectorAll('.bdt')],pb=m.querySelector('.bpr i');
  const dur=()=>10000;
- const show=n=>{i=(n+s.length)%s.length;s.forEach((x,k)=>{x.classList.toggle('on',k===i);x.inert=k!==i;x.setAttribute('aria-hidden',String(k!==i))});dt.forEach((x,k)=>x.classList.toggle('on',k==i));if(pb){pb.style.animation='none';void pb.offsetWidth;pb.style.animation='';pb.style.animationDuration=dur(i)+'ms';pb.style.animationPlayState='running'}};
+ const show=n=>{i=(n+s.length)%s.length;s.forEach((x,k)=>x.classList.toggle('on',k==i));dt.forEach((x,k)=>x.classList.toggle('on',k==i));if(pb){pb.style.animation='none';void pb.offsetWidth;pb.style.animation='';pb.style.animationDuration=dur(i)+'ms';pb.style.animationPlayState='running'}};
  dt.forEach((x,k)=>x.onclick=()=>{show(k);run()});
  const run=()=>{clearTimeout(hbT);if(s.length>1)hbT=setTimeout(function tick(){if(!document.body.contains(m))return;show(i+1);hbT=setTimeout(tick,dur(i))},dur(i))};
 
  const pv=m.querySelector('.pv'),nx=m.querySelector('.nx');if(pv)pv.onclick=()=>{show(i-1);run()};if(nx)nx.onclick=()=>{show(i+1);run()};
- show(0);run();syncQuote(m)}
+ show(0);run()}
 const localGuide=[
  {
   "urut": 1,
@@ -7421,27 +7342,4 @@ window.addEventListener('scroll',function(){if(!tk){tk=true;requestAnimationFram
 t.addEventListener('focusin',function(){t.classList.remove('hid')});
 document.addEventListener('keydown',function(e){if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')t.classList.remove('hid')});
 })();</script>
-<script>
-(()=>{
- const reduced=matchMedia('(prefers-reduced-motion: reduce)');
- const effects=new WeakMap();
- document.addEventListener('click',event=>{
-   if(reduced.matches||!Element.prototype.animate)return;
-   const el=event.target.closest('button,a,summary,[role="button"],[data-go],.menuSymbol.lit,input[type="checkbox"],input[type="radio"]');
-   if(!el||el.matches(':disabled,[aria-disabled="true"]'))return;
-   const box=el.getBoundingClientRect();
-   if(!box.width||!box.height)return;
-   effects.get(el)?.cancel();
-   effects.set(el,el.animate([{scale:'1'},{scale:box.width>240?'.989':'.956',offset:.24},{scale:'1.008',offset:.68},{scale:'1'}],{duration:385,easing:'ease-out'}));
-   const x=event.detail?event.clientX:box.left+box.width/2,y=event.detail?event.clientY:box.top+box.height/2;
-   const wave=document.createElement('i');
-   wave.setAttribute('aria-hidden','true');
-   wave.style.cssText='position:fixed;z-index:2147483646;pointer-events:none;box-sizing:border-box;width:38px;height:38px;border-radius:50%;border:1.5px solid #69aaff;background:#559dff26;box-shadow:inset 0 0 0 1px #ffffff8c;';
-   wave.style.left=(x-19)+'px';wave.style.top=(y-19)+'px';
-   document.body.appendChild(wave);
-   const fx=wave.animate([{transform:'scale(.22)',opacity:.9},{transform:'scale(1.36)',opacity:0}],{duration:540,easing:'cubic-bezier(.18,.7,.3,1)'});
-   fx.onfinish=fx.oncancel=()=>wave.remove()
- },true)
-})();
-</script>
 </body></html>
