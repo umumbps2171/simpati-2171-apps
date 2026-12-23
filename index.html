@@ -1894,10 +1894,10 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 @keyframes mqw{0%,70%,100%{transform:rotate(0)}78%{transform:rotate(-10deg)}86%{transform:rotate(8deg)}94%{transform:rotate(-4deg)}}
 @keyframes mqr{0%,60%{opacity:0;transform:scale(1)}70%{opacity:.45}100%{opacity:0;transform:scale(1.35)}}
 @media(prefers-reduced-motion:reduce){#main.home.home .mq .mqc,#main.home.home .mq .mqc::after,#main.home.home .mq .mqc svg{animation:none!important}}
-</style></head><body><div style="position:fixed;bottom:0;left:0;z-index:99999;background:#78350f;color:white;padding:5px 12px;font:12px sans-serif;pointer-events:none">V2 UJI INTERNAL — HANYA BACA ADMIN</div>
+</style></head><body>
 <div id="bgfx" aria-hidden="true"><i class="bat bat1"></i><i class="bat bat2"></i></div>
 <div id="lbg" aria-hidden="true"><i class="ob1"></i><i class="ob2"></i><i class="ob3"></i><div class="lbars"></div><div class="lpts"></div></div>
-<form id="login" hidden>
+<form id="login" hidden method="post">
  <div class="lv"><i class="bb b1"></i><i class="bb b2"></i><i class="bb b3"></i>
   <div class="lvh"><div class="lgo"><img src="logo-bps.png" alt="Logo BPS" onerror="noLogo(this)"></div><div class="lvn"><b>SIMPATI - 2171</b><small>Badan Pusat Statistik Kota Batam</small></div></div>
   <svg class="ill" viewBox="0 0 360 300" aria-hidden="true">
@@ -1914,10 +1914,10 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
  </div>
  <div class="lr">
    <div class="lgo lgr"><img src="logo-bps.png" alt="Logo Badan Pusat Statistik" onerror="noLogo(this)"></div>
-   <h1>Login</h1><p class="sb">Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi Badan Pusat Statistik Kota Batam</p>
+   <h1>Login</h1><div style="text-align:center;font:600 12px/1.5 sans-serif;padding:6px 12px;background:#fff4da;color:#743b06;border-radius:10px;margin:8px auto;max-width:fit-content">V2 Uji Internal · Admin · Hanya Baca</div><p class="sb">Sistem Informasi Manajemen Pelayanan Administrasi Terintegrasi Badan Pusat Statistik Kota Batam</p>
   <label for="em">Username / Email</label><input id="em" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="Masukkan username atau email">
   <label for="pw">Kata Sandi</label><div class="pw"><input id="pw" type="password" required autocomplete="current-password" placeholder="Masukkan kata sandi"><button type="button" class="eye" id="eye">Lihat</button></div><p id="cl" hidden>Caps Lock sedang aktif</p>
-  <div class="row"><button class="p" type="submit">Masuk</button></div>
+  <p hidden id="loginMsg" role="alert" style="background:#fff2ed;color:#88260f;padding:10px 12px;border-radius:10px;font-size:14px;line-height:1.5"></p><div class="row"><button class="p" type="submit">Masuk</button></div>
   <p class="warn"><b>Lupa kata sandi?</b> Hubungi Administrator untuk mengubah kata sandi.</p>
   <p class="lcp">© 2026 Subbagian Umum BPS Kota Batam. All Rights Reserved. · Made by Hogan Sinurat with Claude.ai</p>
   </div>
@@ -1925,7 +1925,7 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 
 <div id="app" hidden>
  <div id="ov"></div>
- <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div></div><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header>
+ <header id="top"><div class="tr1"><button id="mb" type="button" aria-label="Menu"><svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><div class="brand"><span id="tbl"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span id="tbn"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span><div id="clk" role="button" tabindex="0" title="Klik untuk mengganti zona waktu"><div class="ct"><span id="ch">--</span><i>:</i><span id="cm">--</span><i>:</i><span id="cs">--</span><b id="cz">WIB</b></div><div class="cd" id="cd"></div><div id="cbar"></div></div></div><div class="ns" id="tns"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg><input id="nsq" type="search" placeholder="Cari menu…" autocomplete="off" spellcheck="false" aria-label="Cari menu"><span class="kk" aria-hidden="true"><i>Ctrl</i><i>K</i></span><div id="nsr" hidden></div></div><div class="tact"><div id="fsz" role="group" aria-label="Tampilan"><button id="fzm" type="button" aria-label="Perkecil tulisan" title="Perkecil tulisan">A−</button><button id="fzp" type="button" aria-label="Perbesar tulisan" title="Perbesar tulisan">A+</button><span class="fsd" aria-hidden="true"></span><button id="th" type="button"></button></div><button id="uc" aria-expanded="false" aria-haspopup="true"></button><button id="mnz" type="button" aria-label="Kecilkan menu" title="Kecilkan menu"><svg class="iu" viewBox="0 0 24 24"><path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/></svg><svg class="ib" viewBox="0 0 24 24"><path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/></svg></button></div><div id="um" hidden></div></div><div id="nav"></div></header><div style="text-align:center;font:600 12px/1.5 sans-serif;padding:6px 12px;background:#fff4da;color:#743b06;border-radius:10px;margin:8px auto;max-width:fit-content">V2 Uji Internal · Admin · Hanya Baca</div>
  <main id="main"></main>
  <footer class="ft"><i class="ft-bar" aria-hidden="true"></i><div class="ft-g">
  <div class="ft-b"><div class="ft-l"><span class="ft-logo"><img src="logo-bps.png" alt="Logo BPS" onerror="this.parentNode.remove()"></span><span class="ft-n"><b>SIMPATI - 2171</b><em>BPS Kota Batam</em></span></div>
@@ -1939,10 +1939,10 @@ body:not(:has(#login:not([hidden]))){background:var(--bg)!important}
 <div id="lf" hidden>© 2026 Subbagian Umum BPS Kota Batam, All Rights Reserved. Made by Hogan Sinurat</div>
 <div id="modal" hidden></div><div id="toast"></div>
 
-<script src="/adapter.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<script async src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script>
-// ===== ISI DUA BARIS INI (Supabase > Project Settings > API) =====
+
 // =================================================================
 // Pengumuman dan data anggaran Beranda diatur admin lewat menu Pengaturan > Pengumuman dan Pengaturan > Anggaran.
 // Pilihan Staf Pengelola Keuangan pada menu Pengajuan Keuangan (ubah/tambah nama di sini)
@@ -1955,7 +1955,66 @@ const PANDUAN_URL='https://drive.google.com/drive/folders/1cGgOcIyqSTSYfqSmEPPA0
 // Nama PPK yang tampil pada catatan Pengajuan Keuangan
 const PPK_NAMA='Adi Darmanto, S.E';
 // =================================================
-const db=window.simpatiPreview;
+// SIMPATI V2 – pratinjau internal. Hanya permintaan baca.
+const db=(()=>{
+ const root='/apps/2026/simpati-2171-v2';
+ const api=(location.pathname===root||location.pathname.startsWith(root+'/'))?root+'/api/api':'/api';
+ let session=null,endpoint='/read';
+ const fail=message=>({data:null,error:{message}});
+ const blocked=()=>fail('Versi uji hanya baca. Perubahan dinonaktifkan.');
+ async function call(path,body){
+  if(!/^https?:$/.test(location.protocol))return fail('Untuk masuk, buka halaman ini melalui server SIMPATI V2.');
+  const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),15000);
+  try{
+   const r=await fetch(api+path,{method:'POST',signal:controller.signal,cache:'no-store',redirect:'error',credentials:'omit',
+    headers:{'Content-Type':'application/json',Accept:'application/json',...(session?{Authorization:'Bearer '+session.access_token}:{})},body:JSON.stringify(body)});
+   if(!r.ok){
+    if(r.status===401&&session){session=null;location.reload()}
+    const message=({401:'Username/email atau kata sandi salah.',403:'Akses ditolak. Gunakan akun admin.',404:'Alamat API SIMPATI V2 tidak ditemukan.',429:'Terlalu banyak percobaan. Silakan coba lagi nanti.'})[r.status];
+    return {...fail(message||'Server tidak dapat memproses permintaan (HTTP '+r.status+').'),status:r.status}
+   }
+   if(!/application\/json/i.test(r.headers.get('content-type')||''))return fail('Respons API bukan JSON. Periksa rute SIMPATI V2.');
+   return {data:await r.json(),error:null}
+  }catch(e){return fail(e.name==='AbortError'?'Server belum merespons. Silakan coba lagi.':'Koneksi ke API SIMPATI V2 gagal.')}
+  finally{clearTimeout(timer)}
+ }
+ class Query{
+  constructor(table){this.q={table,columns:'*',filters:[],orders:[],limit:1000}}
+  select(c='*'){this.q.columns=c;return this}
+  order(c,o={}){this.q.orders.push([c,o.ascending!==false]);return this}
+  limit(n){this.q.limit=n;return this}
+  single(){this.one=true;return this}
+  maybeSingle(){return this.single()}
+  then(a,b){return this.run().then(a,b)}
+  async run(){
+   if(this.block||!session)return blocked();
+   let res=await call(endpoint,{...this.q,op:'select'});
+   if(res.status===404&&endpoint==='/read'){
+    endpoint='/query';res=await call(endpoint,{...this.q,op:'select'})
+   }
+   if(res.error)return res;
+   const rows=res.data?.data;
+   if(!Array.isArray(rows))return fail('Format data SIMPATI tidak sesuai.');
+   return {data:this.one?(rows[0]||null):rows,count:rows.length,error:null}
+  }
+ }
+ for(const op of ['eq','neq','gte','lte','gt','lt','in'])Query.prototype[op]=function(c,v){this.q.filters.push([c,op,v]);return this};
+ for(const op of ['insert','update','delete','upsert'])Query.prototype[op]=function(){this.block=true;return this};
+ return {from:t=>new Query(t),rpc:async()=>blocked(),auth:{
+  getSession:async()=>({data:{session}}),
+  signInWithPassword:async({email,password})=>{
+   const result=await call('/auth/login',{username:email,password});
+   if(result.error)return result;
+   const x=result.data;
+   if(!x?.user?.id||!x.access_token)return fail('Respons login tidak lengkap.');
+   if(x.user.role!=='admin')return fail('Versi uji ini hanya dapat diakses oleh admin.');
+   session=x;return {data:{user:x.user,session},error:null}
+  },
+  signOut:async()=>{session=null;return {error:null}},
+  updateUser:async()=>blocked()
+ }}
+})();
+
 const J={
  surat_keluar:{t:'Surat Keluar',f:['tanggal','klasifikasi','perihal','link'],c:['nomor','pembuat','tanggal','perihal','link']},
  surat_tugas:{t:'Surat Tugas',f:['tanggal','klasifikasi','perihal','link'],c:['nomor','pembuat','tanggal','perihal','link']},
@@ -2019,7 +2078,7 @@ function userPanel(){const pgd=pg.find(p=>p.nama==me.nama)||{};
  $('#um').querySelectorAll('[data-set]').forEach(b=>b.onclick=()=>{$('#um').hidden=true;$('#uc').setAttribute('aria-expanded','false');go(b.dataset.set);window.scrollTo({top:0,behavior:'smooth'})});
  $('#ubs').onclick=()=>{$('#um').hidden=true;ubahSandi()};$('#ube').onclick=()=>{$('#um').hidden=true;ubahEmail()};$('#klr').onclick=async()=>{const k=$('#klr');k.disabled=true;k.textContent='Keluar…';
   try{await Promise.race([db.auth.signOut({scope:'local'}),new Promise(r=>setTimeout(r,1500))])}catch(_){}
-  try{Object.keys(localStorage).filter(x=>/^sb-.*-auth-token/.test(x)).forEach(x=>localStorage.removeItem(x))}catch(_){}
+
   location.reload()}}
 function ubahEmail(){
  modal(`<h2>Ubah Email</h2><form id="ef"><label>Email Saat Ini</label><input type="text" value="${esc(me.email||'')}" disabled><label>Email Baru</label><input id="e1" type="email" autocomplete="email" autocapitalize="none" spellcheck="false" placeholder="nama@gmail.com" required>
@@ -2118,10 +2177,11 @@ $('#modal').onclick=e=>{if(e.target.id=='modal')closeM()};
 async function boot(){
  const {data:{session}}=await db.auth.getSession();
  if(!session){$('#lf').hidden=false;$('#app').hidden=true;$('#login').hidden=false;try{$('#em').focus()}catch(_){}return}
- const {data:p}=await db.from('profiles').select('*').eq('id',session.user.id).single();
- me=p||{role:'pegawai',nama:session.user.email};me.id=session.user.id;
- const [a,b,fx,tm,dk,mn,ftq]=await Promise.all([ambilPg(),db.from('klasifikasi').select('*').order('kode'),db.from('format_nomor').select('*'),ambilTim(),db.from('pengaturan').select('kunci,nilai').like('kunci','desk:%'),db.from('pengaturan').select('nilai').eq('kunci','mode_nomor').maybeSingle(),db.from('pengaturan').select('kunci,nilai').in('kunci',['footer_layanan','footer_tentang'])]);
- DESK=Object.fromEntries(((dk&&dk.data)||[]).map(x=>[String(x.kunci).slice(5),x.nilai??'']));
+ const {data:p,error:profileError}=await db.from('profiles').select('*').eq('id',session.user.id).single();
+ if(profileError||p?.id!==session.user.id||p.role!=='admin')throw Error(profileError?.message||'Profil admin tidak tersedia.');
+ me=p;me.id=session.user.id;
+ const [a,b,fx,tm,dk,mn,ftq]=await Promise.all([ambilPg(),db.from('klasifikasi').select('*').order('kode'),db.from('format_nomor').select('*'),ambilTim(),db.from('pengaturan').select('kunci,nilai').limit(1000),db.from('pengaturan').select('nilai').eq('kunci','mode_nomor').maybeSingle(),db.from('pengaturan').select('kunci,nilai').in('kunci',['footer_layanan','footer_tentang'])]);
+ DESK=Object.fromEntries(((dk&&dk.data)||[]).filter(x=>String(x.kunci).startsWith('desk:')).map(x=>[String(x.kunci).slice(5),x.nilai??'']));
  FMT=Object.fromEntries((fx.data||[]).map(x=>[x.jenis,x.pola]));
  NMODE=mn&&mn.data&&mn.data.nilai=='manual'?'manual':'otomatis';
  FTD={};((ftq&&ftq.data)||[]).forEach(x=>{try{const o=JSON.parse(x.nilai);if(o&&Array.isArray(o.i))FTD[String(x.kunci).slice(7)]=o}catch(_){}});
@@ -2166,15 +2226,27 @@ async function boot(){
  clearInterval(ckt);ckt=setInterval(tickClk,1000);tickClk();
  
  go('dashboard');
- pwBanner()
+ // Mode baca-saja tidak menawarkan perubahan sandi.
 }
 $('#eye').onclick=()=>{const p=$('#pw'),s=p.type=='password';p.type=s?'text':'password';$('#eye').textContent=s?'Sembunyikan':'Lihat'};
 $('#pw').addEventListener('keyup',e=>{$('#cl').hidden=!(e.getModifierState&&e.getModifierState('CapsLock'))});
 function shakeLogin(){const f=$('#login');if(f.animate)f.animate([{transform:'translateX(0)'},{transform:'translateX(-10px)'},{transform:'translateX(10px)'},{transform:'translateX(-8px)'},{transform:'translateX(8px)'},{transform:'translateX(0)'}],{duration:450,easing:'ease-in-out'})}
-$('#login').addEventListener('submit',()=>{const b=$('#login .p');b.disabled=true;b.textContent='Memproses…';setTimeout(()=>{b.disabled=false;b.textContent='Masuk'},2500)});
-$('#login').onsubmit=async e=>{e.preventDefault();let em=$('#em').value.trim();if(!em.includes('@')){const {data:x,error:ex}=await db.rpc('login_email',{p_id:em});if(ex)return toast('Login dengan username belum aktif: '+ex.message,1);if(!x)return toast('Username tidak ditemukan',1);em=x}
- const {data:sd,error}=await db.auth.signInWithPassword({email:em,password:$('#pw').value});if(error){const m=error.message||'';shakeLogin();return toast(/Invalid login/i.test(m)?'Username/email atau kata sandi salah':/not confirmed/i.test(m)?'Email belum dikonfirmasi. Di Supabase, buka Authentication > Users, lalu konfirmasi pengguna ini.':/api key/i.test(m)?'URL atau key Supabase di index.html belum benar':'Gagal masuk: '+m,1)}try{sessionStorage.removeItem('pwt0');sessionStorage.removeItem('pwmodal');sessionStorage.removeItem('pwx')}catch(_){}try{localStorage.setItem('pwdef:'+sd.user.id,$('#pw').value=='123456'?'1':'0')}catch(_){}boot()};
-
+async function loginFailed(message){
+ await db.auth.signOut();me=null;
+ $('#app').hidden=true;$('#lf').hidden=false;$('#login').hidden=false;
+ $('#loginMsg').textContent=message;$('#loginMsg').hidden=false;shakeLogin()
+}
+$('#login').onsubmit=async e=>{
+ e.preventDefault();
+ const b=$('#login button[type=submit]');if(b.disabled)return;
+ b.disabled=true;b.textContent='Memproses…';$('#loginMsg').hidden=true;
+ try{
+  const {error}=await db.auth.signInWithPassword({email:$('#em').value.trim(),password:$('#pw').value});
+  if(error)return await loginFailed(error.message);
+  $('#pw').value='';await boot()
+ }catch(err){await loginFailed(err.message||'Beranda gagal dimuat. Silakan coba lagi.')}
+ finally{b.disabled=false;b.textContent='Masuk'}
+};
 function go(v){clearInterval(hbT);document.getElementById('main').classList.toggle('home',v=='dashboard');if(typeof mxLepas=='function')mxLepas();view=v;if(v=='set_pengguna')sTab='pengguna';page=1;q='';document.querySelectorAll('#nav a[data-v]').forEach(a=>a.className=a.dataset.v==v?'on':'');
  document.querySelectorAll('.grp').forEach(g=>{const on=GR.find(x=>x[0]==g.dataset.k)[2].includes(v);g.classList.toggle('act',on);g.classList.toggle('open',on&&innerWidth<=800)});
  v=='dashboard'?dash():v.startsWith('set_')?setelan():v=='pengajuan'?pengajuanPage():v=='perjadin'?perjadinPage():v=='matriks'?matriksPage():v=='ruangan'?ruangPage():v=='kartu_persediaan'?persPage():v=='link_app'?linkPage():v=='peraturan'?peraturanPage():v=='revisi_anggaran'?revisiPage():load()}
@@ -2320,7 +2392,7 @@ async function dash(){
  const all=data||[],cy=new Date().getFullYear(),yrs=[...new Set([cy,...all.map(r=>r.tahun)])].sort((x,y)=>y-x).slice(0,4);
  if(!yrs.includes(dy))dy=cy;
  const m={};ks.forEach(k=>m[k]=Array(12).fill(0));
- all.filter(r=>r.tahun==dy).forEach(r=>{m[r.jenis][+r.tanggal.slice(5,7)-1]++});
+ all.filter(r=>r.tahun==dy).forEach(r=>{const i=Number(String(r.tanggal).slice(5,7))-1;if(Array.isArray(m[r.jenis])&&i>=0&&i<12)m[r.jenis][i]++});
  const bi=new Date().getMonth(),agA=agq.data||[],ty=agA.some(x=>x.tahun==cy)?cy:(agA[0]?agA[0].tahun:cy),agr=agA.filter(x=>x.tahun==ty),
   ag={tahun:ty,rincian:agr,pembaruan:agr.reduce((a,x)=>x.diperbarui&&x.diperbarui>a?x.diperbarui:a,'').slice(0,10)};
  $('#main').innerHTML=`${heroHTML(pmq.data||[],hr)}${quickHTML()}
@@ -2498,11 +2570,11 @@ const em=el=>el.closest('tr').children[0].textContent;
   $('#bt').onclick=closeM;
   $('#fu').onsubmit=async e=>{e.preventDefault();const bs=e.submitter;bs.disabled=true;
    const {error}=await db.rpc('ubah_pengguna',{p_id:u.id,p_email:$('#ue2').value.trim(),p_nama:$('#un2').value,p_username:$('#uu2').value.trim(),p_role:$('#ur2').value});
-   bs.disabled=false;if(error)return toast(/schema cache|does not exist/.test(error.message)?'Fungsi ubah pengguna belum dipasang. Jalankan SQL terbaru di Supabase.':error.message,1);
+   bs.disabled=false;if(error)return toast(/schema cache|does not exist/.test(error.message)?'Fungsi ubah pengguna belum dipasang. Jalankan SQL terbaru di server SIMPATI V2.':error.message,1);
    closeM();toast('Data pengguna diperbarui');setPengguna()}});
  $('#main').querySelectorAll('[data-hp]').forEach(b=>b.onclick=()=>konfirmasi('Hapus Pengguna?',`Akun <b>${esc(b.dataset.em)}</b> (${esc(b.dataset.nm)}) akan dihapus dan tidak bisa login lagi. Data surat yang pernah dibuat tetap tersimpan. Tindakan ini tidak bisa dibatalkan.`,'Ya, Hapus',async()=>{
    const {error}=await db.rpc('hapus_pengguna',{p_id:b.dataset.hp});
-   if(error)return toast(/hapus_pengguna/.test(error.message)?'Fungsi hapus pengguna belum dipasang. Jalankan SQL terbaru di Supabase.':error.message,1);
+   if(error)return toast(/hapus_pengguna/.test(error.message)?'Fungsi hapus pengguna belum dipasang. Jalankan SQL terbaru di server SIMPATI V2.':error.message,1);
    toast('Pengguna dihapus');setPengguna()}));
  $('#main').querySelectorAll('[data-rs]').forEach(b=>b.onclick=()=>{
   modal(`<h2>Reset Kata Sandi?</h2><p>Kata sandi <b>${esc(b.dataset.em)}</b> akan dikembalikan ke 123456.</p><div class="row"><button id="bt">Batal</button><button class="p" id="ok">Reset</button></div>`);
@@ -2523,7 +2595,7 @@ let lkR=[];const AVC=['#2a62c9','#12b5a6','#8b5cf6','#f5a524','#d92d20','#0f9d58
 async function linkPage(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
  const {data,error}=await db.from('link_aplikasi').select('*').order('urut').order('nama');
- if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di Supabase)',1);
+ if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  lkR=data||[];lkDraw()}
 const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20h9M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>';
 function lkDraw(){const ad=me.role=='admin';
@@ -2546,7 +2618,7 @@ function lkDesk(id){const r=lkR.find(x=>x.id==id);if(!r||me.role!='admin')return
  modal(`<h2>Ubah Deskripsi Menu</h2><p class="muted" style="margin:2px 0 6px">${esc(r.nama)}</p><form id="fm"><label>Deskripsi</label><textarea class="ta" name="d" rows="3" maxlength="160" placeholder="Klik Buka untuk membuka aplikasi">${esc(r.deskripsi||'')}</textarea><small class="muted">Kosongkan untuk memakai deskripsi bawaan.</small><div class="row"><button type="button" id="bt">Batal</button><button class="p" type="submit">Simpan</button></div></form>`);
  $('#bt').onclick=closeM;$('#fm').onsubmit=async e=>{e.preventDefault();const v=(e.target.d.value||'').trim()||null,b=e.submitter;b.disabled=true;
   const {error}=await db.from('link_aplikasi').update({deskripsi:v}).eq('id',id);b.disabled=false;
-  if(error)return toast(/deskripsi/.test(error.message)?'Kolom deskripsi belum ada. Jalankan SQL terbaru di Supabase.':'Gagal menyimpan: '+error.message,1);
+  if(error)return toast(/deskripsi/.test(error.message)?'Kolom deskripsi belum ada. Jalankan SQL terbaru di server SIMPATI V2.':'Gagal menyimpan: '+error.message,1);
   r.deskripsi=v;closeM();toast('Deskripsi diperbarui');lkDraw()}}
 function lkForm(id){
  const r=id?lkR.find(x=>x.id==id):{};
@@ -2571,7 +2643,7 @@ let prR=[];
 async function peraturanPage(){
  $('#main').innerHTML='<p class="muted">Memuat…</p>';
  const {data,error}=await db.from('peraturan').select('*').order('urut').order('dibuat_pada',{ascending:false});
- if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di Supabase)',1);
+ if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  prR=data||[];prDraw()}
 function prDraw(){const ad=me.role=='admin';
  const s=q.toLowerCase(),f=prR.filter(r=>!s||(String(r.nama)+' '+String(r.keterangan||'')).toLowerCase().includes(s));
@@ -2594,7 +2666,7 @@ async function prMove(id,dir){
  [a[i],a[j]]=[a[j],a[i]];
  const ch=a.map((x,k)=>({x,u:k+1})).filter(o=>o.x.urut!==o.u);
  const rs=await Promise.all(ch.map(o=>db.from('peraturan').update({urut:o.u}).eq('id',o.x.id)));
- const er=rs.find(r=>r.error);if(er)return toast('Gagal mengubah urutan: '+er.error.message+' (jalankan SQL terbaru di Supabase)',1);
+ const er=rs.find(r=>r.error);if(er)return toast('Gagal mengubah urutan: '+er.error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  peraturanPage()}
 function prForm(id){
  if(me.role!='admin')return;
@@ -2611,7 +2683,7 @@ function prForm(id){
   const b=e.submitter;b.disabled=true;
   if(!id)d.urut=prR.reduce((m,x)=>Math.max(m,x.urut||0),0)+1;
   const {error}=id?await db.from('peraturan').update(d).eq('id',id):await db.from('peraturan').insert(d);b.disabled=false;
-  if(error)return toast('Gagal menyimpan: '+error.message+' (jalankan SQL terbaru di Supabase)',1);
+  if(error)return toast('Gagal menyimpan: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
   closeM();toast(id?'Peraturan diperbarui':'Peraturan ditambahkan');peraturanPage()}}
 
 async function revisiPage(){
@@ -2623,11 +2695,11 @@ async function revisiPage(){
  $('#rvb').onclick=()=>u?window.open(u,'_blank','noopener'):toast('Link revisi anggaran belum diatur. Hubungi Admin.',1);
  if(ad)$('#rvu').onclick=()=>{modal(`<h2>Ubah Link Revisi Anggaran</h2><form id="fm"><label>Link</label><input name="u" value="${esc(u)}" placeholder="https://" autocapitalize="none" spellcheck="false" required><div class="row"><button type="button" id="bt">Batal</button><button class="p" type="submit">Simpan</button></div></form>`);
   $('#bt').onclick=closeM;$('#fm').onsubmit=async e=>{e.preventDefault();const v=e.target.u.value.trim();if(!/^https?:\/\//i.test(v))return toast('Link harus diawali https://',1);
-   const {error}=await db.from('pengaturan').update({nilai:v}).eq('kunci','link_revisi_anggaran');if(error)return toast('Gagal menyimpan: '+error.message+' (jalankan SQL terbaru di Supabase)',1);closeM();toast('Link disimpan');revisiPage()}}}
+   const {error}=await db.from('pengaturan').update({nilai:v}).eq('kunci','link_revisi_anggaran');if(error)return toast('Gagal menyimpan: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);closeM();toast('Link disimpan');revisiPage()}}}
 let pmR=[];
 async function setPengumuman(){
  const {data,error}=await db.from('pengumuman').select('*').order('tanggal',{ascending:false}).order('dibuat_pada',{ascending:false});
- if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di Supabase)',1);pmR=data||[];const hr=hari();
+ if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);pmR=data||[];const hr=hari();
  $('#main').innerHTML=`<p class="muted" style="margin:0">Pengaturan</p><h1>${bJudul()}</h1>${bTabs('pengumuman')}
  <div class="bar"><span class="muted">Pengumuman tampil di Beranda untuk semua pengguna.</span><span class="sp"></span><button class="p" id="pt">Tambah Pengumuman</button></div>
  <div class="tw"><table><tr><th>Judul</th><th>Jenis</th><th>Tanggal</th><th>Tampil Sampai</th><th>Status</th><th>Aksi</th></tr>
@@ -2656,7 +2728,7 @@ let apT=0,apE=[],apDel=[];
 async function setAngPer(y){
  apT=y||apT||new Date().getFullYear();
  const {data,error}=await db.from('anggaran_persediaan').select('*').eq('tahun',apT).order('urut').order('output');
- if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di Supabase)',1);
+ if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  apE=(data||[]).map(x=>({...x}));apDel=[];apDraw()}
 function apHit(){apE.forEach((x,i)=>{const c=$('#aq'+i);if(c){const p=+x.anggaran?(+x.sisa||0)/+x.anggaran*100:0;c.innerHTML=`<b>${pc(p)}</b>`}})}
 function apDraw(){
@@ -2687,7 +2759,7 @@ function apDraw(){
   b.disabled=false;if(err)return toast('Gagal menyimpan: '+err.message,1);toast('Anggaran persediaan disimpan');setAngPer(apT)}}
 async function setTim(){
  const [a,b]=await Promise.all([db.from('tim_referensi').select('*').order('urut').order('nama'),db.from('pegawai').select('tim')]);
- if(a.error)return toast('Gagal memuat: '+a.error.message+' (jalankan SQL terbaru di Supabase)',1);
+ if(a.error)return toast('Gagal memuat: '+a.error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  const L=a.data||[],cnt={};(b.data||[]).forEach(p=>{if(p.tim)cnt[p.tim]=(cnt[p.tim]||0)+1});
  $('#main').innerHTML=`<p class="muted" style="margin:0">Pengaturan</p><h1>Setting Pengguna dan Penomoran</h1>${penTabs('tim')}
  <div class="set"><h2>Tambah Tim</h2><label>Nama Tim</label><div style="display:flex;gap:8px"><input id="tn" placeholder="Mis. Nerwilis" autocomplete="off"><button class="p" id="ta">Tambah</button></div><p class="muted" style="font-size:13px;margin:8px 0 0">Daftar tim dipakai pada Referensi Pegawai. Tim Pembuat di semua menu terisi otomatis sesuai tim pegawai yang mengentri.</p></div>
@@ -2704,7 +2776,7 @@ let agT=0,agR=[],agDel=[];
 async function setAnggaran(y){
  agT=y||agT||new Date().getFullYear();
  const {data,error}=await db.from('anggaran').select('*').eq('tahun',agT).order('urut').order('nama');
- if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di Supabase)',1);
+ if(error)return toast('Gagal memuat: '+error.message+' (jalankan SQL terbaru di server SIMPATI V2)',1);
  agR=(data||[]).map(x=>({...x}));agDel=[];agDraw()}
 function agHit(){const P=agR.reduce((a,x)=>a+(+x.pagu||0),0),Z=agR.reduce((a,x)=>a+(+x.realisasi||0),0);
  agR.forEach((x,i)=>{const c=$('#ap'+i);if(c){const p=+x.pagu?(+x.realisasi||0)/+x.pagu*100:0;c.innerHTML=`<b style="color:${wp(p)}">${pc(p)}</b>`}});
@@ -2739,7 +2811,7 @@ async function setPegawai(){
  <div class="tw"><table id="tp"><tr><th>No</th><th>Nama Pegawai</th><th>Tim</th><th>NIP</th><th>Jabatan</th><th>Aksi</th></tr>${L.map((p,i)=>`<tr data-n="${esc((p.nama+' '+(p.tim||'')+' '+(p.nip||'')+' '+(p.jabatan||'')).toLowerCase())}"><td data-l="No">${i+1}</td><td data-l="Nama Pegawai"><b>${esc(p.nama)}</b></td><td data-l="Tim">${esc(p.tim||'-')}</td><td data-l="NIP">${esc(p.nip||'-')}</td><td data-l="Jabatan">${esc(p.jabatan||'-')}</td><td class="ac"><button data-ed="${p.id}" data-nm="${esc(p.nama)}" data-nip="${esc(p.nip||'')}" data-jb="${esc(p.jabatan||'')}" data-tim="${esc(p.tim||'')}">Ubah</button> <button class="d" data-d="${p.id}" data-nm="${esc(p.nama)}">Hapus</button></td></tr>`).join('')||'<tr><td colspan="6" class="empty">Belum ada pegawai.</td></tr>'}</table></div>`;
  $('#cari').oninput=e=>{const v=e.target.value.toLowerCase();$('#tp').querySelectorAll('tr[data-n]').forEach(t=>t.hidden=!t.dataset.n.includes(v))};
  const tambah=async()=>{const n=proper($('#pn').value),nip=$('#pnip').value.trim(),jb=proper($('#pjb').value),tm=$('#ptm').value;if(!n)return toast('Nama pegawai wajib diisi',1);if(nip&&!/^[0-9 ]+$/.test(nip))return toast('NIP hanya boleh berisi angka',1);const {error}=await db.from('pegawai').insert({nama:n,nip:nip||null,jabatan:jb||null,tim:tm||null});
-  if(error)return toast(error.code=='23505'?'Nama pegawai sudah ada':/nip|jabatan|tim/.test(error.message)?'Kolom NIP/Jabatan/Tim belum ada. Jalankan SQL terbaru di Supabase.':'Gagal menambah: '+error.message,1);await segarPg();toast('Pegawai ditambahkan');setPegawai()};
+  if(error)return toast(error.code=='23505'?'Nama pegawai sudah ada':/nip|jabatan|tim/.test(error.message)?'Kolom NIP/Jabatan/Tim belum ada. Jalankan SQL terbaru di server SIMPATI V2.':'Gagal menambah: '+error.message,1);await segarPg();toast('Pegawai ditambahkan');setPegawai()};
  $('#pa').onclick=tambah;$('#pn').onkeydown=e=>{if(e.key=='Enter')tambah()};
 $('#main').querySelectorAll('[data-ed]').forEach(b=>b.onclick=()=>{
   modal(`<h2>Ubah Data Pegawai</h2><form id="fe"><label>Nama Pegawai</label><input id="en" value="${esc(b.dataset.nm)}" autocomplete="off" required><label>Tim Pembuat</label><select id="etm"><option value="">- Pilih Tim -</option>${[...new Set([...TIM,b.dataset.tim].filter(Boolean))].map(t=>`<option ${t==b.dataset.tim?'selected':''}>${esc(t)}</option>`).join('')}</select><label>NIP</label><input id="enip" value="${esc(b.dataset.nip)}" inputmode="numeric" autocomplete="off"><label>Jabatan</label><input id="ejb" value="${esc(b.dataset.jb)}" autocomplete="off"><p class="muted" style="font-size:13px;margin:10px 0 0">NIP dan Jabatan tampil pada menu pengguna di pojok kanan atas. Perubahan nama hanya mengubah daftar pilihan nama; data surat yang sudah tercatat dan nama pada akun pengguna tidak ikut berubah.</p><div class="row"><button type="button" id="bt">Batal</button><button class="p" type="submit">Simpan Perubahan</button></div></form>`);
@@ -2879,7 +2951,7 @@ function pjHapus(id,arc){
  konfirmasi('Hapus Pengajuan Keuangan?',`Pengajuan <b>${esc(r.nama_spj)}</b> (${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
   const {error,count}=await db.from('pengajuan_keuangan').delete({count:'exact'}).eq('id',id);
   if(error)return toast('Gagal menghapus: '+error.message,1);
-  if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di Supabase.',1);
+  if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di server SIMPATI V2.',1);
   pj=pj.filter(x=>x.id!=id);toast('Pengajuan dihapus');pjDraw();if(arc)pjArsip()})}
 function pjRiwayat(id,back){
  const r=pj.find(x=>x.id==id),rw=r.riwayat||[];
@@ -3194,7 +3266,7 @@ function pdHapus(id){
  konfirmasi('Hapus Perjadin?',`Perjadin <b>${esc(r.nama_kegiatan)}</b> (${esc(r.pegawai)}) akan dihapus permanen dan tidak bisa dikembalikan.`,'Ya, Hapus',async()=>{
   const {error,count}=await db.from('perjadin').delete({count:'exact'}).eq('id',id);
   if(error)return toast('Gagal menghapus: '+error.message,1);
-  if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di Supabase.',1);
+  if(!count)return toast('Tidak berhak menghapus, atau SQL terbaru belum dijalankan di server SIMPATI V2.',1);
   pd=pd.filter(x=>x.id!=id);toast('Perjadin dihapus');pdDraw()})}
 
 // ===== Matriks Pegawai (menu Keuangan) =====
@@ -3394,7 +3466,7 @@ function syncBn(v){const bn=$('#bn');if(!bn)return;const g=GR.find(x=>x[2].inclu
 (function(){var b=document.querySelector('#lbg .lbars'),p=document.querySelector('#lbg .lpts');if(!b||!p)return;
 for(var i=0;i<22;i++){var e=document.createElement('i');e.style.cssText='--h:'+(30+Math.random()*70)+'%;--d:'+(5+Math.random()*6).toFixed(1)+'s;--dl:-'+(Math.random()*8).toFixed(1)+'s';b.appendChild(e)}
 for(var j=0;j<26;j++){var q=document.createElement('i');q.style.cssText='--x:'+(Math.random()*100).toFixed(1)+'%;--s:'+(3+Math.random()*6).toFixed(1)+'px;--d:'+(12+Math.random()*16).toFixed(1)+'s;--dl:-'+(Math.random()*20).toFixed(1)+'s;--dx:'+((Math.random()*80-40)|0)+'px';p.appendChild(q)}})();
-boot();
+boot().catch(()=>loginFailed("Halaman gagal dimuat. Silakan masuk kembali."));
 </script>
 <script>(function(){var t=document.getElementById('top'),b=document.getElementById('mnz');if(!t||!b)return;
 function set(m,sv){t.classList.toggle('mini',m);var l=m?'Perbesar menu':'Kecilkan menu';b.setAttribute('aria-label',l);b.title=l;b.setAttribute('aria-expanded',m?'false':'true');if(sv){try{localStorage.setItem('mnz',m?'1':'0')}catch(e){}}}
